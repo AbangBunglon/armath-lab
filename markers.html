@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>ARMath Lab — Lembar 9 Kartu Marker AR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #58CC02;
+      --green-dark: #46A302;
+      --blue: #1CB0F6;
+      --blue-dark: #1493D1;
+      --orange: #FF9600;
+      --orange-dark: #CC7800;
+      --ink: #222B33;
+      --muted: #5F6D7A;
+      --border: #DCE2E8;
+      --bg: #EEF3F8;
+      --card: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--green);
+      border-bottom: 3px solid var(--green-dark);
+      color: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-duo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid transparent;
+      border-bottom-width: 4px;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+    .btn-duo:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .btn-green { background: var(--green); border-color: var(--green-dark); color: #FFFFFF; }
+    .btn-blue { background: var(--blue); border-color: var(--blue-dark); color: #FFFFFF; }
+    .btn-orange { background: var(--orange); border-color: var(--orange-dark); color: #FFFFFF; }
+    .btn-neutral { background: #FFFFFF; border-color: var(--border); color: var(--ink); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #E6ECF2;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       VIEW 1: LEMBAR CETAK A4 (3x3 GRID)
+       ===================================================================== */
+    .a4-container {
+      max-width: 980px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    .a4-info-banner {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .a4-sheet {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(15, 25, 35, 0.08);
+    }
+
+    .a4-sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #EFF3F7;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 500px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .marker-card {
+      border: 2px dashed #B5C1CC;
+      border-radius: 16px;
+      padding: 12px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .code-pill {
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 10px;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+
+    .cat-tag {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .quiet-zone {
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #E9EEF3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marker-canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .card-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .card-formula {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0;
+      min-height: 16px;
+    }
+
+    .btn-dl-png {
+      margin-top: 2px;
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #F6F9FC;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-dl-png:hover {
+      background: #EAF4FF;
+      border-color: var(--blue);
+      color: var(--blue-dark);
+    }
+
+    /* =====================================================================
+       VIEW 2: MODE LAYAR PENUH (PINDAI DARI LAPTOP / HP KE-2)
+       ===================================================================== */
+    .screen-scan-wrap {
+      max-width: 720px;
+      margin: 22px auto 36px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .jump-pill {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .jump-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .fullscreen-card {
+      width: 100%;
+      max-width: 460px;
+      background: #FFFFFF;
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 22px 54px rgba(15, 25, 35, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .fullscreen-quiet-zone {
+      background: #FFFFFF;
+      padding: 26px;
+      border-radius: 18px;
+      border: 2px solid #EAEFF4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* =====================================================================
+       PRINT STYLESHEET (A4 PORTRAIT 3x3 CLEAN)
+       ===================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 9mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #view-screen {
+        display: none !important;
+      }
+      #view-a4 {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .a4-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8mm !important;
+      }
+      .marker-card {
+        padding: 4mm !important;
+        border: 1.2pt dashed #8896A6 !important;
+      }
+      .quiet-zone {
+        padding: 4mm !important;
+        border: none !important;
+      }
+      .marker-canvas {
+        width: 38mm !important;
+        height: 38mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <a href="index.html" class="brand">
+      <div class="brand-logo">AR</div>
+      <div>
+        <div class="font-display" style="font-weight:900; font-size:15px; line-height:1.1;">ARMath Lab</div>
+        <div style="font-size:11px; font-weight:700; color:var(--green-dark);">9 Kartu Marker Kotak Hitam</div>
+      </div>
+    </a>
+
+    <div class="mode-switch" role="tablist" aria-label="Mode tampilan kartu marker">
+      <button type="button" id="tab-a4" class="mode-tab active" onclick="setMarkerView('a4')">Lembar Cetak A4 (3×3)</button>
+      <button type="button" id="tab-screen" class="mode-tab" onclick="setMarkerView('screen')">Mode Layar Penuh</button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" onclick="window.print()" class="btn-duo btn-orange">🖨️ Cetak / Simpan PDF A4</button>
+      <a href="index.html" class="btn-duo btn-green">← Buka Kamera ARMath Lab</a>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LEMBAR CETAK A4 -->
+  <main id="view-a4" class="a4-container">
+    <div class="a4-info-banner no-print">
+      <div>
+        <strong>Panduan Cetak &amp; Pemindaian:</strong> Cetak halaman ini pada kertas <strong>A4</strong> (tanpa memotong batas putih di sekeliling kotak hitam), atau klik <strong>Mode Layar Penuh</strong> di atas untuk memindai langsung dari layar laptop/HP kedua.
+      </div>
+    </div>
+
+    <section class="a4-sheet" aria-label="Lembar Cetak 9 Kartu Marker A4">
+      <div class="a4-sheet-header">
+        <div>
+          <h1 style="margin:0; font-size:18px; font-weight:900;">Kartu Flashcard Marker ARMath Lab</h1>
+          <div style="font-size:11px; font-weight:700; color:var(--muted);">Matematika SMP Kelas VIII — Aljabar &amp; 7 Bangun Ruang</div>
+        </div>
+        <div style="text-align:right; font-family:'Nunito',sans-serif; font-weight:800; font-size:11px; color:var(--muted);">
+          9 Kartu Standar • Gunting Mengikuti Garis Putus
+        </div>
+      </div>
+
+      <div id="a4-cards-grid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: MODE LAYAR PENUH UNTUK PINDAI DARI LAYAR -->
+  <section id="view-screen" class="screen-scan-wrap hidden no-print" aria-label="Mode Layar Penuh Kartu Marker">
+    <div style="text-align:center;">
+      <h2 style="margin:0; font-size:18px; font-weight:900;">Mode Layar Penuh — Pindai dari Layar</h2>
+      <p style="margin:4px 0 0; font-size:12px; font-weight:600; color:var(--muted);">
+        Arahkan kamera HP yang membuka ARMath Lab ke kotak hitam di bawah ini (atau tekan tombol 1–9 / panah kiri-kanan).
+      </p>
+    </div>
+
+    <div id="screen-pills" class="pills-bar"></div>
+
+    <div class="fullscreen-card">
+      <div class="card-top-row">
+        <span id="fs-code" class="code-pill" style="background:var(--orange);">MK-GEO-06</span>
+        <span id="fs-cat" class="cat-tag">GEOMETRI • SISI LENGKUNG</span>
+      </div>
+
+      <div class="fullscreen-quiet-zone">
+        <canvas id="fs-canvas" width="280" height="280" class="marker-canvas" aria-label="Marker AR ukuran besar"></canvas>
+      </div>
+
+      <div>
+        <h3 id="fs-title" class="card-title" style="font-size:20px;">Kerucut</h3>
+        <p id="fs-formula" class="card-formula" style="font-size:13px; margin-top:4px;">L = πr(r + s) | V = ⅓πr²t</p>
+      </div>
+
+      <button type="button" id="fs-dl-btn" class="btn-duo btn-neutral" style="width:100%;">⬇ Unduh Kartu PNG</button>
+    </div>
+
+    <div class="nav-controls-row">
+      <button type="button" onclick="stepScreenCard(-1)" class="btn-duo btn-neutral" style="flex:1;">← Sebelumnya</button>
+      <span id="fs-counter" class="font-display" style="font-weight:900; font-size:13px; color:var(--muted); min-width:54px; text-align:center;">1 / 9</span>
+      <button type="button" onclick="stepScreenCard(1)" class="btn-duo btn-blue" style="flex:1;">Berikutnya →</button>
+    </div>
+  </section>
+
+  <script>
+    const MARKER_PATTERNS = {
+      'MK-ALG-01': [[1,1,0,1,0],[0,1,0,1,0],[1,1,1,0,1],[0,1,0,0,1],[0,1,1,1,0]],
+      'MK-ALG-02': [[1,0,0,1,0],[1,0,1,1,1],[0,1,0,1,1],[0,0,1,0,0],[0,0,1,0,0]],
+      'MK-GEO-01': [[1,0,0,0,0],[1,0,0,0,1],[1,0,0,1,1],[0,1,0,1,1],[0,1,0,0,0]],
+      'MK-GEO-02': [[1,0,1,0,0],[1,0,1,1,0],[0,1,1,1,0],[1,1,0,1,0],[0,0,0,0,0]],
+      'MK-GEO-03': [[1,1,0,1,0],[0,0,0,1,1],[1,0,0,0,0],[1,0,1,1,0],[0,1,0,0,0]],
+      'MK-GEO-04': [[1,1,1,1,0],[0,1,1,0,0],[1,0,0,0,1],[1,0,0,0,0],[0,0,1,0,0]],
+      'MK-GEO-05': [[1,1,0,1,0],[1,0,1,0,1],[1,0,1,1,0],[1,1,1,0,1],[0,0,1,1,0]],
+      'MK-GEO-06': [[1,0,1,1,0],[0,1,0,1,1],[1,0,0,1,0],[0,1,0,0,0],[0,0,0,1,0]],
+      'MK-GEO-07': [[1,0,0,0,0],[1,1,0,0,0],[0,1,0,0,0],[1,0,1,1,1],[0,1,1,0,0]]
+    };
+
+    const MARKERS = [
+      { code: 'MK-ALG-01', name: 'PLSV (ax + b = c)', shortName: 'PLSV', category: 'ALJABAR', subcat: 'Persamaan Linear', color: '#58CC02', formula: 'ax + b = c  →  x = (c − b) / a' },
+      { code: 'MK-ALG-02', name: 'Bentuk & Ubin Aljabar', shortName: 'Ubin Aljabar', category: 'ALJABAR', subcat: 'Zero Pairs', color: '#58CC02', formula: '(ax² + bx + c) ± (dx² + ex + f)' },
+      { code: 'MK-GEO-01', name: 'Kubus', shortName: 'Kubus', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 6s²   |   V = s³' },
+      { code: 'MK-GEO-02', name: 'Balok', shortName: 'Balok', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 2(pl + pt + lt)   |   V = p × l × t' },
+      { code: 'MK-GEO-03', name: 'Prisma Segitiga', shortName: 'Prisma Δ', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 2·L_alas + K_alas·t   |   V = L_alas × t' },
+      { code: 'MK-GEO-04', name: 'Limas Segi Empat', shortName: 'Limas □', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = s² + 2·s·t_s   |   V = ⅓ × s² × t' },
+      { code: 'MK-GEO-05', name: 'Tabung', shortName: 'Tabung', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = 2πr(r + t)   |   V = πr²t' },
+      { code: 'MK-GEO-06', name: 'Kerucut', shortName: 'Kerucut', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = πr(r + s)   |   V = ⅓πr²t' },
+      { code: 'MK-GEO-07', name: 'Bola', shortName: 'Bola', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = 4πr²   |   V = ⁴⁄₃πr³' }
+    ];
+
+    function drawMarkerMatrix(canvas, code, sizePx) {
+      const pattern = MARKER_PATTERNS[code];
+      if (!pattern || !canvas) return;
+      canvas.width = sizePx;
+      canvas.height = sizePx;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, sizePx, sizePx);
+
+      const cell = sizePx / 7;
+      ctx.fillStyle = '#000000';
+      // 7x7 outer 1-cell solid black border + 5x5 inner payload
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+          const isBitOn = isBorder ? 1 : pattern[r - 1][c - 1];
+          if (isBitOn) {
+            const x = Math.floor(c * cell);
+            const y = Math.floor(r * cell);
+            const w = Math.ceil((c + 1) * cell) - x;
+            const h = Math.ceil((r + 1) * cell) - y;
+            ctx.fillRect(x, y, w, h);
+          }
+        }
+      }
+    }
+
+    function downloadCardPNG(code) {
+      const m = MARKERS.find(x => x.code === code);
+      if (!m) return;
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = 800;
+      exportCanvas.height = 1000;
+      const ctx = exportCanvas.getContext('2d');
+
+      // Card background
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 800, 1000);
+
+      // Outer border
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, 752, 952);
+
+      // Top colored header pill
+      ctx.fillStyle = m.color;
+      ctx.fillRect(64, 60, 210, 46);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 22px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(m.code, 169, 84);
+
+      ctx.fillStyle = '#5F6D7A';
+      ctx.font = '800 20px Nunito, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${m.category} • ${m.subcat}`, 736, 84);
+
+      // Crisp 7x7 marker with generous white quiet zone
+      const markerCanvas = document.createElement('canvas');
+      drawMarkerMatrix(markerCanvas, m.code, 532);
+      ctx.drawImage(markerCanvas, 134, 155);
+
+      // Title & Formula
+      ctx.fillStyle = '#222B33';
+      ctx.font = '900 38px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(m.name, 400, 775);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(m.formula, 400, 835);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '800 18px Nunito, sans-serif';
+      ctx.fillText('ARMath Lab — Kartu Flashcard Matematika Kelas VIII', 400, 920);
+
+      const link = document.createElement('a');
+      link.download = `${m.code}-${m.shortName.replace(/\s+/g, '_')}.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+    }
+
+    let currentScreenIdx = 0;
+
+    function renderA4Grid() {
+      const grid = document.getElementById('a4-cards-grid');
+      grid.innerHTML = MARKERS.map(m => `
+        <article class="marker-card">
+          <div class="card-top-row">
+            <span class="code-pill" style="background:${m.color}">${m.code}</span>
+            <span class="cat-tag">${m.subcat}</span>
+          </div>
+          <div class="quiet-zone">
+            <canvas id="card-cv-${m.code}" class="marker-canvas" width="168" height="168" aria-label="Marker ${m.code} ${m.name}"></canvas>
+          </div>
+          <h2 class="card-title">${m.name}</h2>
+          <p class="card-formula">${m.formula}</p>
+          <button type="button" class="btn-dl-png no-print" onclick="downloadCardPNG('${m.code}')">⬇ Unduh PNG</button>
+        </article>
+      `).join('');
+
+      MARKERS.forEach(m => {
+        drawMarkerMatrix(document.getElementById(`card-cv-${m.code}`), m.code, 168);
+      });
+    }
+
+    function renderScreenPills() {
+      const bar = document.getElementById('screen-pills');
+      bar.innerHTML = MARKERS.map((m, idx) => `
+        <button type="button" class="jump-pill ${idx === currentScreenIdx ? 'active' : ''}" onclick="selectScreenCard(${idx})">
+          ${idx + 1}. ${m.shortName}
+        </button>
+      `).join('');
+    }
+
+    function selectScreenCard(idx) {
+      currentScreenIdx = ((idx % MARKERS.length) + MARKERS.length) % MARKERS.length;
+      const m = MARKERS[currentScreenIdx];
+      document.getElementById('fs-code').textContent = m.code;
+      document.getElementById('fs-code').style.background = m.color;
+      document.getElementById('fs-cat').textContent = `${m.category} • ${m.subcat}`;
+      document.getElementById('fs-title').textContent = m.name;
+      document.getElementById('fs-formula').textContent = m.formula;
+      document.getElementById('fs-counter').textContent = `${currentScreenIdx + 1} / ${MARKERS.length}`;
+      document.getElementById('fs-dl-btn').onclick = () => downloadCardPNG(m.code);
+      drawMarkerMatrix(document.getElementById('fs-canvas'), m.code, 280);
+      renderScreenPills();
+    }
+
+    function stepScreenCard(delta) {
+      selectScreenCard(currentScreenIdx + delta);
+    }
+
+    function setMarkerView(mode) {
+      const isA4 = mode === 'a4';
+      document.getElementById('view-a4').classList.toggle('hidden', !isA4);
+      document.getElementById('view-screen').classList.toggle('hidden', isA4);
+      document.getElementById('tab-a4').classList.toggle('active', isA4);
+      document.getElementById('tab-screen').classList.toggle('active', !isA4);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('view-screen').classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') stepScreenCard(1);
+      else if (e.key === 'ArrowLeft') stepScreenCard(-1);
+      else if (e.key >= '1' && e.key <= '9') selectScreenCard(Number(e.key) - 1);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderA4Grid();
+      selectScreenCard(0);
+
+      // Support ?card=MK-GEO-06&view=screen deep linking from main app
+      const params = new URLSearchParams(window.location.search);
+      const cardCode = params.get('card');
+      const viewMode = params.get('view');
+      if (cardCode) {
+        const idx = MARKERS.findIndex(m => m.code === cardCode);
+        if (idx >= 0) selectScreenCard(idx);
+      }
+      if (viewMode === 'screen') setMarkerView('screen');
+    });
+  </script>
+</body>
+</html>

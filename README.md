@@ -1,14 +1,16 @@
 # ARMath Lab
 
-Aplikasi web pembelajaran matematika interaktif berbasis **Augmented Reality (AR)** dan **3D Prosedural** untuk siswa **SMP Kelas VIII**, mencakup materi **Aljabar** (PLSV & Ubin Aljabar / Zero Pairs) serta **Geometri 7 Bangun Ruang** (Kubus, Balok, Prisma Segitiga, Limas Segi Empat, Tabung, Kerucut, dan Bola).
+Aplikasi web pembelajaran matematika interaktif berbasis **Augmented Reality (AR)** kamera langsung (*WebRTC Live Camera*) dan **3D Prosedural** untuk siswa **SMP Kelas VIII**, mencakup materi **Aljabar** (PLSV & Ubin Aljabar / Zero Pairs) serta **Geometri 7 Bangun Ruang** (Kubus, Balok, Prisma Segitiga, Limas Segi Empat, Tabung, Kerucut, dan Bola).
 
 ## Akses Online
-Buka langsung aplikasi melalui GitHub Pages:
-👉 **[https://abangbunglon.github.io/armath-lab/](https://abangbunglon.github.io/armath-lab/)**
+- **Aplikasi Utama (Kamera AR & Kuis):** [https://abangbunglon.github.io/armath-lab/](https://abangbunglon.github.io/armath-lab/)
+- **Lembar 9 Kartu Marker A4 & Layar Penuh:** [https://abangbunglon.github.io/armath-lab/markers.html](https://abangbunglon.github.io/armath-lab/markers.html)
 
 ## Fitur Utama
-- **Eksplorasi AR 3D Interaktif (7 Bangun Ruang):** Visualisasi 3D prosedural menggunakan Three.js dengan mode *Solid*, *Transparan*, *Kerangka*, sorot unsur bangun ruang, slider pembuka **Jaring-Jaring** secara real-time, kontrol zoom/putar 360°, serta kalkulasi otomatis luas permukaan ($L$) dan volume ($V$).
-- **Ubin Aljabar & Zero Pairs (`MK-ALG-02`):** Papan manipulatif aljabar interaktif untuk operasi suku $x^2$, $x$, dan konstanta, lengkap dengan pengelompokan suku sejenis dan animasi eliminasi *Pasangan Nol*.
-- **Timbangan Ekuivalensi PLSV (`MK-ALG-01`):** Simulasi langkah demi langkah menyelesaikan persamaan $ax + b = c$ secara seimbang di kedua ruas.
-- **Katalog Materi & Kuis Interaktif:** 9 modul pembelajaran, soal pilihan ganda, soal *Sentuh Unsur 3D*, serta sistem poin XP, level, streak, dan misi harian.
-- **Tema Adaptif & Aksesibilitas:** Mendukung mode *Sistem*, *Terang*, dan *Gelap*, kontrol efek suara taktil, serta opsi kurangi animasi.
+- **Kamera AR Langsung + Deteksi Marker Kotak Hitam 7×7:** Menyalakan kamera belakang/depan secara langsung untuk memindai 9 kartu marker kotak hitam klasik, lengkap dengan penjangkaran objek 3D, toleransi guncangan 2,5 detik, dan tombol **📌 Kunci di Layar**.
+- **9 Modul Full 3D di Atas Kamera AR:**
+  - **7 Bangun Ruang (Kubus, Balok, Prisma Segitiga, Limas Segi Empat, Tabung, Kerucut, Bola):** Mode *Solid*, *Transparan*, *Kerangka*, *Sorot Unsur*, slider pembuka **Jaring-Jaring** real-time, putar 360°, cubit/scroll zoom, serta kalkulasi otomatis Luas Permukaan ($L$) dan Volume ($V$).
+  - **Ubin Aljabar 3D (`MK-ALG-02`):** Balok 3D manipulatif ($x^2$, $x$, satuan $1$) yang dapat diketuk langsung untuk dihapus, dikelompokkan per suku dengan bingkai *Pasangan Nol*, serta dieliminasi dengan animasi 3D.
+  - **Timbangan Ekuivalensi PLSV 3D (`MK-ALG-01`):** Neraca 3D berayun dengan balok berlabel untuk menyelesaikan persamaan $ax + b = c$ langkah demi langkah.
+- **Lembar Cetak Kartu Marker (`markers.html`):** Menyediakan tata letak cetak **A4 (3×3)** siap simpan PDF, unduh kartu **PNG**, serta **Mode Layar Penuh** untuk dipindai langsung dari layar laptop/ponsel kedua.
+- **Katalog Materi, Kelas & Kuis Interaktif:** 9 modul pembelajaran, 10 soal kuis (pilihan ganda & sentuh unsur 3D), sistem XP, level, misi harian, serta tema *Sistem*, *Terang*, dan *Gelap*.

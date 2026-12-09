@@ -918,13 +918,12 @@
     }
 
     /* =========================================================================
-       10. PANGGUNG KAMERA AR SIMULASI
+       10. PANGGUNG KAMERA AR LANGSUNG
        ========================================================================= */
     .ar-camera-stage {
       background:
-        radial-gradient(circle at 50% 44%, rgba(255, 248, 232, 0.18) 0%, rgba(16, 28, 38, 0.84) 100%),
-        repeating-linear-gradient(90deg, rgba(168, 134, 96, 0.11) 0px, rgba(168, 134, 96, 0.11) 36px, rgba(124, 94, 64, 0.16) 36px, rgba(124, 94, 64, 0.16) 72px),
-        linear-gradient(180deg, #1E2E3A 0%, #152129 52%, #241F1A 100%);
+        radial-gradient(circle at 50% 44%, rgba(30, 50, 66, 0.72) 0%, rgba(12, 20, 28, 0.94) 100%),
+        linear-gradient(180deg, #16232D 0%, #0E171F 100%);
       position: relative;
       overflow: hidden;
     }
@@ -934,31 +933,14 @@
       contain-intrinsic-size: auto none auto 360px;
     }
 
-    .ar-marker-card-bg {
-      width: 196px;
-      height: 126px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 4px solid #1E293B;
-      transform: perspective(520px) rotateX(60deg);
-      box-shadow: 0 24px 36px rgba(0, 0, 0, 0.48);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.3s ease;
+    .ar-status-dot-pulse {
+      animation: pulseRing 1.6s ease-out infinite;
     }
 
-    .ar-markerless-grid {
-      width: 260px;
-      height: 160px;
-      border-radius: 22px;
-      background-image:
-        linear-gradient(rgba(28, 176, 246, 0.36) 1.5px, transparent 1.5px),
-        linear-gradient(90deg, rgba(28, 176, 246, 0.36) 1.5px, transparent 1.5px);
-      background-size: 24px 24px;
-      border: 2px solid rgba(28, 176, 246, 0.72);
-      box-shadow: 0 0 28px rgba(28, 176, 246, 0.28), inset 0 0 18px rgba(28, 176, 246, 0.22);
-      transform: perspective(520px) rotateX(62deg);
-      pointer-events: none;
-      transition: opacity 0.28s ease;
+    .marker-thumb-canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
     #confetti-canvas {
@@ -1251,74 +1233,117 @@
         </section>
 
         <!-- =============================================================
-             TAB 3: AR EKSPLORASI (KAMERA AR + THREE.JS + UBIN ALJABAR + PLSV)
+             TAB 3: AR EKSPLORASI (KAMERA LIVE + DETEKSI MARKER + FULL 3D)
              ============================================================= -->
         <section id="tab-ar" class="screen-view hidden flex-1 flex flex-col overflow-hidden ar-camera-stage" aria-label="Ruang eksplorasi Augmented Reality">
           <!-- HUD Atas Kamera AR -->
-          <div class="px-3 pt-3 pb-2 flex items-center justify-between z-20 gap-2">
+          <div class="px-3 pt-3 pb-2 flex items-center justify-between z-20 gap-1.5">
             <div class="flex items-center gap-1.5 min-w-0">
-              <div class="px-2.5 py-1.5 rounded-xl bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center gap-1.5 min-w-0">
-                <span class="w-2 h-2 rounded-full bg-[#58CC02] shrink-0"></span>
-                <span id="ar-marker-badge" class="text-[11px] font-display font-black truncate">MK-GEO-06 • Kerucut</span>
+              <div id="ar-status-pill" class="px-2.5 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center gap-1.5 min-w-0">
+                <span id="ar-status-dot" class="w-2.5 h-2.5 rounded-full bg-[#FF9600] shrink-0"></span>
+                <span id="ar-marker-badge" class="text-[11px] font-display font-black truncate">Mencari Marker...</span>
               </div>
             </div>
 
-            <!-- Toggle Mode Pelacakan Hybrid -->
-            <div class="flex items-center bg-black/55 backdrop-blur-md rounded-xl p-0.5 border border-white/20 shrink-0" role="group" aria-label="Mode pelacakan AR">
-              <button type="button" id="track-marker-btn" onclick="setTrackingMode('MARKER')" class="px-2.5 py-1 rounded-lg text-[10px] font-display font-black bg-[#58CC02] text-white transition-all cursor-pointer">
-                Marker
+            <!-- Kontrol Pin, Flip Kamera & Link Kartu -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="btn-pin-ar" onclick="togglePinAR()" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-white/15 text-white border border-white/20 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0" title="Kunci objek 3D di layar agar bebas menggeser slider">
+                📌 Kunci
               </button>
-              <button type="button" id="track-plane-btn" onclick="setTrackingMode('MARKERLESS')" class="px-2.5 py-1 rounded-lg text-[10px] font-display font-black text-white/75 transition-all cursor-pointer">
-                Markerless
+              <button type="button" id="btn-flip-cam" onclick="flipCameraFacing()" aria-label="Ganti kamera depan atau belakang" class="hud-icon-btn w-8 h-8 rounded-xl bg-black/55 hover:bg-black/75 border border-white/20 text-white text-xs font-black flex items-center justify-center cursor-pointer shrink-0" title="Ganti Kamera">
+                🔄
               </button>
+              <a href="markers.html" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-[#FF9600] hover:brightness-105 text-white font-display font-black text-[10px] border border-[#CC7800] shrink-0 no-underline flex items-center gap-1" title="Buka atau cetak 9 kartu marker">
+                🖨️ Kartu
+              </a>
             </div>
           </div>
 
-          <!-- Panel Rumus & Info Dinamis Mengambang -->
-          <div class="px-3 z-20">
-            <div id="ar-formula-card" class="rounded-2xl bg-black/62 backdrop-blur-md border border-white/20 px-3.5 py-2.5 text-white flex items-center justify-between gap-2.5 shadow-lg">
+          <!-- Panel Rumus & Info Dinamis Mengambang (Tampil saat objek 3D aktif) -->
+          <div id="ar-formula-wrap" class="hidden px-3 z-20">
+            <div id="ar-formula-card" class="rounded-2xl bg-black/68 backdrop-blur-md border border-white/20 px-3.5 py-2.5 text-white flex items-center justify-between gap-2.5 shadow-lg">
               <div class="min-w-0">
                 <div id="ar-formula-title" class="text-[10px] font-display font-extrabold text-[#FFC800] uppercase tracking-wider truncate">Rumus Dinamis</div>
-                <div id="ar-formula-main" class="text-xs font-display font-black mt-0.5 leading-snug">L = πr(r + s) | V = ⅓πr²t</div>
-                <div id="ar-formula-dims" class="text-[10px] font-semibold text-white/75 mt-0.5 tabular-nums">r = 3 cm • t = 4 cm • s = 5.0 cm</div>
+                <div id="ar-formula-main" class="text-xs font-display font-black mt-0.5 leading-snug truncate">L = πr(r + s) | V = ⅓πr²t</div>
+                <div id="ar-formula-dims" class="text-[10px] font-semibold text-white/80 mt-0.5 tabular-nums truncate">r = 3 cm • t = 4 cm • s = 5.0 cm</div>
               </div>
               <div id="ar-formula-result" class="text-right shrink-0 pl-2 border-l border-white/15">
-                <div class="text-[10px] font-bold text-white/70">Hasil Hitung</div>
+                <div class="text-[10px] font-bold text-white/70" id="ar-calc-label">Hasil Hitung</div>
                 <div class="text-[11px] font-display font-black text-[#58CC02] tabular-nums leading-tight mt-0.5" id="ar-calc-value">L = 75.4 cm²</div>
                 <div class="text-[11px] font-display font-black text-[#63D2FF] tabular-nums leading-tight" id="ar-calc-sub">V = 37.7 cm³</div>
               </div>
             </div>
           </div>
 
-          <!-- AREA VIEWPORT AR UTAMA -->
+          <!-- AREA VIEWPORT AR UTAMA (VIDEO KAMERA + OVERLAY CV + THREE.JS 3D) -->
           <div class="flex-1 relative flex items-center justify-center overflow-hidden" id="ar-viewport-wrap">
+            <!-- Feed Kamera WebRTC Live -->
+            <video id="ar-camera-video" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover z-0"></video>
+
+            <!-- Canvas Kotak Deteksi Computer Vision -->
+            <canvas id="ar-detect-overlay" class="pointer-events-none absolute inset-0 w-full h-full z-[5]" aria-hidden="true"></canvas>
+
             <!-- Reticle Sudut Kamera Pemindai -->
-            <div class="pointer-events-none absolute inset-3.5 border border-white/10 rounded-2xl overflow-hidden" aria-hidden="true">
-              <div class="absolute top-0 left-0 w-5 h-5 border-t-[3px] border-l-[3px] border-[#58CC02] rounded-tl-lg"></div>
-              <div class="absolute top-0 right-0 w-5 h-5 border-t-[3px] border-r-[3px] border-[#58CC02] rounded-tr-lg"></div>
-              <div class="absolute bottom-0 left-0 w-5 h-5 border-b-[3px] border-l-[3px] border-[#58CC02] rounded-bl-lg"></div>
-              <div class="absolute bottom-0 right-0 w-5 h-5 border-b-[3px] border-r-[3px] border-[#58CC02] rounded-br-lg"></div>
-              <div id="ar-scan-line" class="hidden absolute top-6 left-2 right-2 h-0.5 bg-[#1CB0F6] shadow-[0_0_10px_#1CB0F6] anim-scanline"></div>
+            <div class="pointer-events-none absolute inset-3.5 border border-white/15 rounded-2xl overflow-hidden z-[6]" aria-hidden="true">
+              <div class="absolute top-0 left-0 w-6 h-6 border-t-[3px] border-l-[3px] border-[#58CC02] rounded-tl-lg"></div>
+              <div class="absolute top-0 right-0 w-6 h-6 border-t-[3px] border-r-[3px] border-[#58CC02] rounded-tr-lg"></div>
+              <div class="absolute bottom-0 left-0 w-6 h-6 border-b-[3px] border-l-[3px] border-[#58CC02] rounded-bl-lg"></div>
+              <div class="absolute bottom-0 right-0 w-6 h-6 border-b-[3px] border-r-[3px] border-[#58CC02] rounded-br-lg"></div>
+              <div id="ar-scan-line" class="absolute top-6 left-2 right-2 h-0.5 bg-[#58CC02] shadow-[0_0_12px_#58CC02] anim-scanline"></div>
             </div>
 
-            <!-- Kartu Penanda Fisik Virtual di Dasar Meja -->
-            <div id="ar-table-marker" class="absolute bottom-3 left-1/2 -translate-x-1/2 ar-marker-card-bg flex flex-col items-center justify-center p-2 opacity-65" aria-hidden="true">
-              <div class="w-full h-full border-2 border-dashed border-slate-700 rounded-lg flex flex-col items-center justify-center gap-0.5">
-                <span class="text-[10px] font-display font-black text-slate-800 tracking-widest" id="table-marker-code">MK-GEO-06</span>
-                <span class="text-[9px] font-extrabold text-amber-600">ARMATH MARKER ★★★★★</span>
+            <!-- Panduan Pemindaian (Tampil sebelum marker terdeteksi) -->
+            <div id="ar-scan-prompt" class="absolute inset-0 z-[14] flex flex-col items-center justify-center p-5 pointer-events-none">
+              <div class="pointer-events-auto max-w-[300px] w-full rounded-3xl bg-black/62 backdrop-blur-md border border-white/20 p-4 text-center text-white shadow-2xl space-y-2.5">
+                <div id="ar-expected-wrap" class="hidden mx-auto w-20 h-20 rounded-xl bg-white p-1.5 shadow-md">
+                  <canvas id="ar-expected-canvas" width="68" height="68" class="marker-thumb-canvas w-full h-full"></canvas>
+                </div>
+                <div id="ar-scan-reticle-box" class="mx-auto w-14 h-14 rounded-2xl border-2 border-dashed border-[#58CC02] bg-[#58CC02]/15 flex items-center justify-center text-2xl">
+                  📷
+                </div>
+                <div>
+                  <div id="ar-scan-title" class="font-display font-black text-sm leading-snug">Arahkan Kamera ke Kartu Marker</div>
+                  <p id="ar-scan-desc" class="text-[11px] font-semibold text-white/80 mt-1 m-0 leading-snug">
+                    Temukan kotak hitam berpola 7×7 pada kartu cetak atau layar lain untuk memunculkan objek 3D.
+                  </p>
+                </div>
+                <div class="flex gap-2 pt-1">
+                  <a href="markers.html?view=screen" target="_blank" rel="noopener" class="flex-1 py-2 px-2.5 rounded-xl bg-[#58CC02] text-white font-display font-black text-[11px] no-underline text-center">
+                    Buka Kartu Marker
+                  </a>
+                  <button type="button" onclick="openMarkerGuideModal()" class="py-2 px-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-black text-[11px] cursor-pointer">
+                    Daftar 9
+                  </button>
+                </div>
               </div>
             </div>
 
-            <!-- Grid Bidang Datar Markerless -->
-            <div id="ar-markerless-plane" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 ar-markerless-grid opacity-80" aria-hidden="true"></div>
+            <!-- Fallback jika kamera ditolak / tidak tersedia -->
+            <div id="ar-camera-fallback" class="hidden absolute inset-0 z-[18] bg-[#101B24]/92 flex flex-col items-center justify-center p-5">
+              <div class="max-w-[310px] w-full rounded-3xl bg-[#1A2A35] border-2 border-[#34454E] p-5 text-center text-white shadow-2xl space-y-3">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#FF9600]/20 text-[#FF9600] flex items-center justify-center text-2xl">📷</div>
+                <h2 class="font-display font-black text-base m-0">Kamera Tidak Aktif</h2>
+                <p id="ar-camera-error-msg" class="text-xs font-semibold text-white/80 m-0 leading-relaxed">
+                  Izinkan akses kamera pada browser agar dapat memindai kartu marker AR secara langsung.
+                </p>
+                <div class="space-y-2 pt-1">
+                  <button type="button" onclick="startARCamera()" class="btn-duo btn-green w-full py-2.5 text-xs">
+                    🔄 Coba Nyalakan Kamera
+                  </button>
+                  <button type="button" onclick="activateCameraFallbackPreview()" class="btn-duo btn-neutral w-full py-2 text-xs">
+                    Pratinjau 3D Tanpa Kamera
+                  </button>
+                </div>
+              </div>
+            </div>
 
-            <!-- 1) VIEWPORT THREE.JS (7 BANGUN RUANG) -->
+            <!-- VIEWPORT THREE.JS TUNGGAL UNTUK SELURUH 9 KARTU (7 GEOMETRI + PLSV + UBIN ALJABAR) -->
             <div id="ar-3d-layer" class="absolute inset-0 z-10">
-              <canvas id="three-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing" aria-label="Model 3D bangun ruang interaktif, geser untuk memutar"></canvas>
+              <canvas id="three-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing" aria-label="Objek 3D Augmented Reality interaktif, geser untuk memutar"></canvas>
 
-              <!-- Hint & Kontrol Kamera Mini -->
-              <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                <div id="ar-gesture-hint" class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-[10px] font-bold text-white/90 truncate">
+              <!-- Hint & Kontrol Kamera Mini (Tampil saat objek 3D aktif) -->
+              <div id="ar-3d-controls-top" class="hidden absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                <div id="ar-gesture-hint" class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-[10px] font-bold text-white/90 truncate">
                   Geser putar 360° • Cubit/Scroll zoom
                 </div>
                 <div class="flex items-center gap-1 pointer-events-auto shrink-0">
@@ -1341,81 +1366,25 @@
                 Unsur disorot
               </div>
             </div>
-
-            <!-- 2) VIEWPORT UBIN ALJABAR (MK-ALG-02) -->
-            <div id="ar-tiles-layer" class="hidden absolute inset-0 z-10 p-3 flex flex-col justify-between">
-              <div class="bg-[var(--bg-card)]/96 rounded-2xl border-2 border-[#1CB0F6] p-3 shadow-xl flex-1 flex flex-col overflow-hidden">
-                <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-display font-black uppercase text-[#1CB0F6]">Meja Ubin Aljabar AR</div>
-                    <div id="tiles-problem-label" class="text-xs font-display font-black truncate">(2x² + 3x − 2) + (−x² − 2x + 4)</div>
-                  </div>
-                  <button type="button" onclick="nextTilesPreset()" class="px-2.5 py-1.5 rounded-xl bg-[var(--blue-soft)] text-[#1CB0F6] font-display font-black text-[10px] cursor-pointer shrink-0">
-                    Ganti Soal ↻
-                  </button>
-                </div>
-
-                <div id="tiles-board" class="flex-1 scroll-area py-2.5 flex flex-col justify-start gap-2"></div>
-
-                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-[10px] font-extrabold text-[var(--text-muted)] flex-wrap">
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[#1CB0F6]"></span>+x²</span>
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[#58CC02]"></span>+x</span>
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[#FFC800]"></span>+1</span>
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[#FF4B4B]"></span>Negatif (−)</span>
-                  </div>
-                  <span id="zero-pair-badge" class="text-[#FF9600] font-display font-black tabular-nums">0 Pasangan Nol</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3) VIEWPORT PLSV (MK-ALG-01) -->
-            <div id="ar-plsv-layer" class="hidden absolute inset-0 z-10 p-3 flex flex-col justify-between">
-              <div class="bg-[var(--bg-card)]/96 rounded-2xl border-2 border-[#58CC02] p-3.5 shadow-xl flex-1 flex flex-col justify-between overflow-hidden">
-                <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-                  <div>
-                    <div class="text-[10px] font-display font-black uppercase text-[#58CC02]">Timbangan Ekuivalensi PLSV</div>
-                    <div id="plsv-eq-display" class="text-lg font-display font-black tracking-tight tabular-nums">3x + 6 = 18</div>
-                  </div>
-                  <button type="button" onclick="nextPlsvPreset()" class="px-2.5 py-1.5 rounded-xl bg-[var(--green-soft)] text-[#58CC02] font-display font-black text-[10px] cursor-pointer shrink-0">
-                    Soal Lain ↻
-                  </button>
-                </div>
-
-                <!-- Visual Neraca Keseimbangan Ruas Kiri & Kanan -->
-                <div class="flex-1 flex flex-col items-center justify-center py-2">
-                  <div id="plsv-beam-wrap" class="w-full transition-transform duration-300">
-                    <div class="w-full grid grid-cols-2 gap-3 items-end">
-                      <div class="rounded-2xl bg-[var(--bg-subtle)] border-2 border-[var(--border)] p-2.5 min-h-[104px] flex flex-col items-center justify-end gap-1.5 relative">
-                        <div id="plsv-left-op" class="hidden absolute -top-2.5 right-2 px-2 py-0.5 rounded-full bg-[#FF9600] text-white font-display font-black text-[10px] shadow"></div>
-                        <div id="plsv-left-visual" class="flex flex-wrap gap-1.5 justify-center items-center"></div>
-                        <div class="text-[10px] font-display font-black text-[var(--text-muted)] pt-1 border-t border-[var(--border)] w-full text-center">Ruas Kiri</div>
-                      </div>
-                      <div class="rounded-2xl bg-[var(--bg-subtle)] border-2 border-[var(--border)] p-2.5 min-h-[104px] flex flex-col items-center justify-end gap-1.5 relative">
-                        <div id="plsv-right-op" class="hidden absolute -top-2.5 right-2 px-2 py-0.5 rounded-full bg-[#FF9600] text-white font-display font-black text-[10px] shadow"></div>
-                        <div id="plsv-right-visual" class="flex flex-wrap gap-1.5 justify-center items-center"></div>
-                        <div class="text-[10px] font-display font-black text-[var(--text-muted)] pt-1 border-t border-[var(--border)] w-full text-center">Ruas Kanan</div>
-                      </div>
-                    </div>
-                    <div class="w-4/5 mx-auto h-2 rounded-full plsv-beam-bar mt-1.5"></div>
-                  </div>
-                  <div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-b-[16px] border-b-[#FF9600]"></div>
-                  <div id="plsv-step-note" class="mt-2.5 text-center text-xs font-bold text-[#1CB0F6] px-2 leading-snug">
-                    Langkah 1: Kurangi kedua ruas dengan konstanta agar suku x berdiri sendiri.
-                  </div>
-                </div>
-
-                <div id="plsv-history" class="text-[11px] font-bold text-[var(--text-muted)] bg-[var(--bg-subtle)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 text-center tabular-nums">
-                  Bentuk umum: ax + b = c (a ≠ 0)
-                </div>
-              </div>
-            </div>
           </div>
 
           <!-- PANEL KONTROL BAWAH HUD AR -->
-          <div class="bg-[#0D161D]/88 backdrop-blur-md border-t border-white/15 px-3 pt-2.5 pb-2.5 z-20 space-y-2">
+          <div class="bg-[#0D161D]/90 backdrop-blur-md border-t border-white/15 px-3 pt-2.5 pb-2.5 z-20 space-y-2">
+            <!-- Prompt saat belum ada marker terpindai -->
+            <div id="ctrl-waiting" class="py-2 px-1 flex items-center justify-between gap-2 text-white">
+              <div class="min-w-0">
+                <div class="text-xs font-display font-black text-[#58CC02] truncate">Kamera Pemindai Siap</div>
+                <div class="text-[11px] font-semibold text-white/80 leading-snug">
+                  Arahkan kamera ke Kartu Marker Hitam untuk memunculkan objek 3D.
+                </div>
+              </div>
+              <a href="markers.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-black text-[11px] no-underline shrink-0">
+                Cetak A4
+              </a>
+            </div>
+
             <!-- Kontrol 1: Untuk 7 Bangun Ruang -->
-            <div id="ctrl-geometri" class="space-y-1.5">
+            <div id="ctrl-geometri" class="hidden space-y-1.5">
               <div id="geo-mode-strip" class="snap-strip items-center gap-1.5 pb-0.5" role="toolbar" aria-label="Mode tampilan 3D">
                 <button type="button" id="vis-solid" onclick="setRenderMode('solid')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-display font-black bg-[#1CB0F6] text-white shrink-0 cursor-pointer">Solid</button>
                 <button type="button" id="vis-trans" onclick="setRenderMode('transparent')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-display font-black bg-white/15 text-white shrink-0 cursor-pointer">Transparan</button>
@@ -1441,14 +1410,21 @@
               </div>
             </div>
 
-            <!-- Kontrol 2: Untuk Ubin Aljabar -->
+            <!-- Kontrol 2: Untuk Ubin Aljabar 3D -->
             <div id="ctrl-tiles" class="hidden space-y-2">
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="btn-group-tiles" onclick="toggleGroupLikeTerms()" class="btn-duo btn-blue py-2 text-xs">
-                  Kelompokkan Suku
+              <div class="flex items-center justify-between gap-2 text-[10px] font-display font-extrabold text-white/80">
+                <span id="tiles-problem-label" class="truncate">(2x² + 3x − 2) + (−x² − 2x + 4)</span>
+                <span id="zero-pair-badge" class="text-[#FF9600] shrink-0 tabular-nums">0 Pasangan Nol</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" id="btn-group-tiles" onclick="toggleGroupLikeTerms()" class="btn-duo btn-blue py-2 px-2 text-[11px]">
+                  Kelompokkan
                 </button>
-                <button type="button" id="btn-elim-zero" onclick="eliminateZeroPairs()" class="btn-duo btn-orange py-2 text-xs">
-                  ⚡ Hapus Pasangan Nol
+                <button type="button" id="btn-elim-zero" onclick="eliminateZeroPairs()" class="btn-duo btn-orange py-2 px-2 text-[11px]">
+                  ⚡ Hapus Nol
+                </button>
+                <button type="button" onclick="nextTilesPreset()" class="btn-duo btn-neutral py-2 px-2 text-[11px]">
+                  Ganti Soal ↻
                 </button>
               </div>
               <div class="flex items-center justify-between gap-1">
@@ -1462,8 +1438,11 @@
               </div>
             </div>
 
-            <!-- Kontrol 3: Untuk PLSV -->
+            <!-- Kontrol 3: Untuk Timbangan PLSV 3D -->
             <div id="ctrl-plsv" class="hidden space-y-2">
+              <div id="plsv-step-note" class="text-[11px] font-bold text-[#63D2FF] text-center leading-snug">
+                Langkah 1: Kurangi kedua ruas dengan konstanta agar suku x berdiri sendiri.
+              </div>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="btn-plsv-step1" onclick="runPlsvStep(1)" class="btn-duo btn-blue py-2 px-2 text-[11px]">
                   1. Kurangi 6
@@ -1472,13 +1451,15 @@
                   2. Bagi 3
                 </button>
               </div>
-              <button type="button" onclick="resetPlsv()" class="w-full py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-display font-extrabold cursor-pointer transition">
-                ↺ Ulangi Langkah Persamaan
-              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="resetPlsv()" class="py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-display font-extrabold cursor-pointer transition">
+                  ↺ Ulangi Langkah
+                </button>
+                <button type="button" onclick="nextPlsvPreset()" class="py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-display font-extrabold cursor-pointer transition">
+                  Soal Lain ↻
+                </button>
+              </div>
             </div>
-
-            <!-- Pemilih Cepat 9 Kartu Flashcard (Snapping Horizontal Strip) -->
-            <div class="snap-strip items-center gap-1.5 pt-1.5 border-t border-white/10" id="mobile-marker-strip" role="region" aria-label="Pilih cepat 9 kartu AR"></div>
           </div>
         </section>
 
@@ -1734,30 +1715,30 @@
     </div>
 
     <!-- ===================================================================
-         PANEL SAMPING DESKTOP: DEK KARTU FLASHCARD FISIK
+         PANEL SAMPING DESKTOP: DEK KARTU MARKER AR (PINDAI DARI LAYAR)
          =================================================================== -->
-    <aside class="desktop-deck w-[332px] hidden lg:flex flex-col gap-4" aria-label="Dek 9 Kartu Flashcard AR">
-      <div class="card-duo p-4 space-y-1.5">
-        <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black">DEK KARTU AR</span>
-          <span class="text-[11px] font-display font-extrabold text-[var(--text-muted)]">Kelas VIII SMP</span>
+    <aside class="desktop-deck w-[348px] hidden lg:flex flex-col gap-3.5" aria-label="Dek 9 Kartu Marker AR">
+      <div class="card-duo p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black">9 KARTU MARKER AR</span>
+          <a href="markers.html" target="_blank" rel="noopener" class="text-[11px] font-display font-black text-[#1CB0F6] no-underline hover:underline">🖨️ Cetak A4 / PDF →</a>
         </div>
-        <h2 class="font-display font-black text-base leading-snug m-0">Dek 9 Kartu Marker AR</h2>
+        <h2 class="font-display font-black text-base leading-snug m-0">Pindai dengan Kamera HP</h2>
         <p class="text-xs font-semibold text-[var(--text-muted)] m-0 leading-relaxed">
-          Klik kartu cetak di bawah atau tekan tombol angka <kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border)] text-[10px] font-black">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border)] text-[10px] font-black">9</kbd> untuk langsung memindai pada kamera AR.
+          Arahkan kamera ponsel yang membuka ARMath Lab ke salah satu kotak hitam di bawah, atau klik kartu untuk memperbesar &amp; memindai di layar.
         </p>
       </div>
 
       <div class="card-duo p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#58CC02]">Aljabar (2 Kartu)</span>
-          <span class="text-[10px] font-bold text-[var(--text-muted)]">Tombol 1–2</span>
+          <span class="text-[10px] font-bold text-[var(--text-muted)]">Ketuk untuk perbesar</span>
         </div>
         <div id="desktop-alg-cards" class="grid grid-cols-1 gap-2"></div>
 
         <div class="flex items-center justify-between pt-2">
           <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#1CB0F6]">7 Bangun Ruang (7 Kartu)</span>
-          <span class="text-[10px] font-bold text-[var(--text-muted)]">Tombol 3–9</span>
+          <span class="text-[10px] font-bold text-[var(--text-muted)]">Ketuk untuk perbesar</span>
         </div>
         <div id="desktop-geo-cards" class="grid grid-cols-2 gap-2"></div>
       </div>
@@ -1777,7 +1758,7 @@
     </div>
     <div id="modal-mat-body" class="p-4 scroll-area space-y-3 text-xs font-semibold leading-relaxed"></div>
     <div class="p-4 border-t-2 border-[var(--border)] grid grid-cols-2 gap-2.5 bg-[var(--bg-app)] shrink-0">
-      <button type="button" id="modal-btn-ar" autofocus class="btn-duo btn-green py-3 text-xs">Lihat di AR 3D</button>
+      <button type="button" id="modal-btn-ar" autofocus class="btn-duo btn-green py-3 text-xs">Pindai di Kamera AR</button>
       <button type="button" id="modal-btn-quiz" class="btn-duo btn-orange py-3 text-xs">Latihan Soal</button>
     </div>
   </dialog>
@@ -1786,9 +1767,14 @@
        NATIVE <dialog> MODAL PANDUAN 9 KARTU MARKER
        ======================================================================= -->
   <dialog id="guide-modal" class="app-dialog" closedby="any" aria-labelledby="guide-modal-title">
-    <div class="px-4 py-3.5 border-b-2 border-[var(--border)] flex items-center justify-between shrink-0">
-      <h1 id="guide-modal-title" class="font-display font-black text-sm m-0">Set 9 Kartu Flashcard Marker</h1>
-      <button type="button" autofocus onclick="closeTopLayer(document.getElementById('guide-modal'))" aria-label="Tutup panduan marker" class="w-9 h-9 rounded-xl bg-[var(--bg-subtle)] font-display font-black text-xs cursor-pointer flex items-center justify-center">✕</button>
+    <div class="px-4 py-3.5 border-b-2 border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+      <h1 id="guide-modal-title" class="font-display font-black text-sm m-0 truncate">9 Kartu Marker Kotak Hitam</h1>
+      <button type="button" autofocus onclick="closeTopLayer(document.getElementById('guide-modal'))" aria-label="Tutup panduan marker" class="w-9 h-9 rounded-xl bg-[var(--bg-subtle)] font-display font-black text-xs cursor-pointer flex items-center justify-center shrink-0">✕</button>
+    </div>
+    <div class="px-3.5 pt-3 pb-1 shrink-0">
+      <a href="markers.html" target="_blank" rel="noopener" class="btn-duo btn-orange w-full py-2.5 text-xs no-underline">
+        🖨️ Buka Halaman Cetak A4 &amp; Layar Penuh
+      </a>
     </div>
     <div id="guide-marker-grid" class="p-3.5 scroll-area grid grid-cols-2 gap-2.5"></div>
   </dialog>
@@ -2013,6 +1999,44 @@
       }
     ];
 
+    /* Pola Marker Kotak Hitam 7x7 (Border 1 sel + Payload 5x5 asimetris, min jarak Hamming >= 10) */
+    const MARKER_PATTERNS = {
+      'MK-ALG-01': [[1,1,0,1,0],[0,1,0,1,0],[1,1,1,0,1],[0,1,0,0,1],[0,1,1,1,0]],
+      'MK-ALG-02': [[1,0,0,1,0],[1,0,1,1,1],[0,1,0,1,1],[0,0,1,0,0],[0,0,1,0,0]],
+      'MK-GEO-01': [[1,0,0,0,0],[1,0,0,0,1],[1,0,0,1,1],[0,1,0,1,1],[0,1,0,0,0]],
+      'MK-GEO-02': [[1,0,1,0,0],[1,0,1,1,0],[0,1,1,1,0],[1,1,0,1,0],[0,0,0,0,0]],
+      'MK-GEO-03': [[1,1,0,1,0],[0,0,0,1,1],[1,0,0,0,0],[1,0,1,1,0],[0,1,0,0,0]],
+      'MK-GEO-04': [[1,1,1,1,0],[0,1,1,0,0],[1,0,0,0,1],[1,0,0,0,0],[0,0,1,0,0]],
+      'MK-GEO-05': [[1,1,0,1,0],[1,0,1,0,1],[1,0,1,1,0],[1,1,1,0,1],[0,0,1,1,0]],
+      'MK-GEO-06': [[1,0,1,1,0],[0,1,0,1,1],[1,0,0,1,0],[0,1,0,0,0],[0,0,0,1,0]],
+      'MK-GEO-07': [[1,0,0,0,0],[1,1,0,0,0],[0,1,0,0,0],[1,0,1,1,1],[0,1,1,0,0]]
+    };
+
+    function drawMarkerMatrix(canvas, code, sizePx) {
+      const pattern = MARKER_PATTERNS[code];
+      if (!pattern || !canvas) return;
+      canvas.width = sizePx;
+      canvas.height = sizePx;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, sizePx, sizePx);
+      const cell = sizePx / 7;
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+          const isBitOn = isBorder ? 1 : pattern[r - 1][c - 1];
+          if (isBitOn) {
+            const x = Math.floor(c * cell);
+            const y = Math.floor(r * cell);
+            const w = Math.ceil((c + 1) * cell) - x;
+            const h = Math.ceil((r + 1) * cell) - y;
+            ctx.fillRect(x, y, w, h);
+          }
+        }
+      }
+    }
+
     /* Bank Soal Kuis Interaktif Diperkaya (10 Soal: 4 Aljabar + 6 Geometri termasuk 2 Touch-to-Identify) */
     const QUIZ_BANK = [
       {
@@ -2129,7 +2153,14 @@
       activeTab: 'home',
       materiFilter: 'ALJABAR',
       activeMarker: 'MK-GEO-06',
-      trackingMode: 'MARKER',
+      cameraFacing: 'environment',
+      cameraActive: false,
+      cameraError: null,
+      markerDetected: false,
+      markerPinned: false,
+      lastSeenTimestamp: 0,
+      expectedMarker: null,
+      pendingTeacherPreset: null,
       renderMode: 'solid',
       showUnsur: false,
       autoRotate: true,
@@ -2575,11 +2606,14 @@
       if (tabName === 'ar') {
         requestAnimationFrame(() => {
           resizeThreeCanvas();
+          startARCamera();
           applyActiveMarkerUI();
+          syncArVisibilityState();
           syncRenderLoopLifecycle();
         });
       } else {
         state.netAutoPlay = false;
+        stopARCamera();
         syncRenderLoopLifecycle();
       }
     }
@@ -2645,7 +2679,7 @@
             ${getModuleIconSVG(m.code, 30)}
           </div>
           <div class="min-w-0">
-            <div class="text-[10px] font-display font-black uppercase text-[var(--text-muted)]">Kartu Flashcard ${m.code}</div>
+            <div class="text-[10px] font-display font-black uppercase text-[var(--text-muted)]">Kartu Marker ${m.code}</div>
             <p class="m-0 mt-0.5 text-xs font-semibold leading-snug">${m.summary}</p>
           </div>
         </div>
@@ -2673,62 +2707,62 @@
     }
 
     /* =========================================================================
-       8. DEK KARTU FLASHCARD (DESKTOP + STRIP MOBILE + PANDUAN)
+       8. DEK KARTU MARKER, KAMERA WEBRTC & DETEKTOR CV KOTAK HITAM 7x7
        ========================================================================= */
     function renderFlashcardDecks() {
       const algDeck = document.getElementById('desktop-alg-cards');
       const geoDeck = document.getElementById('desktop-geo-cards');
-      const mobileStrip = document.getElementById('mobile-marker-strip');
       const guideGrid = document.getElementById('guide-marker-grid');
 
       const algItems = MARKERS.filter(m => m.category === 'ALJABAR');
       const geoItems = MARKERS.filter(m => m.category === 'GEOMETRI');
 
       algDeck.innerHTML = algItems.map((m, idx) => `
-        <button type="button" onclick="openARWithMarker('${m.code}')" data-card="${m.code}" class="deck-card-btn btn-duo btn-neutral justify-between px-3 py-2.5 text-left text-xs w-full">
+        <a href="markers.html?card=${m.code}&view=screen" target="_blank" rel="noopener" data-card="${m.code}" class="deck-card-btn btn-duo btn-neutral justify-between px-2.5 py-2 text-left text-xs w-full no-underline">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0" style="background:${m.color}">
-              ${getModuleIconSVG(m.code, 20)}
+            <div class="w-12 h-12 rounded-xl bg-white border border-slate-300 p-1 shrink-0 flex items-center justify-center">
+              <canvas id="desk-mk-${m.code}" width="40" height="40" class="marker-thumb-canvas"></canvas>
             </div>
             <div class="min-w-0">
               <div class="font-display font-black truncate">${m.name}</div>
-              <div class="text-[10px] font-bold text-[#58CC02]">[${idx + 1}] ${m.code} • ★★★★★</div>
+              <div class="text-[10px] font-bold text-[#58CC02]">[${idx + 1}] ${m.code}</div>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0">Pindai</span>
-        </button>
+          <span class="px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0">Perbesar</span>
+        </a>
       `).join('');
 
       geoDeck.innerHTML = geoItems.map((m, idx) => `
-        <button type="button" onclick="openARWithMarker('${m.code}')" data-card="${m.code}" class="deck-card-btn btn-duo btn-neutral flex-col !items-start px-2.5 py-2 text-left text-xs">
-          <div class="flex items-center justify-between w-full">
+        <a href="markers.html?card=${m.code}&view=screen" target="_blank" rel="noopener" data-card="${m.code}" class="deck-card-btn btn-duo btn-neutral flex-col !items-center p-2 text-center text-xs no-underline">
+          <div class="flex items-center justify-between w-full mb-1">
             <span class="text-[9px] font-display font-black" style="color:${m.color}">${m.code}</span>
-            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-white" style="background:${m.color}">
-              ${getModuleIconSVG(m.code, 15)}
-            </span>
+            <span class="text-[9px] font-bold text-[var(--text-muted)]">#${idx + 3}</span>
           </div>
-          <span class="font-display font-black text-xs leading-tight mt-0.5">${idx + 3}. ${m.name}</span>
-        </button>
-      `).join('');
-
-      mobileStrip.innerHTML = MARKERS.map(m => `
-        <button type="button" onclick="selectMarkerInAR('${m.code}')" data-mstrip="${m.code}" class="mstrip-btn px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black whitespace-nowrap border transition-all bg-white/10 text-white border-white/15 cursor-pointer shrink-0">
-          ${m.shortName}
-        </button>
+          <div class="w-16 h-16 rounded-xl bg-white border border-slate-300 p-1.5 flex items-center justify-center">
+            <canvas id="desk-mk-${m.code}" width="52" height="52" class="marker-thumb-canvas"></canvas>
+          </div>
+          <span class="font-display font-black text-xs leading-tight mt-1">${m.name}</span>
+        </a>
       `).join('');
 
       guideGrid.innerHTML = MARKERS.map(m => `
-        <button type="button" onclick="closeTopLayer(document.getElementById('guide-modal')); openARWithMarker('${m.code}')" class="card-duo card-duo-interactive p-3 flex flex-col gap-1">
+        <a href="markers.html?card=${m.code}&view=screen" target="_blank" rel="noopener" class="card-duo card-duo-interactive p-3 flex flex-col items-center text-center gap-1.5 no-underline text-[var(--text-main)]">
           <div class="flex items-center justify-between w-full">
             <span class="text-[9px] font-display font-black" style="color:${m.color}">${m.code}</span>
-            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-white" style="background:${m.color}">
-              ${getModuleIconSVG(m.code, 16)}
-            </span>
+            <span class="text-[9px] font-bold text-[var(--text-muted)]">${m.subcat || 'Aljabar'}</span>
           </div>
-          <div class="font-display font-black text-xs mt-0.5">${m.name}</div>
-          <div class="text-[10px] text-[var(--text-muted)] font-semibold">Ketuk pindai AR →</div>
-        </button>
+          <div class="w-20 h-20 rounded-xl bg-white border border-slate-300 p-1.5 flex items-center justify-center">
+            <canvas id="guide-mk-${m.code}" width="64" height="64" class="marker-thumb-canvas"></canvas>
+          </div>
+          <div class="font-display font-black text-xs">${m.name}</div>
+          <div class="text-[10px] text-[#1CB0F6] font-extrabold">Buka Layar Penuh →</div>
+        </a>
       `).join('');
+
+      MARKERS.forEach(m => {
+        drawMarkerMatrix(document.getElementById(`desk-mk-${m.code}`), m.code, m.category === 'ALJABAR' ? 40 : 52);
+        drawMarkerMatrix(document.getElementById(`guide-mk-${m.code}`), m.code, 64);
+      });
     }
 
     function openMarkerGuideModal() {
@@ -2748,111 +2782,627 @@
       document.getElementById('btn-net-auto').textContent = '▶ Jaring-Jaring';
     }
 
-    function openARWithMarker(code, silentToast = false) {
-      const changed = state.activeMarker !== code;
-      state.activeMarker = code;
-      if (changed) resetNetControls();
+    function openARWithMarker(code = null) {
+      state.expectedMarker = code;
+      state.markerPinned = false;
+      state.markerDetected = false;
+      state.lastSeenTimestamp = 0;
       if (state.activeTab !== 'ar') {
-        playSfx('scan');
         switchTab('ar');
-        if (!silentToast) showToast(`Kartu ${code} terdeteksi!`);
       } else {
-        selectMarkerInAR(code, silentToast);
+        updateScanPromptUI();
+        syncArVisibilityState();
       }
     }
 
-    function selectMarkerInAR(code, silentToast = false) {
-      playSfx('scan');
-      state.activeMarker = code;
-      resetNetControls();
-      applyActiveMarkerUI();
-      syncRenderLoopLifecycle();
-      if (!silentToast) showToast(`Kartu ${code} terdeteksi!`);
+    function updateScanPromptUI() {
+      const expWrap = document.getElementById('ar-expected-wrap');
+      const reticleBox = document.getElementById('ar-scan-reticle-box');
+      const titleEl = document.getElementById('ar-scan-title');
+      const descEl = document.getElementById('ar-scan-desc');
+      const target = state.expectedMarker ? MARKERS.find(m => m.code === state.expectedMarker) : null;
+      if (target) {
+        expWrap.classList.remove('hidden');
+        reticleBox.classList.add('hidden');
+        drawMarkerMatrix(document.getElementById('ar-expected-canvas'), target.code, 68);
+        titleEl.textContent = `Pindai Kartu ${target.code} (${target.name})`;
+        descEl.textContent = 'Arahkan kamera ke kotak hitam kartu ini di kertas cetak atau layar lain.';
+      } else {
+        expWrap.classList.add('hidden');
+        reticleBox.classList.remove('hidden');
+        titleEl.textContent = 'Arahkan Kamera ke Kartu Marker';
+        descEl.textContent = 'Temukan kotak hitam berpola 7×7 pada kartu cetak atau layar lain untuk memunculkan objek 3D.';
+      }
     }
 
-    function setTrackingMode(mode) {
+    function isArObjectVisible() {
+      if (state.markerPinned) return true;
+      if (!state.markerDetected) return false;
+      return (performance.now() - state.lastSeenTimestamp) < 2500;
+    }
+
+    function togglePinAR() {
+      if (!state.markerPinned && !isArObjectVisible()) return;
       playSfx('tap');
-      state.trackingMode = mode;
-      const bM = document.getElementById('track-marker-btn');
-      const bP = document.getElementById('track-plane-btn');
-      const tbl = document.getElementById('ar-table-marker');
-      const grid = document.getElementById('ar-markerless-plane');
-      const scanLine = document.getElementById('ar-scan-line');
-      if (mode === 'MARKER') {
-        bM.className = 'px-2.5 py-1 rounded-lg text-[10px] font-display font-black bg-[#58CC02] text-white transition-all cursor-pointer';
-        bP.className = 'px-2.5 py-1 rounded-lg text-[10px] font-display font-black text-white/75 transition-all cursor-pointer';
-        tbl.style.opacity = '0.65';
-        grid.classList.add('hidden');
-        scanLine.classList.add('hidden');
+      state.markerPinned = !state.markerPinned;
+      if (state.markerPinned) {
+        anchorTargetX = 0;
+        anchorTargetY = 0;
+        anchorTargetScale = 1.0;
+        showToast(`Objek ${state.activeMarker} dikunci di layar!`);
       } else {
-        bP.className = 'px-2.5 py-1 rounded-lg text-[10px] font-display font-black bg-[#1CB0F6] text-white transition-all cursor-pointer';
-        bM.className = 'px-2.5 py-1 rounded-lg text-[10px] font-display font-black text-white/75 transition-all cursor-pointer';
-        tbl.style.opacity = '0.10';
-        grid.classList.remove('hidden');
-        scanLine.classList.remove('hidden');
-        showToast('Mode Markerless: Deteksi bidang meja aktif');
+        state.markerDetected = false;
+        state.lastSeenTimestamp = 0;
+        showToast('Kunci dilepas — arahkan kamera ke kartu marker.');
+      }
+      syncArVisibilityState();
+    }
+
+    function syncArVisibilityState() {
+      const visible = isArObjectVisible();
+      if (rootGroup) rootGroup.visible = visible;
+
+      const m = MARKERS.find(x => x.code === state.activeMarker) || MARKERS[0];
+      const badge = document.getElementById('ar-marker-badge');
+      const dot = document.getElementById('ar-status-dot');
+      const pinBtn = document.getElementById('btn-pin-ar');
+      const formulaWrap = document.getElementById('ar-formula-wrap');
+      const topCtrls = document.getElementById('ar-3d-controls-top');
+      const scanPrompt = document.getElementById('ar-scan-prompt');
+      const scanLine = document.getElementById('ar-scan-line');
+      const callout = document.getElementById('ar-element-callout');
+
+      const ctrlWaiting = document.getElementById('ctrl-waiting');
+      const ctrlGeo = document.getElementById('ctrl-geometri');
+      const ctrlTiles = document.getElementById('ctrl-tiles');
+      const ctrlPlsv = document.getElementById('ctrl-plsv');
+
+      if (visible) {
+        formulaWrap.classList.remove('hidden');
+        topCtrls.classList.remove('hidden');
+        scanPrompt.classList.add('hidden');
+        scanLine.classList.add('hidden');
+        ctrlWaiting.classList.add('hidden');
+
+        pinBtn.disabled = false;
+        if (state.markerPinned) {
+          badge.textContent = `Terkunci • ${m.code} ${m.shortName}`;
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-[#1CB0F6] shrink-0';
+          pinBtn.textContent = '🔓 Lepas Kunci';
+          pinBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-[#1CB0F6] text-white border border-[#1493D1] cursor-pointer transition-all shrink-0';
+        } else {
+          const liveNow = (performance.now() - state.lastSeenTimestamp) < 400;
+          badge.textContent = liveNow ? `Terdeteksi: ${m.code} • ${m.shortName}` : `Menjaga ${m.code}...`;
+          dot.className = liveNow
+            ? 'w-2.5 h-2.5 rounded-full bg-[#58CC02] shrink-0'
+            : 'w-2.5 h-2.5 rounded-full bg-[#FFC800] shrink-0';
+          pinBtn.textContent = '📌 Kunci di Layar';
+          pinBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer transition-all shrink-0';
+        }
+
+        ctrlGeo.classList.toggle('hidden', m.category !== 'GEOMETRI');
+        ctrlTiles.classList.toggle('hidden', m.code !== 'MK-ALG-02');
+        ctrlPlsv.classList.toggle('hidden', m.code !== 'MK-ALG-01');
+        if (callout && m.category === 'GEOMETRI' && state.showUnsur) {
+          callout.classList.remove('hidden');
+        } else if (callout) {
+          callout.classList.add('hidden');
+        }
+      } else {
+        state.markerDetected = false;
+        formulaWrap.classList.add('hidden');
+        topCtrls.classList.add('hidden');
+        if (callout) callout.classList.add('hidden');
+        if (!state.cameraError) scanPrompt.classList.remove('hidden');
+        scanLine.classList.toggle('hidden', Boolean(state.cameraError));
+        ctrlWaiting.classList.remove('hidden');
+        ctrlGeo.classList.add('hidden');
+        ctrlTiles.classList.add('hidden');
+        ctrlPlsv.classList.add('hidden');
+
+        badge.textContent = 'Mencari Marker...';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#FF9600] shrink-0';
+        pinBtn.disabled = true;
+        pinBtn.textContent = '📌 Kunci';
+        pinBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-white/15 text-white border border-white/20 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0';
+        updateScanPromptUI();
       }
     }
 
     function applyActiveMarkerUI() {
       const m = MARKERS.find(x => x.code === state.activeMarker) || MARKERS[0];
-      markMarkerExplored(m.code);
-
-      document.getElementById('ar-marker-badge').textContent = `${m.code} • ${m.name}`;
-      document.getElementById('table-marker-code').textContent = m.code;
-
-      document.querySelectorAll('.mstrip-btn').forEach(btn => {
-        const active = btn.getAttribute('data-mstrip') === m.code;
-        btn.className = active
-          ? 'mstrip-btn px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black whitespace-nowrap border transition-all bg-[#58CC02] text-white border-[#46A302] cursor-pointer shrink-0'
-          : 'mstrip-btn px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black whitespace-nowrap border transition-all bg-white/10 text-white/85 border-white/15 cursor-pointer shrink-0';
-        if (active) btn.scrollIntoView({ behavior: isReducedMotionActive() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-      });
+      if (isArObjectVisible()) markMarkerExplored(m.code);
 
       document.querySelectorAll('.deck-card-btn').forEach(btn => {
-        const active = btn.getAttribute('data-card') === m.code;
+        const active = btn.getAttribute('data-card') === m.code && isArObjectVisible();
         btn.style.borderColor = active ? '#58CC02' : '';
         btn.style.boxShadow = active ? '0 0 0 2px rgba(88, 204, 2, 0.28)' : '';
       });
 
-      const layer3D = document.getElementById('ar-3d-layer');
-      const layerTiles = document.getElementById('ar-tiles-layer');
-      const layerPlsv = document.getElementById('ar-plsv-layer');
-      const ctrlGeo = document.getElementById('ctrl-geometri');
-      const ctrlTiles = document.getElementById('ctrl-tiles');
-      const ctrlPlsv = document.getElementById('ctrl-plsv');
-
-      layer3D.classList.add('hidden');
-      layerTiles.classList.add('hidden');
-      layerPlsv.classList.add('hidden');
-      ctrlGeo.classList.add('hidden');
-      ctrlTiles.classList.add('hidden');
-      ctrlPlsv.classList.add('hidden');
-
       if (m.code === 'MK-ALG-02') {
-        layerTiles.classList.remove('hidden');
-        ctrlTiles.classList.remove('hidden');
-        if (!state.tilesInitialized) {
-          loadTilesPreset(state.tilesPresetIdx);
-        } else {
-          renderTilesBoard();
-        }
+        if (!state.tilesInitialized) loadTilesPreset(state.tilesPresetIdx);
+        else renderTilesHUD();
+        buildProceduralSolid('MK-ALG-02');
       } else if (m.code === 'MK-ALG-01') {
-        layerPlsv.classList.remove('hidden');
-        ctrlPlsv.classList.remove('hidden');
-        renderPlsv();
+        renderPlsvHUD();
+        buildProceduralSolid('MK-ALG-01');
       } else {
-        layer3D.classList.remove('hidden');
-        ctrlGeo.classList.remove('hidden');
         document.getElementById('dim-slider-name').textContent = m.dimLabel || 'Ukuran';
         buildProceduralSolid(m.code);
         updateGeometryFormulaHUD();
       }
+
+      syncArVisibilityState();
       syncRenderLoopLifecycle();
     }
 
+    /* ----- WEBRTC LIVE CAMERA & REAL-TIME CV DETECTOR ----- */
+    let cameraStream = null;
+    let cvTimerId = null;
+    let cvOffscreenCanvas = null;
+    let cvOffscreenCtx = null;
+
+    async function startARCamera() {
+      const video = document.getElementById('ar-camera-video');
+      const fallback = document.getElementById('ar-camera-fallback');
+      const errMsg = document.getElementById('ar-camera-error-msg');
+      fallback.classList.add('hidden');
+      state.cameraError = null;
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        state.cameraError = 'Browser ini tidak mendukung akses kamera WebRTC (pastikan dibuka via HTTPS).';
+        errMsg.textContent = state.cameraError;
+        fallback.classList.remove('hidden');
+        syncArVisibilityState();
+        return;
+      }
+
+      stopARCamera();
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: state.cameraFacing },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        await video.play();
+        state.cameraActive = true;
+        state.cameraError = null;
+        startCVLoop();
+      } catch (err) {
+        state.cameraActive = false;
+        state.cameraError = err && err.name === 'NotAllowedError'
+          ? 'Izin kamera ditolak. Berikan izin kamera di pengaturan browser lalu coba lagi.'
+          : 'Kamera tidak ditemukan atau sedang dipakai aplikasi lain.';
+        errMsg.textContent = state.cameraError;
+        fallback.classList.remove('hidden');
+        syncArVisibilityState();
+      }
+    }
+
+    function stopARCamera() {
+      stopCVLoop();
+      state.cameraActive = false;
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('ar-camera-video');
+      if (video) video.srcObject = null;
+      clearDetectOverlay();
+    }
+
+    function flipCameraFacing() {
+      playSfx('tap');
+      state.cameraFacing = state.cameraFacing === 'environment' ? 'user' : 'environment';
+      if (state.activeTab === 'ar') startARCamera();
+    }
+
+    function activateCameraFallbackPreview() {
+      playSfx('tap');
+      document.getElementById('ar-camera-fallback').classList.add('hidden');
+      state.activeMarker = state.expectedMarker || state.activeMarker || 'MK-GEO-06';
+      state.markerPinned = true;
+      state.markerDetected = true;
+      state.lastSeenTimestamp = performance.now();
+      anchorTargetX = 0;
+      anchorTargetY = 0;
+      anchorTargetScale = 1.0;
+      applyActiveMarkerUI();
+      showToast(`Mode pratinjau terkunci: ${state.activeMarker}`);
+    }
+
+    function clearDetectOverlay() {
+      const ov = document.getElementById('ar-detect-overlay');
+      if (!ov) return;
+      const ctx = ov.getContext('2d');
+      ctx.clearRect(0, 0, ov.width, ov.height);
+    }
+
+    function drawDetectOverlay(quad, code, cw, ch, cvW, cvH) {
+      const ov = document.getElementById('ar-detect-overlay');
+      if (!ov) return;
+      if (ov.width !== cw || ov.height !== ch) {
+        ov.width = cw;
+        ov.height = ch;
+      }
+      const ctx = ov.getContext('2d');
+      ctx.clearRect(0, 0, cw, ch);
+
+      const sx = cw / cvW, sy = ch / cvH;
+      const pts = quad.map(p => ({ x: p.x * sx, y: p.y * sy }));
+
+      ctx.save();
+      ctx.strokeStyle = '#58CC02';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = 'rgba(88, 204, 2, 0.65)';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Corner dots
+      ctx.fillStyle = '#FFC800';
+      pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Badge text above quad
+      const minY = Math.min(...pts.map(p => p.y));
+      const cx = pts.reduce((s, p) => s + p.x, 0) / 4;
+      ctx.shadowBlur = 0;
+      ctx.font = '900 12px Nunito, sans-serif';
+      const label = `✓ ${code}`;
+      const tw = ctx.measureText(label).width + 16;
+      const bx = Math.max(8, Math.min(cw - tw - 8, cx - tw / 2));
+      const by = Math.max(8, minY - 28);
+      ctx.fillStyle = 'rgba(20, 32, 42, 0.85)';
+      ctx.fillRect(bx, by, tw, 22);
+      ctx.fillStyle = '#58CC02';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx + tw / 2, by + 11);
+      ctx.restore();
+    }
+
+    function startCVLoop() {
+      stopCVLoop();
+      cvTimerId = setInterval(runCVFrame, 68);
+    }
+
+    function stopCVLoop() {
+      if (cvTimerId) {
+        clearInterval(cvTimerId);
+        cvTimerId = null;
+      }
+    }
+
+    function computeUnitSquareHomography(p0, p1, p2, p3) {
+      const dx1 = p1.x - p2.x, dx2 = p3.x - p2.x, sx = p0.x - p1.x + p2.x - p3.x;
+      const dy1 = p1.y - p2.y, dy2 = p3.y - p2.y, sy = p0.y - p1.y + p2.y - p3.y;
+      const det = dx1 * dy2 - dx2 * dy1;
+      if (Math.abs(det) < 1e-6) return null;
+      const g = (sx * dy2 - sy * dx2) / det;
+      const h = (dx1 * sy - dy1 * sx) / det;
+      return [
+        p1.x - p0.x + g * p1.x, p3.x - p0.x + h * p3.x, p0.x,
+        p1.y - p0.y + g * p1.y, p3.y - p0.y + h * p3.y, p0.y,
+        g, h, 1
+      ];
+    }
+
+    function projectUV(H, u, v) {
+      const w = H[6] * u + H[7] * v + H[8];
+      return { x: (H[0] * u + H[1] * v + H[2]) / w, y: (H[3] * u + H[4] * v + H[5]) / w };
+    }
+
+    function convexHull(pts) {
+      pts.sort((a, b) => a.x === b.x ? a.y - b.y : a.x - b.x);
+      const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+      const lower = [];
+      for (const p of pts) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+        lower.push(p);
+      }
+      const upper = [];
+      for (let i = pts.length - 1; i >= 0; i--) {
+        const p = pts[i];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+        upper.push(p);
+      }
+      lower.pop();
+      upper.pop();
+      return lower.concat(upper);
+    }
+
+    function simplifyHullToQuad(hull) {
+      if (hull.length < 4) return null;
+      const pts = hull.slice();
+      const triArea = (a, b, c) => Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) * 0.5;
+      while (pts.length > 4) {
+        let minIdx = 0, minA = Infinity;
+        const n = pts.length;
+        for (let i = 0; i < n; i++) {
+          const a = triArea(pts[(i - 1 + n) % n], pts[i], pts[(i + 1) % n]);
+          if (a < minA) { minA = a; minIdx = i; }
+        }
+        pts.splice(minIdx, 1);
+      }
+      let area2 = 0;
+      for (let i = 0; i < 4; i++) {
+        const p = pts[i], q = pts[(i + 1) % 4];
+        area2 += p.x * q.y - q.x * p.y;
+      }
+      if (area2 < 0) pts.reverse();
+      let best = 0;
+      for (let i = 1; i < 4; i++) {
+        if (pts[i].x + pts[i].y < pts[best].x + pts[best].y) best = i;
+      }
+      return [pts[best], pts[(best + 1) % 4], pts[(best + 2) % 4], pts[(best + 3) % 4]];
+    }
+
+    function detectBlackSquareMarker(gray, W, H) {
+      const sat = new Int32Array((W + 1) * (H + 1));
+      for (let y = 0; y < H; y++) {
+        let rowSum = 0;
+        const rowOff = y * W;
+        const satRow = (y + 1) * (W + 1);
+        const satPrev = y * (W + 1);
+        for (let x = 0; x < W; x++) {
+          rowSum += gray[rowOff + x];
+          sat[satRow + x + 1] = sat[satPrev + x + 1] + rowSum;
+        }
+      }
+
+      const R = 14;
+      const bin = new Uint8Array(W * H);
+      for (let y = 0; y < H; y++) {
+        const y0 = Math.max(0, y - R), y1 = Math.min(H - 1, y + R);
+        for (let x = 0; x < W; x++) {
+          const x0 = Math.max(0, x - R), x1 = Math.min(W - 1, x + R);
+          const area = (x1 - x0 + 1) * (y1 - y0 + 1);
+          const sum = sat[(y1 + 1) * (W + 1) + (x1 + 1)]
+                    - sat[y0 * (W + 1) + (x1 + 1)]
+                    - sat[(y1 + 1) * (W + 1) + x0]
+                    + sat[y0 * (W + 1) + x0];
+          const g = gray[y * W + x];
+          if (g < (sum / area) - 9 && g < 172) bin[y * W + x] = 1;
+        }
+      }
+
+      const visited = new Uint8Array(W * H);
+      const queue = new Int32Array(W * H);
+      const candidates = [];
+      for (let i = 0; i < W * H; i++) {
+        if (!bin[i] || visited[i]) continue;
+        let head = 0, tail = 0;
+        queue[tail++] = i;
+        visited[i] = 1;
+        let minX = W, maxX = 0, minY = H, maxY = 0;
+        const borderPts = [];
+        while (head < tail) {
+          const idx = queue[head++];
+          const x = idx % W, y = (idx / W) | 0;
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+          let isBoundary = (x === 0 || x === W - 1 || y === 0 || y === H - 1);
+          const nbs = [
+            x > 0 ? idx - 1 : -1,
+            x < W - 1 ? idx + 1 : -1,
+            y > 0 ? idx - W : -1,
+            y < H - 1 ? idx + W : -1
+          ];
+          for (let k = 0; k < 4; k++) {
+            const nb = nbs[k];
+            if (nb >= 0) {
+              if (bin[nb]) {
+                if (!visited[nb]) { visited[nb] = 1; queue[tail++] = nb; }
+              } else {
+                isBoundary = true;
+              }
+            }
+          }
+          if (isBoundary) borderPts.push({ x, y });
+        }
+        const bw = maxX - minX + 1, bh = maxY - minY + 1;
+        if (bw >= 24 && bh >= 24 && bw < W * 0.96 && bh < H * 0.96 && tail >= bw * bh * 0.22) {
+          const ratio = Math.max(bw, bh) / Math.min(bw, bh);
+          if (ratio <= 2.2 && borderPts.length >= 16) {
+            candidates.push({ borderPts, area: bw * bh });
+          }
+        }
+      }
+
+      candidates.sort((a, b) => b.area - a.area);
+      const sampleGray = (fx, fy) => {
+        const x = Math.max(0, Math.min(W - 1, Math.round(fx)));
+        const y = Math.max(0, Math.min(H - 1, Math.round(fy)));
+        return gray[y * W + x];
+      };
+
+      for (const cand of candidates.slice(0, 8)) {
+        const hull = convexHull(cand.borderPts);
+        const quad = simplifyHullToQuad(hull);
+        if (!quad) continue;
+        const Hom = computeUnitSquareHomography(quad[0], quad[1], quad[2], quad[3]);
+        if (!Hom) continue;
+
+        // Sample quiet zone using upper-half median to stay immune to nearby text labels
+        const qVals = [];
+        for (const s of [0.2, 0.5, 0.8]) {
+          for (const [u, v] of [[s, -0.09], [s, 1.09], [-0.09, s], [1.09, s]]) {
+            const p = projectUV(Hom, u, v);
+            if (p.x >= 0 && p.x < W && p.y >= 0 && p.y < H) qVals.push(sampleGray(p.x, p.y));
+          }
+        }
+        if (qVals.length < 4) continue;
+        qVals.sort((a, b) => a - b);
+        const whiteRef = qVals[Math.floor(qVals.length * 0.68)];
+
+        const cells = Array.from({ length: 7 }, () => Array(7).fill(0));
+        let borderSum = 0, borderCnt = 0;
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            let sum = 0;
+            for (const dy of [-0.14, 0, 0.14]) {
+              for (const dx of [-0.14, 0, 0.14]) {
+                const p = projectUV(Hom, (c + 0.5 + dx) / 7, (r + 0.5 + dy) / 7);
+                sum += sampleGray(p.x, p.y);
+              }
+            }
+            const val = sum / 9;
+            cells[r][c] = val;
+            if (r === 0 || r === 6 || c === 0 || c === 6) {
+              borderSum += val;
+              borderCnt++;
+            }
+          }
+        }
+        const blackRef = borderSum / borderCnt;
+        if (whiteRef - blackRef < 20) continue;
+
+        const thresh = (blackRef + whiteRef) * 0.5;
+        let borderDarkOk = 0;
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            if ((r === 0 || r === 6 || c === 0 || c === 6) && cells[r][c] < thresh + 14) {
+              borderDarkOk++;
+            }
+          }
+        }
+        if (borderDarkOk < 20) continue;
+
+        const inner = Array.from({ length: 5 }, (_, r) =>
+          Array.from({ length: 5 }, (_, c) => (cells[r + 1][c + 1] < thresh ? 1 : 0))
+        );
+
+        let bestCode = null, bestDist = 99, bestRot = 0;
+        for (const [code, pat] of Object.entries(MARKER_PATTERNS)) {
+          for (let rot = 0; rot < 4; rot++) {
+            let d = 0;
+            for (let r = 0; r < 5; r++) {
+              for (let c = 0; c < 5; c++) {
+                let sr = r, sc = c;
+                if (rot === 1) { sr = c; sc = 4 - r; }
+                else if (rot === 2) { sr = 4 - r; sc = 4 - c; }
+                else if (rot === 3) { sr = 4 - c; sc = r; }
+                if (inner[sr][sc] !== pat[r][c]) d++;
+              }
+            }
+            if (d < bestDist) {
+              bestDist = d;
+              bestCode = code;
+              bestRot = rot;
+            }
+          }
+        }
+        if (bestCode && bestDist <= 3) {
+          return { code: bestCode, dist: bestDist, rot: bestRot, quad };
+        }
+      }
+      return null;
+    }
+
+    function runCVFrame() {
+      if (state.activeTab !== 'ar' || !state.cameraActive) return;
+      if (state.markerPinned) {
+        clearDetectOverlay();
+        return;
+      }
+
+      const video = document.getElementById('ar-camera-video');
+      const wrap = document.getElementById('ar-viewport-wrap');
+      if (!video || !wrap || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+
+      const cw = wrap.clientWidth || 360;
+      const ch = wrap.clientHeight || 420;
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+
+      const scale = Math.max(cw / vw, ch / vh);
+      const srcW = cw / scale;
+      const srcH = ch / scale;
+      const srcX = (vw - srcW) * 0.5;
+      const srcY = (vh - srcH) * 0.5;
+
+      const cvW = 200;
+      const cvH = Math.max(120, Math.round(200 * ch / cw));
+
+      if (!cvOffscreenCanvas) {
+        cvOffscreenCanvas = document.createElement('canvas');
+        cvOffscreenCtx = cvOffscreenCanvas.getContext('2d', { willReadFrequently: true });
+      }
+      if (cvOffscreenCanvas.width !== cvW || cvOffscreenCanvas.height !== cvH) {
+        cvOffscreenCanvas.width = cvW;
+        cvOffscreenCanvas.height = cvH;
+      }
+
+      cvOffscreenCtx.drawImage(video, srcX, srcY, srcW, srcH, 0, 0, cvW, cvH);
+      const imgData = cvOffscreenCtx.getImageData(0, 0, cvW, cvH).data;
+      const gray = new Uint8Array(cvW * cvH);
+      for (let i = 0, p = 0; i < gray.length; i++, p += 4) {
+        gray[i] = ((imgData[p] * 77 + imgData[p + 1] * 150 + imgData[p + 2] * 29) >> 8);
+      }
+
+      const hit = detectBlackSquareMarker(gray, cvW, cvH);
+      if (hit) {
+        const wasVisible = isArObjectVisible();
+        const codeChanged = state.activeMarker !== hit.code;
+        state.markerDetected = true;
+        state.lastSeenTimestamp = performance.now();
+
+        drawDetectOverlay(hit.quad, hit.code, cw, ch, cvW, cvH);
+
+        // Anchor 3D object smoothly onto marker viewport position & apparent scale
+        const cx = hit.quad.reduce((s, p) => s + p.x, 0) / 4;
+        const cy = hit.quad.reduce((s, p) => s + p.y, 0) / 4;
+        const nx = (cx / cvW) - 0.5;
+        const ny = (cy / cvH) - 0.5;
+        const span = 4.0 * (camera ? camera.aspect : 1);
+        anchorTargetX = Math.max(-1.05, Math.min(1.05, nx * span * 0.72));
+        anchorTargetY = Math.max(-0.95, Math.min(0.95, -ny * 3.8 * 0.65));
+        const edgePx = Math.hypot(hit.quad[1].x - hit.quad[0].x, hit.quad[1].y - hit.quad[0].y);
+        anchorTargetScale = Math.max(0.75, Math.min(1.25, (edgePx / cvW) * 2.1));
+
+        if (codeChanged || !wasVisible) {
+          playSfx('scan');
+          if (codeChanged) resetNetControls();
+          state.activeMarker = hit.code;
+          if (state.pendingTeacherPreset && state.pendingTeacherPreset.code === hit.code) {
+            const p = state.pendingTeacherPreset;
+            state.pendingTeacherPreset = null;
+            state.renderMode = p.enableUnsur ? 'transparent' : 'solid';
+            state.showUnsur = Boolean(p.enableUnsur);
+            if (p.netPct > 0) {
+              state.netT = p.netPct / 100;
+              const ns = document.getElementById('net-slider');
+              if (ns) {
+                ns.value = p.netPct;
+                syncSliderVisual(ns);
+                document.getElementById('net-pct-label').textContent = `${p.netPct}%`;
+              }
+            }
+          }
+          applyActiveMarkerUI();
+          showToast(`Kartu ${hit.code} terdeteksi!`);
+        } else {
+          syncArVisibilityState();
+        }
+      } else {
+        clearDetectOverlay();
+        syncArVisibilityState();
+      }
+    }
+
     /* =========================================================================
-       9. MODUL UBIN ALJABAR (ALGEBRA TILES + ZERO PAIRS VISUAL PAIRING)
+       9. MODUL UBIN ALJABAR 3D (ALGEBRA TILES + ZERO PAIRS 3D)
        ========================================================================= */
     const TILES_PRESETS = [
       {
@@ -2892,7 +3442,8 @@
       state.tilesGrouped = false;
       state.tilesInitialized = true;
       updateGroupBtnLabel();
-      renderTilesBoard();
+      renderTilesHUD();
+      if (state.activeMarker === 'MK-ALG-02') buildProceduralSolid('MK-ALG-02');
     }
 
     function nextTilesPreset() {
@@ -2909,20 +3460,22 @@
       }
       playSfx('tap');
       state.tiles.push({ id: tileIdCounter++, kind, sign });
-      renderTilesBoard();
+      renderTilesHUD();
+      if (state.activeMarker === 'MK-ALG-02') buildProceduralSolid('MK-ALG-02');
     }
 
     function removeTileById(id) {
       if (state.isEliminating) return;
       playSfx('tap');
       state.tiles = state.tiles.filter(t => t.id !== id);
-      renderTilesBoard();
+      renderTilesHUD();
+      if (state.activeMarker === 'MK-ALG-02') buildProceduralSolid('MK-ALG-02');
     }
 
     function updateGroupBtnLabel() {
       const btn = document.getElementById('btn-group-tiles');
       if (btn) {
-        btn.textContent = state.tilesGrouped ? 'Tampilan Campur' : 'Kelompokkan Suku';
+        btn.textContent = state.tilesGrouped ? 'Campurkan' : 'Kelompokkan';
       }
     }
 
@@ -2931,10 +3484,11 @@
       playSfx('tap');
       state.tilesGrouped = !state.tilesGrouped;
       updateGroupBtnLabel();
-      renderTilesBoard();
+      renderTilesHUD();
+      if (state.activeMarker === 'MK-ALG-02') buildProceduralSolid('MK-ALG-02');
       showToast(state.tilesGrouped
-        ? 'Suku sejenis & Pasangan Nol dikelompokkan!'
-        : 'Ubin ditampilkan dalam susunan campuran.');
+        ? 'Suku sejenis & Pasangan Nol dikelompokkan di meja 3D!'
+        : 'Ubin 3D ditampilkan dalam susunan campuran.');
     }
 
     function countZeroPairs() {
@@ -2957,9 +3511,8 @@
       state.isEliminating = true;
       state.tilesGrouped = true;
       updateGroupBtnLabel();
-      renderTilesBoard();
+      renderTilesHUD();
 
-      playSfx('zero');
       const toRemove = new Set();
       ['x2', 'x', '1'].forEach(k => {
         const pos = state.tiles.filter(t => t.kind === k && t.sign === 1);
@@ -2971,23 +3524,22 @@
         }
       });
 
-      toRemove.forEach(id => {
-        const el = document.querySelector(`[data-tile-id="${id}"]`);
-        if (el) {
-          el.textContent = '0!';
-          el.classList.add('anim-cancel');
-        }
-      });
+      eliminatingTileIds = toRemove;
+      eliminateAnimStart = performance.now();
+      if (state.activeMarker === 'MK-ALG-02') buildProceduralSolid('MK-ALG-02');
+      playSfx('zero');
 
       setTimeout(() => {
+        eliminatingTileIds = null;
         state.tiles = state.tiles.filter(t => !toRemove.has(t.id));
         state.isEliminating = false;
-        renderTilesBoard();
+        renderTilesHUD();
+        if (state.activeMarker === 'MK-ALG-02') buildProceduralSolid('MK-ALG-02');
         launchConfetti();
         markMissionDone('zero');
         addXP(10);
         showToast(`${pairsCount} Pasangan Nol saling meniadakan (= 0)!`);
-      }, isReducedMotionActive() ? 50 : 440);
+      }, isReducedMotionActive() ? 60 : 440);
     }
 
     function formatSimplifiedAlgebra() {
@@ -3009,80 +3561,20 @@
       return parts.length ? parts.join('') : '0';
     }
 
-    function makeTileButtonHTML(t) {
-      const cls = `tile-${t.kind}-${t.sign > 0 ? 'pos' : 'neg'}`;
-      const txt = t.kind === 'x2' ? (t.sign > 0 ? '+x²' : '−x²') : t.kind === 'x' ? (t.sign > 0 ? '+x' : '−x') : (t.sign > 0 ? '+1' : '−1');
-      return `<button type="button" data-tile-id="${t.id}" onclick="removeTileById(${t.id})" aria-label="Ubin ${txt}, ketuk untuk hapus" title="Ketuk untuk hapus" class="alg-tile ${cls}">${txt}</button>`;
-    }
-
-    function renderTilesBoard() {
-      const board = document.getElementById('tiles-board');
-
-      if (!state.tilesGrouped) {
-        const html = state.tiles.length
-          ? state.tiles.map(makeTileButtonHTML).join('')
-          : `<span class="text-xs font-semibold text-[var(--text-muted)] italic">Meja kosong (Nilai = 0). Tambahkan ubin di bawah!</span>`;
-        board.innerHTML = `
-          <div class="rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] p-3 flex-1 flex flex-col justify-center">
-            <div class="text-[10px] font-display font-black uppercase text-[var(--text-muted)] mb-2 flex justify-between">
-              <span>Area Meja Campuran</span>
-              <span>Ketuk "Kelompokkan Suku" untuk melihat Pasangan Nol</span>
-            </div>
-            <div class="flex flex-wrap gap-2 items-center justify-center py-2">${html}</div>
-          </div>
-        `;
-      } else {
-        const groups = [
-          { key: 'x2', title: 'Suku x²' },
-          { key: 'x',  title: 'Suku x' },
-          { key: '1',  title: 'Konstanta' }
-        ];
-
-        board.innerHTML = groups.map(g => {
-          const pos = state.tiles.filter(t => t.kind === g.key && t.sign === 1);
-          const neg = state.tiles.filter(t => t.kind === g.key && t.sign === -1);
-          const pairCount = Math.min(pos.length, neg.length);
-
-          let contentHtml = '';
-          for (let i = 0; i < pairCount; i++) {
-            contentHtml += `
-              <div class="zero-pair-box" title="Pasangan Nol = 0">
-                ${makeTileButtonHTML(pos[i])}
-                <span class="text-[10px] font-display font-black text-[#FF9600]">+</span>
-                ${makeTileButtonHTML(neg[i])}
-              </div>
-            `;
-          }
-          for (let i = pairCount; i < pos.length; i++) contentHtml += makeTileButtonHTML(pos[i]);
-          for (let i = pairCount; i < neg.length; i++) contentHtml += makeTileButtonHTML(neg[i]);
-
-          if (!contentHtml) {
-            contentHtml = `<span class="text-[11px] font-semibold text-[var(--text-muted)] italic">Kosong (0)</span>`;
-          }
-
-          return `
-            <div class="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border)] px-2.5 py-2">
-              <div class="flex items-center justify-between text-[9px] font-display font-black uppercase text-[var(--text-muted)] mb-1.5">
-                <span>${g.title}</span>
-                ${pairCount > 0 ? `<span class="text-[#FF9600]">${pairCount} Pasangan Nol (= 0)</span>` : ''}
-              </div>
-              <div class="flex flex-wrap gap-1.5 items-center">${contentHtml}</div>
-            </div>
-          `;
-        }).join('');
-      }
-
+    function renderTilesHUD() {
       const pairs = countZeroPairs();
+      document.getElementById('tiles-problem-label').textContent = TILES_PRESETS[state.tilesPresetIdx % TILES_PRESETS.length].label;
       document.getElementById('zero-pair-badge').textContent = `${pairs} Pasangan Nol`;
-      document.getElementById('ar-formula-title').textContent = 'Bentuk Aljabar Tersederhana';
+      document.getElementById('ar-formula-title').textContent = 'Ubin Aljabar 3D (Ketuk balok untuk hapus)';
       document.getElementById('ar-formula-main').textContent = TILES_PRESETS[state.tilesPresetIdx % TILES_PRESETS.length].label;
-      document.getElementById('ar-formula-dims').textContent = `Total ${state.tiles.length} ubin aktif • ${pairs} pasangan nol`;
+      document.getElementById('ar-formula-dims').textContent = `${state.tiles.length} ubin 3D • ${pairs} pasangan nol`;
+      document.getElementById('ar-calc-label').textContent = 'Hasil';
       document.getElementById('ar-calc-value').textContent = formatSimplifiedAlgebra();
-      document.getElementById('ar-calc-sub').textContent = pairs === 0 ? 'Sudah sederhana ✓' : 'Bisa disederhanakan';
+      document.getElementById('ar-calc-sub').textContent = pairs === 0 ? 'Sederhana ✓' : 'Bisa disederhanakan';
     }
 
     /* =========================================================================
-       10. MODUL PLSV (TIMBANGAN EKUIVALENSI BERTAHAP + KONSTANTA POSITIF/NEGATIF)
+       10. MODUL PLSV 3D (TIMBANGAN EKUIVALENSI BERTAHAP)
        ========================================================================= */
     const PLSV_PRESETS = [
       { a: 3, b: 6, c: 18, ans: 4 },
@@ -3095,34 +3587,35 @@
       playSfx('tap');
       state.plsvPresetIdx = (state.plsvPresetIdx + 1) % PLSV_PRESETS.length;
       state.plsvStep = 0;
-      renderPlsv();
+      renderPlsvHUD();
+      if (state.activeMarker === 'MK-ALG-01') buildProceduralSolid('MK-ALG-01');
     }
 
     function resetPlsv() {
       playSfx('tap');
       state.plsvStep = 0;
-      renderPlsv();
+      renderPlsvHUD();
+      if (state.activeMarker === 'MK-ALG-01') buildProceduralSolid('MK-ALG-01');
     }
 
-    function nudgeScaleBeam() {
-      const beam = document.getElementById('plsv-beam-wrap');
-      if (!beam || isReducedMotionActive()) return;
-      beam.style.transform = 'rotate(-3.2deg)';
-      setTimeout(() => { beam.style.transform = 'rotate(2.2deg)'; }, 140);
-      setTimeout(() => { beam.style.transform = 'rotate(0deg)'; }, 300);
+    function nudgeScaleBeam3D() {
+      if (isReducedMotionActive()) return;
+      plsvTiltImpulse = -0.14;
     }
 
     function runPlsvStep(stepNum) {
       if (stepNum === 1 && state.plsvStep === 0) {
         playSfx('zero');
         state.plsvStep = 1;
-        nudgeScaleBeam();
-        renderPlsv();
+        renderPlsvHUD();
+        if (state.activeMarker === 'MK-ALG-01') buildProceduralSolid('MK-ALG-01');
+        nudgeScaleBeam3D();
       } else if (stepNum === 2 && state.plsvStep === 1) {
         playSfx('win');
         state.plsvStep = 2;
-        nudgeScaleBeam();
-        renderPlsv();
+        renderPlsvHUD();
+        if (state.activeMarker === 'MK-ALG-01') buildProceduralSolid('MK-ALG-01');
+        nudgeScaleBeam3D();
         launchConfetti();
         addXP(15);
         showToast('Persamaan PLSV terselesaikan!');
@@ -3131,15 +3624,9 @@
       }
     }
 
-    function renderPlsv() {
+    function renderPlsvHUD() {
       const p = PLSV_PRESETS[state.plsvPresetIdx];
-      const leftVis = document.getElementById('plsv-left-visual');
-      const rightVis = document.getElementById('plsv-right-visual');
-      const leftOp = document.getElementById('plsv-left-op');
-      const rightOp = document.getElementById('plsv-right-op');
-      const eqDisp = document.getElementById('plsv-eq-display');
       const note = document.getElementById('plsv-step-note');
-      const hist = document.getElementById('plsv-history');
       const b1 = document.getElementById('btn-plsv-step1');
       const b2 = document.getElementById('btn-plsv-step2');
 
@@ -3152,80 +3639,67 @@
       b1.textContent = `1. ${invOpWord} ${absB}`;
       b2.textContent = `2. Bagi ${p.a}`;
 
-      let leftHtml = '';
-      let rightHtml = '';
-
+      let eqStr = `${p.a}x ${bSign} = ${p.c}`;
+      let detailStr = `Diketahui: ${p.a}x ${bSign} = ${p.c}`;
       if (state.plsvStep === 0) {
-        eqDisp.textContent = `${p.a}x ${bSign} = ${p.c}`;
-        for (let i = 0; i < p.a; i++) leftHtml += `<div class="alg-tile tile-x-pos pointer-events-none">x</div>`;
-        leftHtml += p.b >= 0
-          ? `<div class="px-2.5 py-1 rounded-lg bg-[#FFC800] text-[#303940] font-display font-black text-xs">+${absB}</div>`
-          : `<div class="px-2.5 py-1 rounded-lg bg-[#FF4B4B] text-white font-display font-black text-xs">−${absB}</div>`;
-        rightHtml = `<div class="px-3.5 py-2 rounded-xl bg-[#1CB0F6] text-white font-display font-black text-base tabular-nums">${p.c}</div>`;
         note.textContent = `Langkah 1: ${invOpWord} kedua ruas dengan ${absB} agar suku ${p.a}x berdiri sendiri.`;
-        hist.textContent = `Diketahui: ${p.a}x ${bSign} = ${p.c}`;
-        leftOp.classList.add('hidden');
-        rightOp.classList.add('hidden');
         b1.disabled = false;
         b2.disabled = false;
         b2.style.opacity = '0.55';
       } else if (state.plsvStep === 1) {
-        eqDisp.textContent = `${p.a}x = ${rhsAfterB}`;
-        for (let i = 0; i < p.a; i++) leftHtml += `<div class="alg-tile tile-x-pos pointer-events-none anim-pop">x</div>`;
-        rightHtml = `<div class="px-3.5 py-2 rounded-xl bg-[#1CB0F6] text-white font-display font-black text-base anim-pop tabular-nums">${rhsAfterB}</div>`;
+        eqStr = `${p.a}x = ${rhsAfterB}`;
+        detailStr = `Kedua ruas (${invOpBadge}) → ${p.a}x = ${rhsAfterB}`;
         note.textContent = `Langkah 2: Bagi kedua ruas dengan koefisien ${p.a} untuk mencari nilai 1x.`;
-        hist.textContent = `Kedua ruas (${invOpBadge})  →  ${p.a}x = ${rhsAfterB}`;
-        leftOp.textContent = invOpBadge;
-        rightOp.textContent = invOpBadge;
-        leftOp.classList.remove('hidden');
-        rightOp.classList.remove('hidden');
         b1.disabled = true;
         b2.disabled = false;
         b2.style.opacity = '1';
       } else {
-        eqDisp.textContent = `x = ${p.ans}`;
-        leftHtml = `<div class="alg-tile tile-x-pos pointer-events-none anim-pop">1x</div>`;
-        rightHtml = `<div class="px-4 py-2 rounded-xl bg-[#58CC02] text-white font-display font-black text-lg anim-pop tabular-nums">${p.ans}</div>`;
+        eqStr = `x = ${p.ans}`;
+        detailStr = `Cek: ${p.a}(${p.ans}) ${bSign} = ${p.c} ✓`;
         note.textContent = `Selesai! Kedua ruas tetap seimbang saat x = ${p.ans}.`;
-        hist.textContent = `Cek: ${p.a}(${p.ans}) ${bSign} = ${p.c} (Benar ✓)`;
-        leftOp.textContent = `÷ ${p.a}`;
-        rightOp.textContent = `÷ ${p.a}`;
-        leftOp.classList.remove('hidden');
-        rightOp.classList.remove('hidden');
         b1.disabled = true;
         b2.disabled = true;
         b2.style.opacity = '';
       }
 
-      leftVis.innerHTML = leftHtml;
-      rightVis.innerHTML = rightHtml;
-
-      document.getElementById('ar-formula-title').textContent = 'Persamaan Linear Satu Variabel';
-      document.getElementById('ar-formula-main').textContent = `Persamaan: ${eqDisp.textContent}`;
-      document.getElementById('ar-formula-dims').textContent = `Koefisien a = ${p.a} • Konstanta b = ${p.b}, c = ${p.c}`;
+      document.getElementById('ar-formula-title').textContent = 'Timbangan Ekuivalensi PLSV 3D';
+      document.getElementById('ar-formula-main').textContent = eqStr;
+      document.getElementById('ar-formula-dims').textContent = detailStr;
+      document.getElementById('ar-calc-label').textContent = 'Status';
       document.getElementById('ar-calc-value').textContent = state.plsvStep === 2 ? `x = ${p.ans} ✓` : `Langkah ${state.plsvStep}/2`;
-      document.getElementById('ar-calc-sub').textContent = state.plsvStep === 2 ? 'Ekuivalen ✓' : 'Neraca Seimbang';
+      document.getElementById('ar-calc-sub').textContent = state.plsvStep === 2 ? 'Ekuivalen ✓' : 'Seimbang';
     }
 
     /* =========================================================================
-       11. THREE.JS MESIN 3D PROSEDURAL — 7 BANGUN RUANG & JARING-JARING AKURAT
+       11. THREE.JS MESIN 3D PROSEDURAL — 9 KARTU FULL 3D AR (7 GEOMETRI + ALJABAR)
        ========================================================================= */
     let scene, camera, renderer, rootGroup, solidContainer, shadowDisc;
-    let isDragging = false, prevX = 0, prevY = 0;
+    let isDragging = false, prevX = 0, prevY = 0, downX = 0, downY = 0;
     let pinchStartDist = null;
     let targetRotX = 0.42, targetRotY = 0.56;
     let baseCamDist = 5.3;
     let userZoomOffset = 0;
+    let anchorTargetX = 0, anchorTargetY = 0, anchorTargetScale = 1.0;
     let currentNetUpdater = null;
     let rafId = null;
     let arLayerVisible = true;
+    let plsvBeam3D = null;
+    let plsvTiltImpulse = 0;
+    let plsvTiltVel = 0;
+    let tileHitMeshes = [];
+    let eliminatingTileIds = null;
+    let eliminateAnimStart = 0;
+    let raycaster = null;
 
     function disposeObject3D(obj) {
       obj.traverse(node => {
         if (node.geometry) node.geometry.dispose();
         if (node.material) {
-          if (Array.isArray(node.material)) node.material.forEach(m => m.dispose());
-          else node.material.dispose();
+          const mats = Array.isArray(node.material) ? node.material : [node.material];
+          mats.forEach(m => {
+            if (m.map) m.map.dispose();
+            m.dispose();
+          });
         }
       });
     }
@@ -3238,6 +3712,24 @@
         disposeObject3D(child);
       }
       currentNetUpdater = null;
+      plsvBeam3D = null;
+      tileHitMeshes = [];
+    }
+
+    function tryRaycastTileTap(clientX, clientY) {
+      if (!raycaster || !camera || state.activeMarker !== 'MK-ALG-02' || !tileHitMeshes.length || !isArObjectVisible()) return;
+      const canvas = document.getElementById('three-canvas');
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ndc = new THREE.Vector2(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(tileHitMeshes, false);
+      if (hits.length > 0 && hits[0].object?.userData?.tileId) {
+        removeTileById(hits[0].object.userData.tileId);
+      }
     }
 
     function initThreeJS() {
@@ -3247,20 +3739,19 @@
         camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
         camera.position.set(0, 1.45, baseCamDist);
         camera.lookAt(0, 0, 0);
+        raycaster = new THREE.Raycaster();
 
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-        // 3-Point Studio + Hemisphere Lighting
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x3b4f62, 0.85));
-        const keyLight = new THREE.DirectionalLight(0xffffff, 0.82);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x3b4f62, 0.88));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 0.84);
         keyLight.position.set(4, 7, 5);
         scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.42);
+        const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.44);
         rimLight.position.set(-5, 1, -4);
         scene.add(rimLight);
 
-        // Soft Contact Shadow Disc on Virtual Desk
         const shadowGeo = new THREE.CircleGeometry(1.45, 32);
         const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false });
         shadowDisc = new THREE.Mesh(shadowGeo, shadowMat);
@@ -3269,23 +3760,30 @@
         scene.add(shadowDisc);
 
         rootGroup = new THREE.Group();
+        rootGroup.visible = false;
         scene.add(rootGroup);
 
         solidContainer = new THREE.Group();
         rootGroup.add(solidContainer);
 
-        const onStart = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+        const onStart = (x, y) => { isDragging = true; prevX = x; prevY = y; downX = x; downY = y; };
         const onMove = (x, y) => {
           if (!isDragging) return;
           targetRotY += (x - prevX) * 0.012;
           targetRotX = Math.max(-1.25, Math.min(1.25, targetRotX + (y - prevY) * 0.012));
           prevX = x; prevY = y;
         };
-        const onEnd = () => { isDragging = false; pinchStartDist = null; };
+        const onEnd = (endX, endY) => {
+          if (isDragging && endX !== undefined && Math.hypot(endX - downX, endY - downY) < 8) {
+            tryRaycastTileTap(endX, endY);
+          }
+          isDragging = false;
+          pinchStartDist = null;
+        };
 
         canvas.addEventListener('mousedown', e => onStart(e.clientX, e.clientY));
         window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
-        window.addEventListener('mouseup', onEnd);
+        window.addEventListener('mouseup', e => onEnd(e.clientX, e.clientY));
 
         canvas.addEventListener('wheel', e => {
           e.preventDefault();
@@ -3314,9 +3812,11 @@
             pinchStartDist = dist;
           }
         }, { passive: true });
-        canvas.addEventListener('touchend', onEnd);
+        canvas.addEventListener('touchend', e => {
+          const ch = e.changedTouches && e.changedTouches[0];
+          onEnd(ch ? ch.clientX : undefined, ch ? ch.clientY : undefined);
+        });
 
-        // Efficient Background Processing: Pause Three.js rAF via contentvisibilityautostatechange + fallback
         const layer3D = document.getElementById('ar-3d-layer');
         if ('contentVisibility' in document.documentElement.style) {
           layer3D.addEventListener('contentvisibilityautostatechange', (event) => {
@@ -3331,7 +3831,14 @@
           io.observe(layer3D);
         }
 
-        document.addEventListener('visibilitychange', syncRenderLoopLifecycle);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            stopARCamera();
+          } else if (state.activeTab === 'ar' && !state.cameraActive && !state.cameraError) {
+            startARCamera();
+          }
+          syncRenderLoopLifecycle();
+        });
 
         resizeThreeCanvas();
         window.addEventListener('resize', resizeThreeCanvas);
@@ -3341,12 +3848,10 @@
     }
 
     function shouldRunRenderLoop() {
-      const is3DMarker = !state.activeMarker.startsWith('MK-ALG');
       return Boolean(
         renderer && scene && camera &&
         !document.hidden &&
         state.activeTab === 'ar' &&
-        is3DMarker &&
         arLayerVisible
       );
     }
@@ -3428,21 +3933,246 @@
       return grp;
     }
 
+    function makeBlockLabelTexture(bgHex, textHex, label, borderHex = '#FFFFFF') {
+      const cv = document.createElement('canvas');
+      cv.width = 256;
+      cv.height = 256;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = borderHex;
+      ctx.lineWidth = 14;
+      ctx.strokeRect(10, 10, 236, 236);
+      ctx.fillStyle = textHex;
+      ctx.font = label.length > 2 ? '900 88px Nunito, sans-serif' : '900 112px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, 128, 132);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter;
+      return tex;
+    }
+
+    function makeLabeledBox(w, h, d, colorHex, labelText, textHex = '#FFFFFF') {
+      const cssHex = '#' + colorHex.toString(16).padStart(6, '0');
+      const tex = makeBlockLabelTexture(cssHex, textHex, labelText, 'rgba(255,255,255,0.65)');
+      const sideMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.36, metalness: 0.08 });
+      const labelMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, metalness: 0.05 });
+      // Materials: +x, -x, +y (top), -y, +z (front), -z (back)
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [sideMat, sideMat, labelMat, sideMat, labelMat, labelMat]);
+      addEdgeOutline(mesh, 0xffffff);
+      return mesh;
+    }
+
+    function build3DPlsvScene() {
+      const p = PLSV_PRESETS[state.plsvPresetIdx];
+      const absB = Math.abs(p.b);
+      const rhsAfterB = p.c - p.b;
+
+      // Pedestal & Fulcrum Pillar
+      const base = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 0.88), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45 }));
+      base.position.y = -1.05;
+      addEdgeOutline(base, 0x94a3b8);
+      solidContainer.add(base);
+
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.78, 16), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35 }));
+      pillar.position.y = -0.62;
+      solidContainer.add(pillar);
+
+      const fulcrum = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.28, 4), new THREE.MeshStandardMaterial({ color: 0xff9600, roughness: 0.3 }));
+      fulcrum.rotation.y = Math.PI / 4;
+      fulcrum.position.y = -0.2;
+      addEdgeOutline(fulcrum, 0xffffff);
+      solidContainer.add(fulcrum);
+
+      // Tilting Beam + Hanging Pans
+      plsvBeam3D = new THREE.Group();
+      plsvBeam3D.position.set(0, -0.04, 0);
+      solidContainer.add(plsvBeam3D);
+
+      const beamBar = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.1, 0.16), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3 }));
+      addEdgeOutline(beamBar, 0x475569);
+      plsvBeam3D.add(beamBar);
+
+      const makePan = (xPos) => {
+        const panGroup = new THREE.Group();
+        panGroup.position.set(xPos, -0.34, 0);
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 0.92), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 }));
+        addEdgeOutline(plate, 0x64748b);
+        panGroup.add(plate);
+
+        [-0.36, 0.36].forEach(zOff => {
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 8), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+          rod.position.set(0, 0.17, zOff);
+          panGroup.add(rod);
+        });
+        plsvBeam3D.add(panGroup);
+        return panGroup;
+      };
+
+      const leftPan = makePan(-1.12);
+      const rightPan = makePan(1.12);
+
+      // Left Pan Blocks
+      if (state.plsvStep < 2) {
+        const xCount = p.a;
+        const hasConst = state.plsvStep === 0;
+        const totalItems = xCount + (hasConst ? 1 : 0);
+        const spacing = totalItems > 4 ? 0.22 : 0.25;
+        const startX = -((totalItems - 1) * spacing) / 2;
+
+        for (let i = 0; i < xCount; i++) {
+          const bx = makeLabeledBox(0.20, 0.38, 0.24, 0x58CC02, 'x');
+          bx.position.set(startX + i * spacing, 0.23, 0);
+          leftPan.add(bx);
+        }
+        if (hasConst) {
+          const col = p.b >= 0 ? 0xFFC800 : 0xFF4B4B;
+          const txtCol = p.b >= 0 ? '#303940' : '#FFFFFF';
+          const lbl = p.b >= 0 ? `+${absB}` : `−${absB}`;
+          const bc = makeLabeledBox(0.32, 0.32, 0.32, col, lbl, txtCol);
+          bc.position.set(startX + xCount * spacing, 0.20, 0);
+          leftPan.add(bc);
+        }
+      } else {
+        const bx = makeLabeledBox(0.36, 0.42, 0.34, 0x58CC02, '1x');
+        bx.position.set(0, 0.25, 0);
+        leftPan.add(bx);
+      }
+
+      // Right Pan Blocks
+      if (state.plsvStep === 0) {
+        const rc = makeLabeledBox(0.48, 0.48, 0.44, 0x1CB0F6, String(p.c));
+        rc.position.set(0, 0.28, 0);
+        rightPan.add(rc);
+      } else if (state.plsvStep === 1) {
+        const rc = makeLabeledBox(0.46, 0.44, 0.42, 0x1CB0F6, String(rhsAfterB));
+        rc.position.set(0, 0.26, 0);
+        rightPan.add(rc);
+      } else {
+        const rc = makeLabeledBox(0.46, 0.46, 0.44, 0x58CC02, String(p.ans));
+        rc.position.set(0, 0.27, 0);
+        rightPan.add(rc);
+      }
+
+      // 3D '=' Center Floating Badge
+      const eqBadge = makeLabeledBox(0.24, 0.24, 0.08, 0xFF9600, '=');
+      eqBadge.position.set(0, 0.38, 0);
+      solidContainer.add(eqBadge);
+    }
+
+    function build3DTilesScene() {
+      // Translucent Workmat Board
+      const board = new THREE.Mesh(
+        new THREE.BoxGeometry(2.92, 0.07, 2.18),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, transparent: true, opacity: 0.78, roughness: 0.5 })
+      );
+      board.position.y = -0.14;
+      addEdgeOutline(board, 0x1CB0F6);
+      solidContainer.add(board);
+
+      const makeTileMesh3D = (t) => {
+        let w = 0.36, d = 0.36, col = 0x1CB0F6, txt = '+x²', txtCol = '#FFFFFF';
+        if (t.kind === 'x2') {
+          col = t.sign > 0 ? 0x1CB0F6 : 0xFF4B4B;
+          txt = t.sign > 0 ? '+x²' : '−x²';
+        } else if (t.kind === 'x') {
+          w = 0.38; d = 0.19;
+          col = t.sign > 0 ? 0x58CC02 : 0xFF4B4B;
+          txt = t.sign > 0 ? '+x' : '−x';
+        } else {
+          w = 0.22; d = 0.22;
+          col = t.sign > 0 ? 0xFFC800 : 0xFF4B4B;
+          txt = t.sign > 0 ? '+1' : '−1';
+          txtCol = t.sign > 0 ? '#303940' : '#FFFFFF';
+        }
+        const mesh = makeLabeledBox(w, 0.15, d, col, txt, txtCol);
+        mesh.userData.tileId = t.id;
+        tileHitMeshes.push(mesh);
+        return mesh;
+      };
+
+      if (!state.tilesGrouped) {
+        const cols = 5;
+        const n = state.tiles.length;
+        const rows = Math.max(1, Math.ceil(n / cols));
+        state.tiles.forEach((t, idx) => {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const rowCount = Math.min(cols, n - r * cols);
+          const x = (c - (rowCount - 1) / 2) * 0.52;
+          const z = (r - (rows - 1) / 2) * 0.44;
+          const m = makeTileMesh3D(t);
+          m.position.set(x, -0.02, z);
+          solidContainer.add(m);
+        });
+      } else {
+        const rows = [
+          { key: 'x2', z: -0.66, step: 0.44 },
+          { key: 'x',  z: 0.0,   step: 0.44 },
+          { key: '1',  z: 0.62,  step: 0.30 }
+        ];
+        rows.forEach(row => {
+          const pos = state.tiles.filter(t => t.kind === row.key && t.sign === 1);
+          const neg = state.tiles.filter(t => t.kind === row.key && t.sign === -1);
+          const pairs = Math.min(pos.length, neg.length);
+
+          // Order: pairs together first, then remaining pos/neg
+          const ordered = [];
+          for (let i = 0; i < pairs; i++) {
+            ordered.push({ t: pos[i], pairStart: true });
+            ordered.push({ t: neg[i], pairEnd: true });
+          }
+          for (let i = pairs; i < pos.length; i++) ordered.push({ t: pos[i] });
+          for (let i = pairs; i < neg.length; i++) ordered.push({ t: neg[i] });
+
+          const total = ordered.length;
+          ordered.forEach((entry, i) => {
+            const x = (i - (total - 1) / 2) * row.step;
+            const m = makeTileMesh3D(entry.t);
+            m.position.set(x, -0.02, row.z);
+            solidContainer.add(m);
+
+            if (entry.pairStart && i + 1 < total) {
+              const midX = ((i + 0.5) - (total - 1) / 2) * row.step;
+              const ringW = row.step * 1.92;
+              const ringD = row.key === 'x2' ? 0.46 : row.key === 'x' ? 0.30 : 0.32;
+              const frame = new THREE.Mesh(
+                new THREE.BoxGeometry(ringW, 0.19, ringD),
+                new THREE.MeshBasicMaterial({ color: 0xFF9600, wireframe: true })
+              );
+              frame.position.set(midX, -0.02, row.z);
+              solidContainer.add(frame);
+            }
+          });
+        });
+      }
+    }
+
     function buildProceduralSolid(code) {
       clearSolidContainer();
       if (!solidContainer) return;
 
-      const scaleFactor = 0.76 + (state.dimVal - 2) * 0.095;
+      const scaleFactor = code.startsWith('MK-ALG') ? 0.96 : (0.76 + (state.dimVal - 2) * 0.095);
       solidContainer.scale.setScalar(scaleFactor);
       solidContainer.position.set(0, 0, 0);
 
       const callout = document.getElementById('ar-element-callout');
       const mInfo = MARKERS.find(x => x.code === code);
-      if (state.showUnsur && mInfo) {
+      if (!code.startsWith('MK-ALG') && state.showUnsur && mInfo && isArObjectVisible()) {
         callout.textContent = mInfo.unsur;
         callout.classList.remove('hidden');
       } else {
         callout.classList.add('hidden');
+      }
+
+      if (code === 'MK-ALG-01') {
+        build3DPlsvScene();
+        return;
+      }
+      if (code === 'MK-ALG-02') {
+        build3DTilesScene();
+        return;
       }
 
       /* 1. KUBUS & 2. BALOK */
@@ -3933,6 +4663,7 @@
       }
 
       document.getElementById('ar-formula-dims').textContent = dimText;
+      document.getElementById('ar-calc-label').textContent = 'Hasil Hitung';
       document.getElementById('ar-calc-value').textContent = areaText;
       document.getElementById('ar-calc-sub').textContent = volText;
     }
@@ -3992,7 +4723,7 @@
       syncSliderVisual(slider);
       slider.setAttribute('aria-valuetext', `${val} sentimeter`);
       state.dimVal = Number(val);
-      if (solidContainer) {
+      if (solidContainer && !state.activeMarker.startsWith('MK-ALG')) {
         const scaleFactor = 0.76 + (state.dimVal - 2) * 0.095;
         solidContainer.scale.setScalar(scaleFactor);
       }
@@ -4006,11 +4737,46 @@
       }
       rafId = requestAnimationFrame(animateThreeLoop);
 
-      if (!isDragging && state.autoRotate && !isReducedMotionActive()) {
-        targetRotY += 0.0045;
+      // Check grace buffer timeout smoothly
+      const visNow = isArObjectVisible();
+      if (rootGroup && rootGroup.visible !== visNow) {
+        syncArVisibilityState();
+      }
+
+      if (!isDragging && state.autoRotate && !isReducedMotionActive() && visNow) {
+        targetRotY += state.activeMarker === 'MK-ALG-01' ? 0.0022 : 0.0042;
       }
       rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.14;
       rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.14;
+
+      // Smoothly anchor onto detected marker OR center when pinned
+      const tx = state.markerPinned ? 0 : anchorTargetX;
+      const ty = state.markerPinned ? 0 : anchorTargetY;
+      const ts = state.markerPinned ? 1.0 : anchorTargetScale;
+      rootGroup.position.x += (tx - rootGroup.position.x) * 0.18;
+      rootGroup.position.y += (ty - rootGroup.position.y) * 0.18;
+      const curScale = rootGroup.scale.x + (ts - rootGroup.scale.x) * 0.18;
+      rootGroup.scale.setScalar(curScale);
+
+      // Animate 3D PLSV beam damped spring tilt
+      if (plsvBeam3D) {
+        const force = -0.18 * (plsvBeam3D.rotation.z - 0) + plsvTiltImpulse;
+        plsvTiltImpulse *= 0.65;
+        plsvTiltVel = (plsvTiltVel + force) * 0.84;
+        plsvBeam3D.rotation.z += plsvTiltVel;
+      }
+
+      // Animate 3D Algebra Tiles Zero-Pair elimination lift & pop
+      if (eliminatingTileIds && tileHitMeshes.length) {
+        const t = Math.min(1, (performance.now() - eliminateAnimStart) / 420);
+        tileHitMeshes.forEach(mesh => {
+          if (eliminatingTileIds.has(mesh.userData.tileId)) {
+            mesh.position.y = -0.02 + t * 0.55;
+            const sc = Math.max(0.01, 1 - t);
+            mesh.scale.setScalar(sc);
+          }
+        });
+      }
 
       if (state.netAutoPlay && currentNetUpdater) {
         state.netT += 0.011 * state.netDir;
@@ -4025,13 +4791,14 @@
         currentNetUpdater(state.netT);
       }
 
-      // Auto-frame camera distance smoothly as net unfolds so wide nets never crop!
       const desiredDist = Math.max(3.4, Math.min(9.2, baseCamDist + state.netT * 1.95 + userZoomOffset));
       camera.position.z += (desiredDist - camera.position.z) * 0.12;
       camera.position.y += ((1.45 + state.netT * 0.55) - camera.position.y) * 0.12;
       camera.lookAt(0, 0, 0);
 
       if (shadowDisc) {
+        shadowDisc.visible = visNow;
+        shadowDisc.position.x = rootGroup.position.x;
         shadowDisc.material.opacity = Math.max(0.06, 0.22 * (1 - state.netT * 0.65));
       }
 
@@ -4341,19 +5108,9 @@
     }
 
     function followTeacherPreset(code, enableUnsur, netPct) {
-      openARWithMarker(code, true);
-      setTimeout(() => {
-        if (!code.startsWith('MK-ALG')) {
-          setRenderMode(enableUnsur ? 'transparent' : 'solid');
-          toggleUnsurHighlight(enableUnsur);
-          if (netPct > 0) {
-            const slider = document.getElementById('net-slider');
-            slider.value = netPct;
-            onNetSliderChange(netPct);
-          }
-        }
-        showToast('Tersinkronisasi dengan proyeksi Guru!');
-      }, 60);
+      state.pendingTeacherPreset = { code, enableUnsur, netPct };
+      openARWithMarker(code);
+      showToast(`Pindai kartu ${code} untuk melihat proyeksi Guru!`);
     }
 
     function onSoundToggle(checked) {
