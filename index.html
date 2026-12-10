@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://armbian.tail87a0bb.ts.net wss://armbian.tail87a0bb.ts.net; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#58CC02" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1069,7 +1071,7 @@
                 <span id="home-user-class" class="px-2 py-0.5 text-[10px] font-display font-black rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6]">VIII-A</span>
               </div>
               <p id="kubo-speech" class="text-xs font-semibold text-[var(--text-muted)] mt-1 leading-snug">
-                Yuk pindai <span class="text-[#1CB0F6] font-extrabold">7 Bangun Ruang</span> untuk membuka jaring-jaring 3D, atau eksplorasi <span class="text-[#58CC02] font-extrabold">Timbangan PLSV &amp; Partisi Aljabar 3D</span>!
+                Pilih materi &amp; mulai jelajah <span class="text-[#1CB0F6] font-extrabold">3D AR</span>!
               </p>
               <div class="mt-2.5">
                 <div class="flex justify-between text-[10px] font-display font-black mb-1 gap-2">
@@ -1121,8 +1123,7 @@
           <div class="rounded-2xl p-4 bg-[#1CB0F6] border-b-4 border-[#1493D1] text-white flex items-center justify-between gap-2 shadow-sm">
             <div class="min-w-0">
               <div class="text-[10px] font-display font-black uppercase tracking-wider opacity-90">Unit 1 • Geometri 3D</div>
-              <h2 class="text-base font-black leading-tight mt-0.5 m-0">7 Bangun Ruang (Datar &amp; Lengkung)</h2>
-              <div class="text-[11px] font-semibold opacity-90 mt-0.5 truncate">Kubus, Balok, Prisma, Limas, Tabung, Kerucut &amp; Bola</div>
+              <h2 class="text-base font-black leading-tight mt-0.5 m-0">7 Bangun Ruang</h2>
             </div>
             <button type="button" onclick="setMateriFilter('GEOMETRI'); switchTab('materi')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-display font-black border border-white/35 cursor-pointer shrink-0">
               7 Modul
@@ -1171,9 +1172,8 @@
           <!-- UNIT 2: ALJABAR KELAS VIII (PLSV & UBIN ALJABAR 3D) -->
           <div class="rounded-2xl p-4 bg-[#58CC02] border-b-4 border-[#46A302] text-white flex items-center justify-between gap-2 shadow-sm">
             <div class="min-w-0">
-              <div class="text-[10px] font-display font-black uppercase tracking-wider opacity-90">Unit 2 • Aljabar Kelas VIII</div>
-              <h2 class="text-base font-black leading-tight mt-0.5 m-0">PLSV &amp; Bentuk Aljabar 3D</h2>
-              <div class="text-[11px] font-semibold opacity-90 mt-0.5 truncate">Persamaan ax + b = c, Ubin Zero Pairs &amp; Partisi Spasial</div>
+              <div class="text-[10px] font-display font-black uppercase tracking-wider opacity-90">Unit 2 • Aljabar 3D</div>
+              <h2 class="text-base font-black leading-tight mt-0.5 m-0">PLSV &amp; Aljabar Spasial</h2>
             </div>
             <button type="button" onclick="setMateriFilter('ALJABAR'); switchTab('materi')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-display font-black border border-white/35 cursor-pointer shrink-0">
               2 Modul
@@ -1221,7 +1221,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h1 class="text-lg font-black m-0">Katalog Materi</h1>
-              <p class="text-xs font-semibold text-[var(--text-muted)] m-0 mt-0.5">7 Bangun Ruang (Sisi Datar &amp; Lengkung) serta 2 Modul Aljabar 3D.</p>
+              <p class="text-xs font-semibold text-[var(--text-muted)] m-0 mt-0.5">9 Modul 3D • Kelas VIII</p>
             </div>
             <span class="px-2.5 py-1 rounded-xl bg-[var(--blue-soft)] text-[#1CB0F6] font-display font-black text-[11px] shrink-0">9 Modul</span>
           </div>
@@ -1327,9 +1327,9 @@
                   📷
                 </div>
                 <div>
-                  <div id="ar-scan-title" class="font-display font-black text-sm leading-snug">Arahkan Kamera ke Kartu Marker</div>
+                  <div id="ar-scan-title" class="font-display font-black text-sm leading-snug">Pindai Kartu Marker</div>
                   <p id="ar-scan-desc" class="text-[11px] font-semibold text-white/80 mt-1 m-0 leading-snug">
-                    Temukan kotak hitam berpola 7×7 pada kartu cetak atau layar lain untuk memunculkan objek 3D.
+                    Arahkan kamera ke kotak hitam 7×7.
                   </p>
                 </div>
                 <div class="flex gap-2 pt-1">
@@ -1401,18 +1401,18 @@
             <!-- Pemilih Objek 9 Modul (KHUSUS Mode Tanpa Marker / Markerless) -->
             <div id="ar-markerless-bar" class="hidden space-y-1 pb-1.5 border-b border-white/10">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#63D2FF]">Objek 3D Tanpa Marker</span>
-                <span class="text-[10px] font-semibold text-white/70">1–7 Geometri • 8–9 Aljabar</span>
+                <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#63D2FF]">Objek 3D</span>
+                <span class="text-[10px] font-semibold text-white/70">9 Modul</span>
               </div>
               <div id="markerless-obj-strip" class="snap-strip items-center gap-1.5 pb-0.5" role="toolbar" aria-label="Pilih objek 3D mode tanpa marker"></div>
             </div>
 
             <!-- Prompt saat belum ada marker terpindai -->
-            <div id="ctrl-waiting" class="py-2 px-1 flex items-center justify-between gap-2 text-white">
+            <div id="ctrl-waiting" class="py-1.5 px-1 flex items-center justify-between gap-2 text-white">
               <div class="min-w-0">
-                <div class="text-xs font-display font-black text-[#58CC02] truncate">Kamera Pemindai Siap</div>
+                <div class="text-xs font-display font-black text-[#58CC02] truncate">Kamera Siap</div>
                 <div class="text-[11px] font-semibold text-white/80 leading-snug">
-                  Arahkan kamera ke Kartu Marker Hitam untuk memunculkan objek 3D.
+                  Arahkan ke kartu marker 7×7.
                 </div>
               </div>
               <a href="markers.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-black text-[11px] no-underline shrink-0">
@@ -1557,15 +1557,15 @@
             </div>
             <h1 class="text-lg font-black leading-tight m-0">AR Classroom Live</h1>
             <p class="text-xs font-semibold opacity-95 mt-1 m-0 leading-relaxed">
-              Terhubung ke server STB untuk menyiarkan objek 3D Geometri &amp; Aljabar serentak ke layar seluruh siswa serta memantau skor kuis secara langsung.
+              Sinkronkan objek 3D &amp; skor kuis kelas secara real-time.
             </p>
           </div>
 
           <!-- Prompt Login jika masih Mode Tamu -->
           <div id="kelas-auth-prompt" class="card-duo p-4 space-y-2.5 border-[#1CB0F6]/60">
-            <div class="font-display font-black text-sm">Masuk Akun untuk Kelas Online</div>
-            <p class="text-[11px] font-semibold text-[var(--text-muted)] m-0 leading-relaxed">
-              Masuk sebagai <strong>Siswa</strong> untuk bergabung ke kode kelas &amp; menyimpan nilai di server, atau masuk sebagai <strong>Guru</strong> untuk membuat ruang kelas dan mengendalikan proyeksi 3D siswa.
+            <div class="font-display font-black text-sm">Masuk Akun Kelas</div>
+            <p class="text-[11px] font-semibold text-[var(--text-muted)] m-0">
+              Masuk untuk gabung kelas online &amp; simpan progres.
             </p>
             <div class="grid grid-cols-2 gap-2 pt-0.5">
               <button type="button" onclick="openAuthModal('login')" class="btn-duo btn-blue py-2.5 text-xs">Masuk Akun</button>
@@ -1589,7 +1589,7 @@
               <input id="class-code-input" type="text" value="MAT8A2" maxlength="8" placeholder="Kode 6 digit..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-display font-black text-sm uppercase tracking-widest outline-none focus:border-[#1CB0F6]" />
               <button type="button" onclick="joinLiveClass()" class="btn-duo btn-blue px-4 text-xs shrink-0">Gabung</button>
             </div>
-            <p class="text-[11px] font-semibold text-[var(--text-muted)] m-0">Masukkan kode kelas dari Guru (kode bawaan: <span class="text-[#1CB0F6] font-extrabold">MAT8A2</span>).</p>
+            <p class="text-[11px] font-semibold text-[var(--text-muted)] m-0">Kode bawaan: <span class="text-[#1CB0F6] font-extrabold">MAT8A2</span></p>
           </div>
 
           <!-- Ruang Kelas Aktif Live (WebSocket) -->
@@ -1654,22 +1654,10 @@
             <!-- Daftar Anggota & Papan Skor Kelas Live -->
             <div class="space-y-2 pt-1 border-t border-[var(--border)]">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-display font-black uppercase text-[var(--text-muted)]">Anggota &amp; Skor Kelas Live</span>
+                <span class="text-[10px] font-display font-black uppercase text-[var(--text-muted)]">Anggota &amp; Skor Live</span>
                 <button type="button" onclick="refreshActiveRoom()" class="text-[10px] font-display font-black text-[#1CB0F6] bg-transparent border-0 cursor-pointer">↻ Segarkan</button>
               </div>
               <div id="room-members-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
-            </div>
-          </div>
-
-          <div class="card-duo p-4 flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-[var(--green-soft)] text-[#58CC02] flex items-center justify-center shrink-0 font-display font-black text-base">
-              ✓
-            </div>
-            <div>
-              <div class="font-display font-black text-xs">Hybrid Online + Offline-First</div>
-              <p class="text-[11px] font-semibold text-[var(--text-muted)] mt-1 m-0 leading-relaxed">
-                Akun, XP, nilai kuis, dan kelas online tersinkronisasi ke server STB. Jika internet terputus, seluruh objek 3D AR dan kuis mandiri tetap berjalan offline.
-              </p>
             </div>
           </div>
         </section>
@@ -1727,7 +1715,7 @@
                   <span id="pwa-status-badge" class="px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0">Siap Diunduh</span>
                 </div>
                 <p id="pwa-status-desc" class="text-[11px] font-semibold text-[var(--text-muted)] mt-1 m-0 leading-snug">
-                  Pasang langsung dari Chrome ke layar utama HP atau laptop tanpa file .apk. Membuka layar penuh seperti aplikasi asli dan tetap berjalan offline.
+                  Pasang lewat Chrome tanpa .apk, tampil layar penuh &amp; bisa offline.
                 </p>
               </div>
             </div>
@@ -1797,8 +1785,8 @@
             <div class="border-t border-[var(--border)] pt-2.5">
               <label class="switch-row">
                 <div>
-                  <div class="font-display font-extrabold text-xs">Efek Suara Interaktif</div>
-                  <div class="text-[10px] font-semibold text-[var(--text-muted)]">Umpan balik klik, pasangan nol &amp; kuis</div>
+                  <div class="font-display font-extrabold text-xs">Efek Suara</div>
+                  <div class="text-[10px] font-semibold text-[var(--text-muted)]">Suara klik &amp; kuis</div>
                 </div>
                 <input id="toggle-sound" type="checkbox" switch checked style="--switch-accent: var(--green);" onchange="onSoundToggle(this.checked)" />
               </label>
@@ -1808,7 +1796,7 @@
               <label class="switch-row">
                 <div>
                   <div class="font-display font-extrabold text-xs">Kurangi Animasi</div>
-                  <div class="text-[10px] font-semibold text-[var(--text-muted)]">Hemat daya &amp; ramah perangkat RAM 2 GB</div>
+                  <div class="text-[10px] font-semibold text-[var(--text-muted)]">Animasi ringan &amp; hemat daya</div>
                 </div>
                 <input id="toggle-motion" type="checkbox" switch style="--switch-accent: var(--orange);" onchange="onMotionToggle(this.checked)" />
               </label>
@@ -1907,7 +1895,7 @@
         </div>
         <h2 class="font-display font-black text-base leading-snug m-0">Pindai dengan Kamera HP</h2>
         <p class="text-xs font-semibold text-[var(--text-muted)] m-0 leading-relaxed">
-          Arahkan kamera ponsel yang membuka ARMath Lab ke salah satu kotak hitam di bawah, atau klik kartu untuk memperbesar &amp; memindai di layar.
+          Arahkan kamera HP ke kartu, atau klik untuk perbesar.
         </p>
       </div>
 
@@ -2033,12 +2021,16 @@
           <div class="font-display font-extrabold text-[11px] text-[var(--text-muted)]">Peran Akun</div>
           <div class="grid grid-cols-2 gap-1.5">
             <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] cursor-pointer font-display font-black">
-              <input type="radio" name="authRole" value="student" checked class="accent-[#58CC02]" /> Siswa
+              <input type="radio" name="authRole" value="student" checked onchange="onAuthRoleChange()" class="accent-[#58CC02]" /> Siswa
             </label>
             <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] cursor-pointer font-display font-black">
-              <input type="radio" name="authRole" value="teacher" class="accent-[#1CB0F6]" /> Guru
+              <input type="radio" name="authRole" value="teacher" onchange="onAuthRoleChange()" class="accent-[#1CB0F6]" /> Guru
             </label>
           </div>
+        </div>
+        <div id="auth-teacher-code-wrap" class="hidden space-y-1">
+          <label for="auth-teacher-code" class="block font-display font-extrabold text-[11px] text-[#1CB0F6]">Kode Rahasia Guru</label>
+          <input id="auth-teacher-code" type="password" maxlength="32" placeholder="Masukkan kode khusus Guru..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#1CB0F6]/60 bg-[var(--bg-subtle)] font-display font-bold text-xs outline-none focus:border-[#1CB0F6]" />
         </div>
         <div class="space-y-1">
           <label for="auth-display-name" class="block font-display font-extrabold text-[11px] text-[var(--text-muted)]">Nama Lengkap</label>
@@ -2955,7 +2947,6 @@
                 ${explored ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-display font-black bg-[var(--green-soft)] text-[#58CC02]">✓ AR</span>` : ''}
               </div>
               <div class="text-[11px] font-semibold text-[var(--text-muted)] truncate mt-0.5">${m.formula}</div>
-              <div class="text-[10px] font-display font-extrabold mt-1" style="color:${m.color}">Kartu ${m.code} • Ketuk detail</div>
             </div>
             <div class="text-[var(--text-muted)] font-black text-lg shrink-0" aria-hidden="true">›</div>
           </button>
@@ -3212,13 +3203,13 @@
         expWrap.classList.remove('hidden');
         reticleBox.classList.add('hidden');
         drawMarkerMatrix(document.getElementById('ar-expected-canvas'), target.code, 68);
-        titleEl.textContent = `Pindai Kartu ${target.code} (${target.name})`;
-        descEl.textContent = 'Arahkan kamera ke kotak hitam kartu ini di kertas cetak atau layar lain.';
+        titleEl.textContent = `Pindai ${target.name} (${target.code})`;
+        descEl.textContent = 'Arahkan kamera ke kotak hitam kartu.';
       } else {
         expWrap.classList.add('hidden');
         reticleBox.classList.remove('hidden');
-        titleEl.textContent = 'Arahkan Kamera ke Kartu Marker';
-        descEl.textContent = 'Temukan kotak hitam berpola 7×7 pada kartu cetak atau layar lain untuk memunculkan objek 3D.';
+        titleEl.textContent = 'Pindai Kartu Marker';
+        descEl.textContent = 'Arahkan kamera ke kotak hitam 7×7.';
       }
     }
 
@@ -4284,21 +4275,21 @@
       let eqStr = `${p.a}x ${bSign} = ${p.c}`;
       let detailStr = `Uji x = ${ev.xv}: ${ev.lhsVal} vs ${ev.rhsVal}`;
       if (state.plsvStep === 0) {
-        note.textContent = `Uji slider x di atas, lalu Langkah 1: ${invOpWord} kedua ruas dengan ${absB}.`;
+        note.textContent = `Langkah 1: ${invOpWord} ${absB} di kedua ruas.`;
         b1.disabled = false;
         b2.disabled = false;
         b2.style.opacity = '0.55';
       } else if (state.plsvStep === 1) {
         eqStr = `${p.a}x = ${rhsAfterB}`;
         detailStr = `Kedua ruas (${invOpBadge}) → ${p.a}x = ${rhsAfterB}`;
-        note.textContent = `Langkah 2: Bagi kedua ruas dengan koefisien ${p.a} untuk mencari nilai 1x.`;
+        note.textContent = `Langkah 2: Bagi kedua ruas dengan ${p.a}.`;
         b1.disabled = true;
         b2.disabled = false;
         b2.style.opacity = '1';
       } else {
         eqStr = `x = ${p.ans}`;
         detailStr = `Cek: ${p.a}(${p.ans}) ${bSign} = ${p.c} ✓`;
-        note.textContent = `Selesai! Kedua ruas seimbang saat x = ${p.ans}.`;
+        note.textContent = `Selesai! x = ${p.ans} ✓`;
         b1.disabled = true;
         b2.disabled = true;
         b2.style.opacity = '';
@@ -6238,6 +6229,13 @@
       document.getElementById('auth-modal')?.showModal();
     }
 
+    function onAuthRoleChange() {
+      const roleRadio = document.querySelector('input[name="authRole"]:checked');
+      const isTeacher = roleRadio && roleRadio.value === 'teacher';
+      const wrap = document.getElementById('auth-teacher-code-wrap');
+      if (wrap) wrap.classList.toggle('hidden', !isTeacher);
+    }
+
     function setAuthModalMode(mode) {
       authModalMode = mode === 'register' ? 'register' : 'login';
       const isReg = authModalMode === 'register';
@@ -6250,6 +6248,7 @@
       document.getElementById('auth-tab-register').className = isReg
         ? 'py-1.5 rounded-xl font-display font-black text-xs bg-[#58CC02] text-white cursor-pointer'
         : 'py-1.5 rounded-xl font-display font-black text-xs text-[var(--text-muted)] cursor-pointer';
+      onAuthRoleChange();
     }
 
     async function submitAuthForm(event) {
@@ -6264,6 +6263,7 @@
       const className = document.getElementById('auth-class-name').value.trim() || 'VIII-A';
       const roleRadio = document.querySelector('input[name="authRole"]:checked');
       const role = roleRadio ? roleRadio.value : 'student';
+      const teacherCode = (document.getElementById('auth-teacher-code')?.value || '').trim();
 
       btn.disabled = true;
       btn.textContent = 'Menghubungkan ke STB...';
@@ -6271,7 +6271,7 @@
       try {
         const endpoint = authModalMode === 'register' ? '/api/auth/register' : '/api/auth/login';
         const payload = authModalMode === 'register'
-          ? { username, password, displayName: displayName || username, className, role, xp: state.xp, exploredMarkers: state.exploredMarkers }
+          ? { username, password, displayName: displayName || username, className, role, teacherCode, xp: state.xp, exploredMarkers: state.exploredMarkers }
           : { username, password };
 
         const data = await apiRequest(endpoint, { method: 'POST', body: payload });
@@ -6713,35 +6713,35 @@
       if (isRunningStandalone()) {
         badge.textContent = '✓ Terpasang';
         badge.className = 'px-2 py-0.5 rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6] text-[10px] font-display font-black shrink-0';
-        desc.textContent = 'ARMath Lab sedang berjalan sebagai Aplikasi Web layar penuh dan tersedia offline di perangkat ini.';
-        btn.textContent = '✓ Aplikasi Sudah Terpasang di Layar Utama';
+        desc.textContent = 'Aktif dalam mode Aplikasi Web layar penuh & offline.';
+        btn.textContent = '✓ Sudah Terpasang';
         btn.disabled = true;
         btn.className = 'btn-duo btn-blue w-full py-2.5 px-3 text-xs opacity-75';
       } else if (deferredInstallPrompt) {
-        badge.textContent = 'Siap Diunduh (Chrome)';
+        badge.textContent = 'Siap Diunduh';
         badge.className = 'px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0';
-        desc.textContent = 'Prompt pemasangan Chrome siap! Ketuk tombol di bawah untuk mengunduh ikon ARMath Lab langsung ke layar utama tanpa file .apk.';
-        btn.textContent = '📲 Download & Pasang Aplikasi Sekarang';
+        desc.textContent = 'Pasang ke layar utama lewat Chrome tanpa .apk.';
+        btn.textContent = '📲 Download & Pasang Aplikasi';
         btn.disabled = false;
         btn.className = 'btn-duo btn-green w-full py-2.5 px-3 text-xs';
       } else if (state.pwaInstalled) {
         badge.textContent = '✓ Terpasang';
         badge.className = 'px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0';
-        desc.textContent = 'Aplikasi Web ARMath Lab pernah dipasang di perangkat ini. Anda dapat membukanya dari layar utama atau memasang ulang via menu Chrome.';
-        btn.textContent = '📲 Info & Pasang Ulang Aplikasi Web';
+        desc.textContent = 'Buka dari layar utama atau pasang ulang via menu Chrome.';
+        btn.textContent = '📲 Info Aplikasi Web';
         btn.disabled = false;
         btn.className = 'btn-duo btn-blue w-full py-2.5 px-3 text-xs';
       } else if (isLocalFile) {
-        badge.textContent = 'Buka HTTPS Online';
+        badge.textContent = 'Butuh HTTPS';
         badge.className = 'px-2 py-0.5 rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6] text-[10px] font-display font-black shrink-0';
-        desc.textContent = 'Pemasangan Aplikasi Web Chrome membutuhkan URL HTTPS online. Ketuk tombol di bawah untuk membuka tautan resmi GitHub Pages.';
-        btn.textContent = '🌐 Buka Online untuk Download Aplikasi';
+        desc.textContent = 'Buka tautan HTTPS online untuk memasang lewat Chrome.';
+        btn.textContent = '🌐 Buka Versi Online';
         btn.disabled = false;
         btn.className = 'btn-duo btn-blue w-full py-2.5 px-3 text-xs';
       } else {
         badge.textContent = 'Chrome WebApp';
         badge.className = 'px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0';
-        desc.textContent = 'Pasang langsung dari Chrome ke layar utama HP atau laptop tanpa file .apk. Membuka layar penuh seperti aplikasi asli dan tetap berjalan offline.';
+        desc.textContent = 'Pasang lewat Chrome tanpa .apk, tampil layar penuh & bisa offline.';
         btn.textContent = '📲 Download Aplikasi Web (Chrome)';
         btn.disabled = false;
         btn.className = 'btn-duo btn-green w-full py-2.5 px-3 text-xs';
