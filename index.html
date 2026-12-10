@@ -1065,11 +1065,11 @@
             </button>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="font-display font-black text-base m-0 leading-tight">Halo, Suleman!</h1>
-                <span class="px-2 py-0.5 text-[10px] font-display font-black rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6]">VIII-A</span>
+                <h1 id="home-user-greeting" class="font-display font-black text-base m-0 leading-tight">Halo, Pelajar!</h1>
+                <span id="home-user-class" class="px-2 py-0.5 text-[10px] font-display font-black rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6]">VIII-A</span>
               </div>
               <p id="kubo-speech" class="text-xs font-semibold text-[var(--text-muted)] mt-1 leading-snug">
-                Halo, Suleman! Yuk pindai <span class="text-[#1CB0F6] font-extrabold">7 Bangun Ruang</span> untuk membuka jaring-jaring 3D, atau eksplorasi <span class="text-[#58CC02] font-extrabold">Timbangan PLSV &amp; Partisi Aljabar 3D</span>!
+                Yuk pindai <span class="text-[#1CB0F6] font-extrabold">7 Bangun Ruang</span> untuk membuka jaring-jaring 3D, atau eksplorasi <span class="text-[#58CC02] font-extrabold">Timbangan PLSV &amp; Partisi Aljabar 3D</span>!
               </p>
               <div class="mt-2.5">
                 <div class="flex justify-between text-[10px] font-display font-black mb-1 gap-2">
@@ -1547,61 +1547,117 @@
         </section>
 
         <!-- =============================================================
-             TAB 4: KELAS (AR CLASSROOM)
+             TAB 4: KELAS (AR CLASSROOM ONLINE REALTIME — SERVER STB)
              ============================================================= -->
-        <section id="tab-kelas" class="screen-view hidden flex-1 scroll-area px-4 pt-4 pb-8 space-y-4" aria-label="Kolaborasi AR Classroom">
+        <section id="tab-kelas" class="screen-view hidden flex-1 scroll-area px-4 pt-4 pb-8 space-y-4" aria-label="Kolaborasi AR Classroom Online">
           <div class="rounded-2xl p-4 bg-[#CE82FF] border-b-4 border-[#A55EE0] text-white shadow-sm">
-            <div class="inline-block px-2 py-0.5 rounded-lg bg-black/20 text-[10px] font-display font-black mb-1.5">KOLABORASI KELAS</div>
-            <h1 class="text-lg font-black leading-tight m-0">AR Classroom Realtime</h1>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="inline-block px-2 py-0.5 rounded-lg bg-black/20 text-[10px] font-display font-black">KELAS ONLINE REALTIME</span>
+              <span id="kelas-server-status" class="px-2 py-0.5 rounded-lg bg-black/25 text-[10px] font-display font-black">⏳ Menghubungkan STB...</span>
+            </div>
+            <h1 class="text-lg font-black leading-tight m-0">AR Classroom Live</h1>
             <p class="text-xs font-semibold opacity-95 mt-1 m-0 leading-relaxed">
-              Guru dapat mengendalikan objek 3D 7 Bangun Ruang &amp; Aljabar serentak ke layar seluruh siswa kelas VIII.
+              Terhubung ke server STB untuk menyiarkan objek 3D Geometri &amp; Aljabar serentak ke layar seluruh siswa serta memantau skor kuis secara langsung.
             </p>
           </div>
 
-          <div class="card-duo p-4 space-y-3">
-            <label for="class-code-input" class="block font-display font-black text-sm">Gabung Sesi Kelas Guru</label>
-            <div class="flex gap-2">
-              <input id="class-code-input" type="text" value="MAT8A2" maxlength="6" placeholder="Kode 6 digit..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-display font-black text-sm uppercase tracking-widest outline-none focus:border-[#1CB0F6]" />
-              <button type="button" onclick="joinDemoClass()" class="btn-duo btn-blue px-4 text-xs shrink-0">Gabung</button>
+          <!-- Prompt Login jika masih Mode Tamu -->
+          <div id="kelas-auth-prompt" class="card-duo p-4 space-y-2.5 border-[#1CB0F6]/60">
+            <div class="font-display font-black text-sm">Masuk Akun untuk Kelas Online</div>
+            <p class="text-[11px] font-semibold text-[var(--text-muted)] m-0 leading-relaxed">
+              Masuk sebagai <strong>Siswa</strong> untuk bergabung ke kode kelas &amp; menyimpan nilai di server, atau masuk sebagai <strong>Guru</strong> untuk membuat ruang kelas dan mengendalikan proyeksi 3D siswa.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <button type="button" onclick="openAuthModal('login')" class="btn-duo btn-blue py-2.5 text-xs">Masuk Akun</button>
+              <button type="button" onclick="openAuthModal('register')" class="btn-duo btn-green py-2.5 text-xs">Daftar Baru</button>
             </div>
-            <p class="text-[11px] font-semibold text-[var(--text-muted)] m-0">Masukkan kode kelas <span class="text-[#1CB0F6] font-extrabold">MAT8A2</span> untuk bergabung ke sesi proyeksi Guru.</p>
           </div>
 
-          <div id="demo-class-room" class="hidden card-duo p-4 space-y-3 border-[#58CC02] anim-pop">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#58CC02]"></span>
-                <span class="font-display font-black text-sm">Matematika VIII-A • Aktif</span>
+          <!-- Khusus Guru: Buat Ruang Kelas Baru -->
+          <div id="teacher-create-room-card" class="hidden card-duo p-4 space-y-3 border-[#58CC02]/60">
+            <label for="new-room-name" class="block font-display font-black text-sm">Buat Ruang Kelas Baru (Guru)</label>
+            <div class="flex gap-2">
+              <input id="new-room-name" type="text" placeholder="Contoh: Matematika VIII-B" maxlength="40" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-display font-bold text-xs outline-none focus:border-[#58CC02]" />
+              <button type="button" onclick="createLiveClass()" class="btn-duo btn-green px-3.5 text-xs shrink-0">Buat Kelas</button>
+            </div>
+          </div>
+
+          <!-- Gabung Sesi Kelas -->
+          <div id="join-class-card" class="card-duo p-4 space-y-3">
+            <label for="class-code-input" class="block font-display font-black text-sm">Gabung Sesi Kelas Online</label>
+            <div class="flex gap-2">
+              <input id="class-code-input" type="text" value="MAT8A2" maxlength="8" placeholder="Kode 6 digit..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-display font-black text-sm uppercase tracking-widest outline-none focus:border-[#1CB0F6]" />
+              <button type="button" onclick="joinLiveClass()" class="btn-duo btn-blue px-4 text-xs shrink-0">Gabung</button>
+            </div>
+            <p class="text-[11px] font-semibold text-[var(--text-muted)] m-0">Masukkan kode kelas dari Guru (kode bawaan: <span class="text-[#1CB0F6] font-extrabold">MAT8A2</span>).</p>
+          </div>
+
+          <!-- Ruang Kelas Aktif Live (WebSocket) -->
+          <div id="live-class-room" class="hidden card-duo p-4 space-y-3.5 border-[#58CC02] anim-pop">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="room-ws-dot" class="w-2.5 h-2.5 rounded-full bg-[#58CC02] shrink-0"></span>
+                  <span id="room-active-name" class="font-display font-black text-sm truncate">Matematika VIII-A</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1 flex-wrap">
+                  <button type="button" id="room-active-code" onclick="copyActiveRoomCode()" class="px-2 py-0.5 rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6] text-[10px] font-display font-black cursor-pointer border-0" title="Salin kode kelas">
+                    KODE: MAT8A2 📋
+                  </button>
+                  <span id="room-online-count" class="text-[11px] font-display font-black text-[#58CC02] tabular-nums">1 Online</span>
+                </div>
               </div>
-              <span class="text-[11px] font-display font-black text-[#58CC02] tabular-nums">28/30 Siswa</span>
+              <button type="button" onclick="leaveLiveClass()" class="px-2.5 py-1 rounded-xl bg-[var(--red-soft)] text-[#FF4B4B] font-display font-black text-[10px] cursor-pointer shrink-0">
+                Keluar
+              </button>
             </div>
 
-            <!-- Pilihan siaran guru -->
-            <div class="space-y-1.5">
-              <div class="text-[10px] font-display font-black uppercase text-[var(--text-muted)]">Pilih Proyeksi Siaran Guru:</div>
-              <div class="grid grid-cols-1 gap-2" id="teacher-broadcast-list">
-                <button type="button" onclick="followTeacherPreset('MK-GEO-06', true, 0)" class="card-duo card-duo-interactive p-3 flex items-center justify-between gap-2">
-                  <div>
-                    <div class="font-display font-black text-xs text-[#FF9600]">Kerucut • Sorot Garis Pelukis (s)</div>
-                    <div class="text-[10px] font-semibold text-[var(--text-muted)]">Mode: Transparan + Sorot Unsur Aktif</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-xl bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0">Ikuti →</span>
+            <!-- Status Proyeksi Guru Saat Ini -->
+            <div id="room-live-broadcast-box" class="p-3 rounded-2xl bg-[var(--bg-subtle)] border-2 border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-display font-black uppercase text-[#FF9600]">📡 Proyeksi 3D Guru Live</span>
+                <label class="flex items-center gap-1.5 text-[10px] font-display font-extrabold text-[var(--text-muted)] cursor-pointer">
+                  <input id="toggle-auto-follow" type="checkbox" checked class="accent-[#58CC02] cursor-pointer" />
+                  Auto-Ikuti
+                </label>
+              </div>
+              <div id="room-live-broadcast-label" class="font-display font-black text-xs text-[var(--text-main)]">
+                Menunggu siaran objek 3D dari Guru...
+              </div>
+              <button type="button" onclick="openCurrentTeacherBroadcast()" class="btn-duo btn-blue w-full py-2 text-xs">
+                Buka Proyeksi 3D Guru di Layar AR →
+              </button>
+            </div>
+
+            <!-- Panel Siaran Guru (Khusus Role Teacher) -->
+            <div id="teacher-broadcast-controls" class="hidden space-y-2 pt-1 border-t border-[var(--border)]">
+              <div class="text-[10px] font-display font-black uppercase text-[#58CC02]">Panel Kendali Siaran Guru</div>
+              <button type="button" onclick="broadcastCurrentARState()" class="btn-duo btn-green w-full py-2.5 text-xs">
+                📡 Siarkan Tampilan 3D AR Saya Saat Ini
+              </button>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="broadcastQuickPreset('MK-GEO-06', 'transparent', true, 0, 'Kerucut • Sorot Garis Pelukis (s)')" class="py-2 px-2 rounded-xl bg-[var(--orange-soft)] text-[#CC7800] font-display font-black text-[10px] cursor-pointer border border-[#FF9600]/30">
+                  Kerucut (Unsur)
                 </button>
-                <button type="button" onclick="followTeacherPreset('MK-GEO-01', false, 70)" class="card-duo card-duo-interactive p-3 flex items-center justify-between gap-2">
-                  <div>
-                    <div class="font-display font-black text-xs text-[#1CB0F6]">Kubus • Eksplorasi Jaring-Jaring 70%</div>
-                    <div class="text-[10px] font-semibold text-[var(--text-muted)]">Mode: Solid + Pembentangan Jaring-Jaring</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-xl bg-[var(--blue-soft)] text-[#1CB0F6] text-[10px] font-display font-black shrink-0">Ikuti →</span>
+                <button type="button" onclick="broadcastQuickPreset('MK-GEO-01', 'solid', false, 70, 'Kubus • Jaring-Jaring 70%')" class="py-2 px-2 rounded-xl bg-[var(--blue-soft)] text-[#1493D1] font-display font-black text-[10px] cursor-pointer border border-[#1CB0F6]/30">
+                  Kubus (Jaring 70%)
                 </button>
-                <button type="button" onclick="followTeacherPreset('MK-ALG-02', false, 0)" class="card-duo card-duo-interactive p-3 flex items-center justify-between gap-2">
-                  <div>
-                    <div class="font-display font-black text-xs text-[#58CC02]">Ubin Aljabar • Eksplorasi Pasangan Nol</div>
-                    <div class="text-[10px] font-semibold text-[var(--text-muted)]">Mode: Meja Manipulasi Interaktif</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-xl bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0">Ikuti →</span>
+                <button type="button" onclick="broadcastQuickPreset('MK-ALG-01', 'solid', false, 0, 'Timbangan PLSV 3D (3x + 6 = 18)')" class="py-2 px-2 rounded-xl bg-[var(--green-soft)] text-[#46A302] font-display font-black text-[10px] cursor-pointer border border-[#58CC02]/30">
+                  Timbangan PLSV
+                </button>
+                <button type="button" onclick="broadcastQuickPreset('MK-ALG-02', 'solid', false, 0, 'Partisi Aljabar 3D (x+2)(x+1)', 'factor')" class="py-2 px-2 rounded-xl bg-[var(--purple-soft)] text-[#A55EE0] font-display font-black text-[10px] cursor-pointer border border-[#CE82FF]/30">
+                  Partisi (x+a)(x+b)
                 </button>
               </div>
+            </div>
+
+            <!-- Daftar Anggota & Papan Skor Kelas Live -->
+            <div class="space-y-2 pt-1 border-t border-[var(--border)]">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-display font-black uppercase text-[var(--text-muted)]">Anggota &amp; Skor Kelas Live</span>
+                <button type="button" onclick="refreshActiveRoom()" class="text-[10px] font-display font-black text-[#1CB0F6] bg-transparent border-0 cursor-pointer">↻ Segarkan</button>
+              </div>
+              <div id="room-members-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
             </div>
           </div>
 
@@ -1610,29 +1666,50 @@
               ✓
             </div>
             <div>
-              <div class="font-display font-black text-xs">100% Offline-First</div>
+              <div class="font-display font-black text-xs">Hybrid Online + Offline-First</div>
               <p class="text-[11px] font-semibold text-[var(--text-muted)] mt-1 m-0 leading-relaxed">
-                Eksplorasi 9 kartu marker, 7 Bangun Ruang, materi PLSV, Ubin Aljabar, dan kuis mandiri bekerja penuh tanpa koneksi internet.
+                Akun, XP, nilai kuis, dan kelas online tersinkronisasi ke server STB. Jika internet terputus, seluruh objek 3D AR dan kuis mandiri tetap berjalan offline.
               </p>
             </div>
           </div>
         </section>
 
         <!-- =============================================================
-             TAB 5: PROFIL & PENGATURAN AKSESIBILITAS
+             TAB 5: PROFIL, AKUN CLOUD & PENGATURAN AKSESIBILITAS
              ============================================================= -->
         <section id="tab-profil" class="screen-view hidden flex-1 scroll-area px-4 pt-4 pb-8 space-y-4" aria-label="Profil siswa dan pengaturan">
-          <div class="card-duo p-4 flex items-center gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-[#1CB0F6] border-b-4 border-[#1493D1] flex items-center justify-center text-white font-display font-black text-xl shrink-0">
-              SH
+          <div class="card-duo p-4 space-y-3">
+            <div class="flex items-center gap-3.5">
+              <div id="profil-avatar" class="w-14 h-14 rounded-2xl bg-[#1CB0F6] border-b-4 border-[#1493D1] flex items-center justify-center text-white font-display font-black text-xl shrink-0">
+                AR
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h1 id="profil-name" class="font-display font-black text-base m-0 truncate">Mode Tamu (Lokal)</h1>
+                  <span id="profil-role-badge" class="px-1.5 py-0.5 rounded-md bg-[var(--bg-subtle)] text-[var(--text-muted)] text-[9px] font-display font-black uppercase">LOKAL</span>
+                </div>
+                <div id="profil-sub" class="text-xs font-semibold text-[var(--text-muted)] truncate">Masuk akun untuk simpan progres ke Server STB</div>
+                <div class="flex gap-1.5 mt-1.5 flex-wrap">
+                  <span id="profil-streak-pill" class="px-2 py-0.5 rounded-lg bg-[var(--orange-soft)] text-[#FF9600] text-[10px] font-display font-black tabular-nums">5 Hari Streak</span>
+                  <span id="profil-xp-pill" class="px-2 py-0.5 rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6] text-[10px] font-display font-black tabular-nums">420 XP</span>
+                  <span id="profil-explored-pill" class="px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black tabular-nums">2/9 Kartu AR</span>
+                </div>
+              </div>
             </div>
-            <div class="flex-1 min-w-0">
-              <h1 class="font-display font-black text-base m-0 truncate">Suleman Hilala</h1>
-              <div class="text-xs font-semibold text-[var(--text-muted)] truncate">Kelas VIII-A • SMPN 1 Suwawa Selatan</div>
-              <div class="flex gap-1.5 mt-1.5 flex-wrap">
-                <span id="profil-streak-pill" class="px-2 py-0.5 rounded-lg bg-[var(--orange-soft)] text-[#FF9600] text-[10px] font-display font-black tabular-nums">5 Hari Streak</span>
-                <span id="profil-xp-pill" class="px-2 py-0.5 rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6] text-[10px] font-display font-black tabular-nums">420 XP</span>
-                <span id="profil-explored-pill" class="px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black tabular-nums">2/9 Kartu AR</span>
+
+            <!-- Status Server STB & Tombol Akun -->
+            <div class="pt-2.5 border-t border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between text-[10px] font-display font-black">
+                <span class="text-[var(--text-muted)]">Server Kelas &amp; Akun (STB)</span>
+                <span id="profil-server-status" class="text-[#FF9600]">⏳ Memeriksa...</span>
+              </div>
+              <div id="profil-auth-guest" class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="openAuthModal('login')" class="btn-duo btn-blue py-2 text-xs">Masuk Akun</button>
+                <button type="button" onclick="openAuthModal('register')" class="btn-duo btn-green py-2 text-xs">Daftar Akun</button>
+              </div>
+              <div id="profil-auth-logged" class="hidden grid grid-cols-2 gap-2">
+                <button type="button" onclick="syncProgressNow()" class="btn-duo btn-neutral py-2 text-xs">☁️ Sinkronkan</button>
+                <button type="button" onclick="logoutAccount()" class="btn-duo btn-neutral py-2 text-xs text-[#FF4B4B]">Keluar Akun</button>
               </div>
             </div>
           </div>
@@ -1935,6 +2012,60 @@
         Mengerti
       </button>
     </div>
+  </dialog>
+
+  <!-- =======================================================================
+       NATIVE <dialog> MODAL LOGIN & DAFTAR AKUN (SERVER STB ARMATH)
+       ======================================================================= -->
+  <dialog id="auth-modal" class="app-dialog" closedby="any" aria-labelledby="auth-modal-title">
+    <div class="px-4 py-3.5 border-b-2 border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+      <h1 id="auth-modal-title" class="font-display font-black text-sm m-0 truncate">Masuk Akun ARMath Lab</h1>
+      <button type="button" onclick="closeTopLayer(document.getElementById('auth-modal'))" aria-label="Tutup form akun" class="w-9 h-9 rounded-xl bg-[var(--bg-subtle)] font-display font-black text-xs cursor-pointer flex items-center justify-center shrink-0">✕</button>
+    </div>
+    <form onsubmit="submitAuthForm(event)" class="p-4 scroll-area space-y-3 text-xs">
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)]">
+        <button type="button" id="auth-tab-login" onclick="setAuthModalMode('login')" class="py-1.5 rounded-xl font-display font-black text-xs bg-[#1CB0F6] text-white cursor-pointer">Masuk</button>
+        <button type="button" id="auth-tab-register" onclick="setAuthModalMode('register')" class="py-1.5 rounded-xl font-display font-black text-xs text-[var(--text-muted)] cursor-pointer">Daftar Baru</button>
+      </div>
+
+      <div id="auth-register-fields" class="hidden space-y-2.5">
+        <div class="space-y-1">
+          <div class="font-display font-extrabold text-[11px] text-[var(--text-muted)]">Peran Akun</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] cursor-pointer font-display font-black">
+              <input type="radio" name="authRole" value="student" checked class="accent-[#58CC02]" /> Siswa
+            </label>
+            <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] cursor-pointer font-display font-black">
+              <input type="radio" name="authRole" value="teacher" class="accent-[#1CB0F6]" /> Guru
+            </label>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label for="auth-display-name" class="block font-display font-extrabold text-[11px] text-[var(--text-muted)]">Nama Lengkap</label>
+          <input id="auth-display-name" type="text" maxlength="48" placeholder="Contoh: Suleman Hilala" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-semibold text-xs outline-none focus:border-[#1CB0F6]" />
+        </div>
+        <div class="space-y-1">
+          <label for="auth-class-name" class="block font-display font-extrabold text-[11px] text-[var(--text-muted)]">Kelas / Sekolah</label>
+          <input id="auth-class-name" type="text" maxlength="32" value="VIII-A" placeholder="Contoh: VIII-A" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-semibold text-xs outline-none focus:border-[#1CB0F6]" />
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <label for="auth-username" class="block font-display font-extrabold text-[11px] text-[var(--text-muted)]">Username (huruf kecil / angka)</label>
+        <input id="auth-username" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="Contoh: suleman8a atau guru" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-semibold text-xs outline-none focus:border-[#1CB0F6]" />
+      </div>
+
+      <div class="space-y-1">
+        <label for="auth-password" class="block font-display font-extrabold text-[11px] text-[var(--text-muted)]">Kata Sandi</label>
+        <input id="auth-password" type="password" required minlength="4" maxlength="64" autocomplete="current-password" placeholder="Minimal 4 karakter..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-[var(--bg-subtle)] font-semibold text-xs outline-none focus:border-[#1CB0F6]" />
+      </div>
+
+      <div id="auth-error-msg" class="hidden p-2.5 rounded-xl bg-[var(--red-soft)] text-[#D63A3A] font-display font-bold text-[11px]"></div>
+
+      <button type="submit" id="auth-submit-btn" class="btn-duo btn-green w-full py-3 text-xs uppercase tracking-wider">
+        Masuk Sekarang
+      </button>
+    </form>
   </dialog>
 
   <!-- =====================================================================
@@ -2389,6 +2520,7 @@
           quizzesCompleted: state.quizzesCompleted
         }));
       } catch (e) {}
+      if (typeof scheduleCloudProgressSync === 'function') scheduleCloudProgressSync();
     }
 
     function resetDemoProgress() {
@@ -5920,6 +6052,9 @@
       document.getElementById('quiz-progress-wrap').setAttribute('aria-valuenow', '100');
       const acc = Math.round((state.quizScore / state.quizList.length) * 100);
       const earnedXP = state.quizScore * 20;
+      if (typeof recordQuizAttemptToServer === 'function') {
+        recordQuizAttemptToServer(currentQuizFilter, state.quizScore, state.quizList.length, earnedXP);
+      }
 
       document.getElementById('quiz-content').innerHTML = `
         <div class="flex-1 flex flex-col items-center justify-center text-center space-y-4 anim-pop py-6">
@@ -5967,25 +6102,549 @@
     }
 
     /* =========================================================================
-       13. KELAS KOLABORATIF & PENGATURAN PROFIL
+       13. SERVER STB ARMBIAN — AKUN, SINKRONISASI CLOUD & AR CLASSROOM REALTIME
        ========================================================================= */
-    function joinDemoClass() {
-      playSfx('correct');
-      const code = document.getElementById('class-code-input').value.trim().toUpperCase();
+    const STB_SERVER_URL = 'https://armbian.tail87a0bb.ts.net';
+    const AUTH_TOKEN_KEY = 'armath-stb-token';
+    const ACTIVE_ROOM_KEY = 'armath-stb-room';
+
+    let authToken = null;
+    let currentUser = null;
+    let stbServerOnline = false;
+    let authModalMode = 'login';
+    let cloudSyncTimer = null;
+    let activeRoomData = null;
+    let roomWs = null;
+    let roomWsReconnectTimer = null;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'AR').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'AR';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    async function apiRequest(path, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+      const res = await fetch(`${STB_SERVER_URL}${path}`, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function updateServerStatusUI() {
+      const pEl = document.getElementById('profil-server-status');
+      const kEl = document.getElementById('kelas-server-status');
+      if (stbServerOnline) {
+        if (pEl) { pEl.textContent = '🟢 STB Online'; pEl.className = 'text-[#58CC02]'; }
+        if (kEl) { kEl.textContent = '🟢 STB Online'; }
+      } else {
+        if (pEl) { pEl.textContent = '🟡 Offline (Mode Lokal)'; pEl.className = 'text-[#FF9600]'; }
+        if (kEl) { kEl.textContent = '🟡 Mode Offline'; }
+      }
+    }
+
+    function syncAccountUI() {
+      const homeGreet = document.getElementById('home-user-greeting');
+      const homeClass = document.getElementById('home-user-class');
+      const avatar = document.getElementById('profil-avatar');
+      const nameEl = document.getElementById('profil-name');
+      const subEl = document.getElementById('profil-sub');
+      const roleBadge = document.getElementById('profil-role-badge');
+      const guestBtns = document.getElementById('profil-auth-guest');
+      const loggedBtns = document.getElementById('profil-auth-logged');
+      const kelasPrompt = document.getElementById('kelas-auth-prompt');
+      const createRoomCard = document.getElementById('teacher-create-room-card');
+      const teacherCtrls = document.getElementById('teacher-broadcast-controls');
+
+      if (currentUser) {
+        const firstName = currentUser.displayName.split(/\s+/)[0] || currentUser.username;
+        if (homeGreet) homeGreet.textContent = `Halo, ${firstName}!`;
+        if (homeClass) homeClass.textContent = currentUser.className || 'VIII-A';
+        if (avatar) {
+          avatar.textContent = getInitials(currentUser.displayName);
+          avatar.className = currentUser.role === 'teacher'
+            ? 'w-14 h-14 rounded-2xl bg-[#58CC02] border-b-4 border-[#46A302] flex items-center justify-center text-white font-display font-black text-xl shrink-0'
+            : 'w-14 h-14 rounded-2xl bg-[#1CB0F6] border-b-4 border-[#1493D1] flex items-center justify-center text-white font-display font-black text-xl shrink-0';
+        }
+        if (nameEl) nameEl.textContent = currentUser.displayName;
+        if (subEl) subEl.textContent = `@${currentUser.username} • ${currentUser.className}`;
+        if (roleBadge) {
+          roleBadge.textContent = currentUser.role === 'teacher' ? 'GURU' : 'SISWA';
+          roleBadge.className = currentUser.role === 'teacher'
+            ? 'px-1.5 py-0.5 rounded-md bg-[var(--green-soft)] text-[#58CC02] text-[9px] font-display font-black uppercase'
+            : 'px-1.5 py-0.5 rounded-md bg-[var(--blue-soft)] text-[#1CB0F6] text-[9px] font-display font-black uppercase';
+        }
+        if (guestBtns) guestBtns.classList.add('hidden');
+        if (loggedBtns) loggedBtns.classList.remove('hidden');
+        if (kelasPrompt) kelasPrompt.classList.add('hidden');
+        if (createRoomCard) createRoomCard.classList.toggle('hidden', currentUser.role !== 'teacher');
+        if (teacherCtrls) teacherCtrls.classList.toggle('hidden', currentUser.role !== 'teacher');
+      } else {
+        if (homeGreet) homeGreet.textContent = 'Halo, Pelajar!';
+        if (homeClass) homeClass.textContent = 'VIII-A';
+        if (avatar) avatar.textContent = 'AR';
+        if (nameEl) nameEl.textContent = 'Mode Tamu (Lokal)';
+        if (subEl) subEl.textContent = 'Masuk akun untuk simpan progres ke Server STB';
+        if (roleBadge) {
+          roleBadge.textContent = 'LOKAL';
+          roleBadge.className = 'px-1.5 py-0.5 rounded-md bg-[var(--bg-subtle)] text-[var(--text-muted)] text-[9px] font-display font-black uppercase';
+        }
+        if (guestBtns) guestBtns.classList.remove('hidden');
+        if (loggedBtns) loggedBtns.classList.add('hidden');
+        if (kelasPrompt) kelasPrompt.classList.remove('hidden');
+        if (createRoomCard) createRoomCard.classList.add('hidden');
+        if (teacherCtrls) teacherCtrls.classList.add('hidden');
+      }
+      updateServerStatusUI();
+    }
+
+    function applyCloudUserProgress(user) {
+      if (!user) return;
+      state.xp = Math.max(state.xp, Number(user.xp) || 0);
+      state.hearts = Math.max(1, Math.min(5, Number(user.hearts) || 5));
+      state.streak = Math.max(state.streak, Number(user.streak) || 1);
+      state.quizzesCompleted = Math.max(state.quizzesCompleted, Number(user.quizzesCompleted) || 0);
+      if (Array.isArray(user.exploredMarkers)) {
+        state.exploredMarkers = [...new Set([...state.exploredMarkers, ...user.exploredMarkers])];
+      }
+      if (user.missions && typeof user.missions === 'object') {
+        state.missions = {
+          ar: Boolean(state.missions.ar || user.missions.ar),
+          zero: Boolean(state.missions.zero || user.missions.zero),
+          quiz: Boolean(state.missions.quiz || user.missions.quiz)
+        };
+      }
+      syncAllProgressUI();
+      renderMateriList();
+    }
+
+    function openAuthModal(mode = 'login') {
+      playSfx('tap');
+      setAuthModalMode(mode);
+      const errEl = document.getElementById('auth-error-msg');
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('auth-modal')?.showModal();
+    }
+
+    function setAuthModalMode(mode) {
+      authModalMode = mode === 'register' ? 'register' : 'login';
+      const isReg = authModalMode === 'register';
+      document.getElementById('auth-modal-title').textContent = isReg ? 'Daftar Akun Baru' : 'Masuk Akun ARMath Lab';
+      document.getElementById('auth-register-fields').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Daftar & Simpan Progres' : 'Masuk Sekarang';
+      document.getElementById('auth-tab-login').className = !isReg
+        ? 'py-1.5 rounded-xl font-display font-black text-xs bg-[#1CB0F6] text-white cursor-pointer'
+        : 'py-1.5 rounded-xl font-display font-black text-xs text-[var(--text-muted)] cursor-pointer';
+      document.getElementById('auth-tab-register').className = isReg
+        ? 'py-1.5 rounded-xl font-display font-black text-xs bg-[#58CC02] text-white cursor-pointer'
+        : 'py-1.5 rounded-xl font-display font-black text-xs text-[var(--text-muted)] cursor-pointer';
+    }
+
+    async function submitAuthForm(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('auth-error-msg');
+      const btn = document.getElementById('auth-submit-btn');
+      errEl.classList.add('hidden');
+
+      const username = document.getElementById('auth-username').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+      const displayName = document.getElementById('auth-display-name').value.trim();
+      const className = document.getElementById('auth-class-name').value.trim() || 'VIII-A';
+      const roleRadio = document.querySelector('input[name="authRole"]:checked');
+      const role = roleRadio ? roleRadio.value : 'student';
+
+      btn.disabled = true;
+      btn.textContent = 'Menghubungkan ke STB...';
+
+      try {
+        const endpoint = authModalMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const payload = authModalMode === 'register'
+          ? { username, password, displayName: displayName || username, className, role, xp: state.xp, exploredMarkers: state.exploredMarkers }
+          : { username, password };
+
+        const data = await apiRequest(endpoint, { method: 'POST', body: payload });
+        stbServerOnline = true;
+        authToken = data.token;
+        currentUser = data.user;
+        try { localStorage.setItem(AUTH_TOKEN_KEY, authToken); } catch (e) {}
+
+        applyCloudUserProgress(currentUser);
+        syncAccountUI();
+        closeTopLayer(document.getElementById('auth-modal'));
+        playSfx('win');
+        showToast(`Selamat datang, ${currentUser.displayName}!`);
+        scheduleCloudProgressSync();
+      } catch (err) {
+        errEl.textContent = err.message || 'Gagal terhubung ke server STB.';
+        errEl.classList.remove('hidden');
+        playSfx('wrong');
+      } finally {
+        btn.disabled = false;
+        setAuthModalMode(authModalMode);
+      }
+    }
+
+    async function logoutAccount() {
+      playSfx('tap');
+      leaveLiveClass(true);
+      try {
+        if (authToken) await apiRequest('/api/auth/logout', { method: 'POST' });
+      } catch (e) {}
+      authToken = null;
+      currentUser = null;
+      try { localStorage.removeItem(AUTH_TOKEN_KEY); } catch (e) {}
+      syncAccountUI();
+      showToast('Berhasil keluar dari akun.');
+    }
+
+    function scheduleCloudProgressSync() {
+      if (!authToken) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => { syncProgressNow(true); }, 1200);
+    }
+
+    async function syncProgressNow(silent = false) {
+      if (!authToken) {
+        if (!silent) showToast('Masuk akun dulu untuk menyimpan ke server STB.');
+        return;
+      }
+      try {
+        const data = await apiRequest('/api/me/progress', {
+          method: 'PUT',
+          body: {
+            xp: state.xp,
+            hearts: state.hearts,
+            streak: state.streak,
+            exploredMarkers: state.exploredMarkers,
+            missions: state.missions,
+            quizzesCompleted: state.quizzesCompleted
+          }
+        });
+        stbServerOnline = true;
+        if (data.user) currentUser = data.user;
+        updateServerStatusUI();
+        if (!silent) {
+          playSfx('correct');
+          showToast('Progres berhasil disinkronkan ke Server STB ✓');
+        }
+      } catch (e) {
+        stbServerOnline = false;
+        updateServerStatusUI();
+        if (!silent) showToast('Server STB sedang tidak terjangkau (tersimpan lokal).');
+      }
+    }
+
+    async function recordQuizAttemptToServer(category, score, total, earnedXP) {
+      if (!authToken) return;
+      try {
+        await apiRequest('/api/quiz/attempt', {
+          method: 'POST',
+          body: {
+            category,
+            score,
+            total,
+            earnedXP,
+            roomCode: activeRoomData ? activeRoomData.code : null
+          }
+        });
+      } catch (e) {}
+    }
+
+    /* ----- LIVE AR CLASSROOM (WEBSOCKET + REST) ----- */
+    async function createLiveClass() {
+      if (!authToken || !currentUser || currentUser.role !== 'teacher') {
+        showToast('Masuk sebagai akun Guru untuk membuat kelas baru.');
+        return;
+      }
+      const nameInput = document.getElementById('new-room-name');
+      const name = (nameInput.value || '').trim() || 'Kelas Matematika VIII';
+      try {
+        playSfx('tap');
+        const data = await apiRequest('/api/rooms', { method: 'POST', body: { name } });
+        nameInput.value = '';
+        document.getElementById('class-code-input').value = data.room.code;
+        enterLiveRoom(data.room);
+        playSfx('win');
+        showToast(`Kelas "${data.room.name}" dibuat! Kode: ${data.room.code}`);
+      } catch (err) {
+        showToast(err.message || 'Gagal membuat kelas baru.');
+      }
+    }
+
+    async function joinLiveClass(codeOverride = null) {
+      if (!authToken || !currentUser) {
+        openAuthModal('login');
+        showToast('Masuk atau daftar akun dulu untuk gabung kelas online!');
+        return;
+      }
+      const inputEl = document.getElementById('class-code-input');
+      const code = String(codeOverride || inputEl.value || '').trim().toUpperCase();
       if (code.length < 4) {
         showToast('Masukkan kode kelas 6 karakter (misal MAT8A2)');
         return;
       }
-      document.getElementById('demo-class-room').classList.remove('hidden');
-      showToast(`Berhasil bergabung ke kelas ${code}!`);
+      try {
+        playSfx('tap');
+        const data = await apiRequest('/api/rooms/join', { method: 'POST', body: { code } });
+        inputEl.value = data.room.code;
+        enterLiveRoom(data.room);
+        playSfx('correct');
+        showToast(`Terhubung ke kelas ${data.room.name} (${data.room.code})!`);
+      } catch (err) {
+        playSfx('wrong');
+        showToast(err.message || 'Gagal bergabung ke kelas.');
+      }
     }
 
-    function followTeacherPreset(code, enableUnsur, netPct) {
-      state.pendingTeacherPreset = { code, enableUnsur, netPct };
-      openARWithMarker(code);
-      showToast(state.arMode === 'markerless'
-        ? `Proyeksi Guru ${code} aktif di Mode Tanpa Marker!`
-        : `Pindai kartu ${code} untuk melihat proyeksi Guru!`);
+    function enterLiveRoom(roomSnap) {
+      activeRoomData = roomSnap;
+      try { localStorage.setItem(ACTIVE_ROOM_KEY, roomSnap.code); } catch (e) {}
+      document.getElementById('live-class-room').classList.remove('hidden');
+      renderLiveRoomUI(roomSnap);
+      connectRoomWebSocket(roomSnap.code);
+    }
+
+    function leaveLiveClass(silent = false) {
+      if (!silent) playSfx('tap');
+      clearTimeout(roomWsReconnectTimer);
+      if (roomWs) {
+        try { roomWs.onclose = null; roomWs.close(); } catch (e) {}
+        roomWs = null;
+      }
+      activeRoomData = null;
+      try { localStorage.removeItem(ACTIVE_ROOM_KEY); } catch (e) {}
+      document.getElementById('live-class-room')?.classList.add('hidden');
+      if (!silent) showToast('Keluar dari ruang kelas online.');
+    }
+
+    function copyActiveRoomCode() {
+      if (!activeRoomData) return;
+      playSfx('tap');
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(activeRoomData.code).catch(() => {});
+      }
+      showToast(`Kode kelas ${activeRoomData.code} disalin!`);
+    }
+
+    async function refreshActiveRoom() {
+      if (!activeRoomData) return;
+      try {
+        const data = await apiRequest(`/api/rooms/${activeRoomData.code}`);
+        activeRoomData = data.room;
+        renderLiveRoomUI(data.room);
+      } catch (e) {}
+    }
+
+    function renderLiveRoomUI(room) {
+      if (!room) return;
+      document.getElementById('room-active-name').textContent = `${room.name} (Guru: ${room.teacherName})`;
+      document.getElementById('room-active-code').textContent = `KODE: ${room.code} 📋`;
+      document.getElementById('room-online-count').textContent = `${room.onlineCount} Online • ${room.memberCount} Anggota`;
+
+      const st = room.activeState || {};
+      const bcLabel = document.getElementById('room-live-broadcast-label');
+      if (st.marker) {
+        bcLabel.textContent = st.label || `Objek 3D: ${st.marker}`;
+      } else {
+        bcLabel.textContent = 'Menunggu siaran objek 3D dari Guru...';
+      }
+
+      const listEl = document.getElementById('room-members-list');
+      if (listEl && Array.isArray(room.members)) {
+        listEl.innerHTML = room.members.map((m, idx) => `
+          <div class="px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border)] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full ${m.online ? 'bg-[#58CC02]' : 'bg-slate-400'} shrink-0"></span>
+              <div class="min-w-0">
+                <div class="font-display font-black text-xs truncate">
+                  ${escapeHtml(m.displayName)}
+                  ${m.role === 'teacher' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--green-soft)] text-[#58CC02] text-[9px]">GURU</span>' : ''}
+                </div>
+                <div class="text-[10px] font-semibold text-[var(--text-muted)] tabular-nums">${m.exploredCount}/9 AR • ${m.quizzesCompleted}× Kuis ${m.bestQuizScore ? `• Terbaik ${m.bestQuizScore}%` : ''}</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6] font-display font-black text-[10px] tabular-nums shrink-0">${m.xp} XP</span>
+          </div>
+        `).join('');
+      }
+      syncAccountUI();
+    }
+
+    function connectRoomWebSocket(roomCode) {
+      clearTimeout(roomWsReconnectTimer);
+      if (roomWs) {
+        try { roomWs.onclose = null; roomWs.close(); } catch (e) {}
+        roomWs = null;
+      }
+      if (!authToken || !roomCode) return;
+
+      const wsBase = STB_SERVER_URL.replace(/^http/, 'ws');
+      const wsUrl = `${wsBase}/ws?token=${encodeURIComponent(authToken)}&room=${encodeURIComponent(roomCode)}`;
+      try {
+        const ws = new WebSocket(wsUrl);
+        roomWs = ws;
+        ws.onopen = () => {
+          stbServerOnline = true;
+          updateServerStatusUI();
+          const dot = document.getElementById('room-ws-dot');
+          if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#58CC02] shrink-0';
+        };
+        ws.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === 'ROOM_SNAPSHOT' || msg.type === 'ROOM_UPDATE') {
+              activeRoomData = msg.room;
+              renderLiveRoomUI(msg.room);
+            } else if (msg.type === 'AR_SYNC' && msg.state) {
+              if (activeRoomData) {
+                activeRoomData.activeState = msg.state;
+                renderLiveRoomUI(activeRoomData);
+              }
+              const isSelfTeacher = currentUser && currentUser.role === 'teacher';
+              const autoFollow = document.getElementById('toggle-auto-follow')?.checked;
+              if (!isSelfTeacher && autoFollow) {
+                applyTeacherBroadcastState(msg.state, true);
+                showToast(`📡 Proyeksi Guru: ${msg.state.label || msg.state.marker}`);
+              }
+            }
+          } catch (e) {}
+        };
+        ws.onclose = () => {
+          const dot = document.getElementById('room-ws-dot');
+          if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#FF9600] shrink-0';
+          if (activeRoomData && authToken) {
+            roomWsReconnectTimer = setTimeout(() => connectRoomWebSocket(activeRoomData.code), 4000);
+          }
+        };
+      } catch (e) {}
+    }
+
+    async function broadcastQuickPreset(marker, renderMode, showUnsur, netPct, label, alg2Mode = 'tiles') {
+      if (!activeRoomData) return;
+      try {
+        playSfx('scan');
+        await apiRequest(`/api/rooms/${activeRoomData.code}/broadcast`, {
+          method: 'POST',
+          body: { marker, arMode: 'markerless', renderMode, showUnsur, netPct, dimVal: 3, alg2Mode, label }
+        });
+        showToast(`📡 Disiarkan ke kelas: ${label}`);
+      } catch (err) {
+        showToast(err.message || 'Gagal menyiarkan ke kelas.');
+      }
+    }
+
+    async function broadcastCurrentARState() {
+      if (!activeRoomData) return;
+      const m = MARKERS.find(x => x.code === state.activeMarker) || MARKERS[0];
+      const label = `${m.name} (${state.arMode === 'markerless' ? 'Tanpa Marker' : 'Marker'})`;
+      try {
+        playSfx('scan');
+        await apiRequest(`/api/rooms/${activeRoomData.code}/broadcast`, {
+          method: 'POST',
+          body: {
+            marker: state.activeMarker,
+            arMode: 'markerless',
+            renderMode: state.renderMode,
+            showUnsur: state.showUnsur,
+            netPct: Math.round(state.netT * 100),
+            dimVal: state.dimVal,
+            alg2Mode: state.alg2Mode,
+            factorPresetIdx: state.factorPresetIdx,
+            factorX: state.factorX,
+            factorSplitPct: Math.round(state.factorSplitT * 100),
+            plsvPresetIdx: state.plsvPresetIdx,
+            plsvStep: state.plsvStep,
+            plsvTestX: state.plsvTestX,
+            label
+          }
+        });
+        showToast(`📡 Tampilan 3D "${m.shortName}" disiarkan live ke seluruh siswa!`);
+      } catch (err) {
+        showToast(err.message || 'Gagal menyiarkan tampilan 3D.');
+      }
+    }
+
+    function openCurrentTeacherBroadcast() {
+      if (!activeRoomData || !activeRoomData.activeState || !activeRoomData.activeState.marker) {
+        showToast('Belum ada proyeksi 3D aktif dari Guru.');
+        return;
+      }
+      applyTeacherBroadcastState(activeRoomData.activeState, true);
+    }
+
+    function applyTeacherBroadcastState(st, openArTab = true) {
+      if (!st || !st.marker) return;
+      state.arMode = st.arMode === 'marker' ? 'marker' : 'markerless';
+      state.activeMarker = st.marker;
+      state.renderMode = st.renderMode || 'solid';
+      state.showUnsur = Boolean(st.showUnsur);
+      state.dimVal = Number(st.dimVal) || 3;
+      state.netT = Math.max(0, Math.min(1, (Number(st.netPct) || 0) / 100));
+      if (st.alg2Mode) state.alg2Mode = st.alg2Mode;
+      if (typeof st.factorPresetIdx === 'number') state.factorPresetIdx = st.factorPresetIdx;
+      if (typeof st.factorX === 'number') state.factorX = st.factorX;
+      if (typeof st.factorSplitPct === 'number') state.factorSplitT = st.factorSplitPct / 100;
+      if (typeof st.plsvPresetIdx === 'number') state.plsvPresetIdx = st.plsvPresetIdx;
+      if (typeof st.plsvStep === 'number') state.plsvStep = st.plsvStep;
+      if (typeof st.plsvTestX === 'number') state.plsvTestX = st.plsvTestX;
+
+      const ns = document.getElementById('net-slider');
+      if (ns) {
+        const pct = Math.round(state.netT * 100);
+        ns.value = pct;
+        syncSliderVisual(ns);
+        document.getElementById('net-pct-label').textContent = `${pct}%`;
+      }
+      const ds = document.getElementById('dim-slider');
+      if (ds) { ds.value = state.dimVal; syncSliderVisual(ds); }
+
+      if (openArTab && state.activeTab !== 'ar') {
+        switchTab('ar');
+      } else {
+        applyActiveMarkerUI();
+      }
+    }
+
+    async function initSTBServerConnection() {
+      try {
+        authToken = localStorage.getItem(AUTH_TOKEN_KEY);
+      } catch (e) {}
+      syncAccountUI();
+
+      try {
+        const health = await apiRequest('/api/health');
+        stbServerOnline = Boolean(health && health.ok);
+        updateServerStatusUI();
+
+        if (authToken) {
+          const me = await apiRequest('/api/me');
+          currentUser = me.user;
+          applyCloudUserProgress(currentUser);
+          syncAccountUI();
+          const savedRoom = localStorage.getItem(ACTIVE_ROOM_KEY);
+          if (savedRoom) {
+            try {
+              const r = await apiRequest(`/api/rooms/${savedRoom}`);
+              if (r && r.room) enterLiveRoom(r.room);
+            } catch (e) {}
+          }
+        }
+      } catch (e) {
+        stbServerOnline = false;
+        updateServerStatusUI();
+      }
     }
 
     function onSoundToggle(checked) {
@@ -6161,6 +6820,7 @@
       renderFlashcardDecks();
       initThreeJS();
       initPWAInstallFeature();
+      initSTBServerConnection();
 
       const startHash = (window.location.hash || '').replace('#', '').toLowerCase();
       if (['home', 'materi', 'ar', 'kelas', 'profil'].includes(startHash)) {
