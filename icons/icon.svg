@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131F24"/>
+      <stop offset="100%" stop-color="#1C313A"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7EE830"/>
+      <stop offset="100%" stop-color="#58CC02"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1493D1"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFAC26"/>
+      <stop offset="100%" stop-color="#E67E00"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <!-- Corner AR scanner reticle -->
+  <path d="M96 144V104a16 16 0 0 1 16-16h40M360 88h40a16 16 0 0 1 16 16v40M416 368v40a16 16 0 0 1-16 16h-40M152 424h-40a16 16 0 0 1-16-16v-40"
+        fill="none" stroke="#58CC02" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 3D Isometric Cube -->
+  <polygon points="256,126 374,192 256,258 138,192" fill="url(#topFace)"/>
+  <polygon points="138,192 256,258 256,390 138,324" fill="url(#leftFace)"/>
+  <polygon points="374,192 256,258 256,390 374,324" fill="url(#rightFace)"/>
+  <path d="M256,126 L374,192 L374,324 L256,390 L138,324 L138,192 Z M138,192 L256,258 L374,192 M256,258 L256,390"
+        fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,74 @@
+{
+  "name": "ARMath Lab — AR Matematika SMP Kelas VIII",
+  "short_name": "ARMath Lab",
+  "description": "Media pembelajaran interaktif Augmented Reality (AR) 7 Bangun Ruang & Aljabar 3D SMP Kelas VIII.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#131F24",
+  "theme_color": "#58CC02",
+  "lang": "id",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pindai Kamera AR",
+      "short_name": "Scan AR",
+      "description": "Langsung buka pemindai kamera AR 9 kartu marker",
+      "url": "./index.html#ar",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "9 Kartu Marker A4",
+      "short_name": "Kartu A4",
+      "description": "Buka lembar cetak A4 & pindai layar penuh",
+      "url": "./markers.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
