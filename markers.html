@@ -439,7 +439,7 @@
       <div class="a4-sheet-header">
         <div>
           <h1 style="margin:0; font-size:18px; font-weight:900;">Kartu Flashcard Marker ARMath Lab</h1>
-          <div style="font-size:11px; font-weight:700; color:var(--muted);">Matematika SMP Kelas VIII — Aljabar &amp; 7 Bangun Ruang</div>
+          <div style="font-size:11px; font-weight:700; color:var(--muted);">Matematika SMP Kelas VIII — 7 Bangun Ruang (Geometri) &amp; Aljabar</div>
         </div>
         <div style="text-align:right; font-family:'Nunito',sans-serif; font-weight:800; font-size:11px; color:var(--muted);">
           9 Kartu Standar • Gunting Mengikuti Garis Putus
@@ -500,15 +500,15 @@
     };
 
     const MARKERS = [
-      { code: 'MK-ALG-01', name: 'PLSV (ax + b = c)', shortName: 'PLSV', category: 'ALJABAR', subcat: 'Persamaan Linear', color: '#58CC02', formula: 'ax + b = c  →  x = (c − b) / a' },
-      { code: 'MK-ALG-02', name: 'Bentuk & Ubin Aljabar', shortName: 'Ubin Aljabar', category: 'ALJABAR', subcat: 'Zero Pairs', color: '#58CC02', formula: '(ax² + bx + c) ± (dx² + ex + f)' },
       { code: 'MK-GEO-01', name: 'Kubus', shortName: 'Kubus', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 6s²   |   V = s³' },
       { code: 'MK-GEO-02', name: 'Balok', shortName: 'Balok', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 2(pl + pt + lt)   |   V = p × l × t' },
       { code: 'MK-GEO-03', name: 'Prisma Segitiga', shortName: 'Prisma Δ', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 2·L_alas + K_alas·t   |   V = L_alas × t' },
       { code: 'MK-GEO-04', name: 'Limas Segi Empat', shortName: 'Limas □', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = s² + 2·s·t_s   |   V = ⅓ × s² × t' },
       { code: 'MK-GEO-05', name: 'Tabung', shortName: 'Tabung', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = 2πr(r + t)   |   V = πr²t' },
       { code: 'MK-GEO-06', name: 'Kerucut', shortName: 'Kerucut', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = πr(r + s)   |   V = ⅓πr²t' },
-      { code: 'MK-GEO-07', name: 'Bola', shortName: 'Bola', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = 4πr²   |   V = ⁴⁄₃πr³' }
+      { code: 'MK-GEO-07', name: 'Bola', shortName: 'Bola', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = 4πr²   |   V = ⁴⁄₃πr³' },
+      { code: 'MK-ALG-01', name: 'PLSV (ax + b = c)', shortName: 'PLSV', category: 'ALJABAR', subcat: 'Persamaan Linear', color: '#58CC02', formula: 'ax + b = c  →  x = (c − b) / a' },
+      { code: 'MK-ALG-02', name: 'Bentuk & Ubin Aljabar', shortName: 'Ubin & Partisi 3D', category: 'ALJABAR', subcat: 'Aljabar Spasial', color: '#58CC02', formula: '(x + a)(x + b) = x² + (a+b)x + ab' }
     ];
 
     function drawMarkerMatrix(canvas, code, sizePx) {

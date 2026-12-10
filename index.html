@@ -1061,7 +1061,7 @@
                 <span class="px-2 py-0.5 text-[10px] font-display font-black rounded-lg bg-[var(--blue-soft)] text-[#1CB0F6]">VIII-A</span>
               </div>
               <p id="kubo-speech" class="text-xs font-semibold text-[var(--text-muted)] mt-1 leading-snug">
-                Yuk taklukkan <span class="text-[#58CC02] font-extrabold">Ubin Aljabar</span> &amp; <span class="text-[#1CB0F6] font-extrabold">7 Bangun Ruang</span> hari ini!
+                Halo, Suleman! Yuk pindai <span class="text-[#1CB0F6] font-extrabold">7 Bangun Ruang</span> untuk membuka jaring-jaring 3D, atau eksplorasi <span class="text-[#58CC02] font-extrabold">Timbangan PLSV &amp; Partisi Aljabar 3D</span>!
               </p>
               <div class="mt-2.5">
                 <div class="flex justify-between text-[10px] font-display font-black mb-1 gap-2">
@@ -1099,7 +1099,7 @@
 
           <!-- Aksi Cepat 2 Kolom -->
           <div class="grid grid-cols-2 gap-3">
-            <button type="button" onclick="openARWithMarker('MK-ALG-02')" class="btn-duo btn-green py-3 px-3 text-xs flex-col !gap-0.5">
+            <button type="button" onclick="openARWithMarker('MK-GEO-01')" class="btn-duo btn-blue py-3 px-3 text-xs flex-col !gap-0.5">
               <span class="text-sm font-black">Pindai Kartu AR</span>
               <span class="text-[10px] font-bold opacity-90">9 Kartu Flashcard</span>
             </button>
@@ -1109,63 +1109,19 @@
             </button>
           </div>
 
-          <!-- UNIT 1: ALJABAR (PLSV & UBIN ALJABAR) -->
-          <div class="rounded-2xl p-4 bg-[#58CC02] border-b-4 border-[#46A302] text-white flex items-center justify-between gap-2 shadow-sm">
-            <div class="min-w-0">
-              <div class="text-[10px] font-display font-black uppercase tracking-wider opacity-90">Unit 1 • Aljabar Kelas VIII</div>
-              <h2 class="text-base font-black leading-tight mt-0.5 m-0">PLSV &amp; Ubin Aljabar</h2>
-            </div>
-            <button type="button" onclick="switchTab('materi'); setMateriFilter('ALJABAR')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-display font-black border border-white/35 cursor-pointer shrink-0">
-              Buku
-            </button>
-          </div>
-
-          <!-- Jalur Berkelok Unit 1 dengan Konektor SVG -->
-          <div class="path-stage">
-            <svg class="path-svg-connector" viewBox="0 0 320 310" fill="none" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M126 42 C126 104, 198 92, 198 158 C198 220, 144 218, 144 268" stroke="var(--border)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 16"/>
-            </svg>
-
-            <!-- Node 1: PLSV -->
-            <div class="path-node-wrap -translate-x-8">
-              <button type="button" onclick="openARWithMarker('MK-ALG-01')" class="path-node bg-[#58CC02] text-white" aria-label="Buka AR PLSV">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M12 4v13M7 10l-3 5h6l-3-5zM17 10l-3 5h6l-3-5z"/></svg>
-                <span data-node-check="MK-ALG-01" class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#FFC800] border-2 border-white text-[#303940] text-[10px] font-black flex items-center justify-center shadow">✓</span>
-              </button>
-              <span class="text-xs font-display font-extrabold mt-1.5">PLSV (ax + b = c)</span>
-            </div>
-
-            <!-- Node 2: Ubin Aljabar (Active Node) -->
-            <div class="path-node-wrap translate-x-9">
-              <div class="start-callout anim-float">MULAI AR!</div>
-              <button type="button" onclick="openARWithMarker('MK-ALG-02')" class="path-node path-node-active bg-[#58CC02] text-white" aria-label="Buka AR Ubin Aljabar dan Zero Pairs">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"/><rect x="14" y="3" width="7" height="4" rx="1.5"/><rect x="14" y="9" width="7" height="4" rx="1.5"/><rect x="3" y="14" width="6" height="6" rx="1.5"/></svg>
-                <span data-node-check="MK-ALG-02" class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#FFC800] border-2 border-white text-[#303940] text-[10px] font-black flex items-center justify-center shadow">✓</span>
-              </button>
-              <span class="text-xs font-display font-extrabold mt-1.5">Ubin Aljabar &amp; Zero Pairs</span>
-            </div>
-
-            <!-- Node 3: Kuis Aljabar -->
-            <div class="path-node-wrap -translate-x-4">
-              <button type="button" onclick="startQuiz('ALJABAR')" class="path-node bg-[#FFC800] text-[#303940]" aria-label="Mulai Kuis Tantangan Aljabar">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </button>
-              <span class="text-xs font-display font-extrabold mt-1.5">Tantangan Aljabar</span>
-            </div>
-          </div>
-
-          <!-- UNIT 2: GEOMETRI 7 BANGUN RUANG -->
+          <!-- UNIT 1: GEOMETRI 3D (7 BANGUN RUANG) -->
           <div class="rounded-2xl p-4 bg-[#1CB0F6] border-b-4 border-[#1493D1] text-white flex items-center justify-between gap-2 shadow-sm">
             <div class="min-w-0">
-              <div class="text-[10px] font-display font-black uppercase tracking-wider opacity-90">Unit 2 • Geometri 3D</div>
+              <div class="text-[10px] font-display font-black uppercase tracking-wider opacity-90">Unit 1 • Geometri 3D</div>
               <h2 class="text-base font-black leading-tight mt-0.5 m-0">7 Bangun Ruang (Datar &amp; Lengkung)</h2>
+              <div class="text-[11px] font-semibold opacity-90 mt-0.5 truncate">Kubus, Balok, Prisma, Limas, Tabung, Kerucut &amp; Bola</div>
             </div>
-            <button type="button" onclick="switchTab('materi'); setMateriFilter('GEOMETRI')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-display font-black border border-white/35 cursor-pointer shrink-0">
-              7 Bentuk
+            <button type="button" onclick="setMateriFilter('GEOMETRI'); switchTab('materi')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-display font-black border border-white/35 cursor-pointer shrink-0">
+              7 Modul
             </button>
           </div>
 
-          <!-- Jalur Berkelok Unit 2 dengan Konektor SVG -->
+          <!-- Jalur Berkelok Unit 1 (Geometri) dengan Konektor SVG -->
           <div class="path-stage">
             <svg class="path-svg-connector" viewBox="0 0 320 430" fill="none" preserveAspectRatio="none" aria-hidden="true">
               <path d="M188 42 C188 104, 128 104, 128 156 C128 214, 192 214, 192 272 C192 330, 160 330, 160 388" stroke="var(--border)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 16"/>
@@ -1180,7 +1136,8 @@
             </div>
 
             <div class="path-node-wrap -translate-x-8">
-              <button type="button" onclick="openARWithMarker('MK-GEO-03')" class="path-node bg-[#1CB0F6] text-white" aria-label="Buka AR Prisma dan Limas">
+              <div class="start-callout anim-float">MULAI AR!</div>
+              <button type="button" onclick="openARWithMarker('MK-GEO-03')" class="path-node path-node-active bg-[#1CB0F6] text-white" aria-label="Buka AR Prisma dan Limas">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3L3 19h18L12 3z"/><path d="M12 3v16"/></svg>
                 <span data-node-check="MK-GEO-03" class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#FFC800] border-2 border-white text-[#303940] text-[10px] font-black flex items-center justify-center shadow">✓</span>
               </button>
@@ -1196,36 +1153,81 @@
             </div>
 
             <div class="path-node-wrap">
-              <button type="button" onclick="startQuiz('GEOMETRI')" class="path-node bg-[#CE82FF] text-white" aria-label="Mulai Ujian 7 Bangun Ruang">
+              <button type="button" onclick="startQuiz('GEOMETRI')" class="path-node bg-[#CE82FF] text-white" aria-label="Mulai Kuis Geometri 7 Bangun Ruang">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
               </button>
-              <span class="text-xs font-display font-extrabold mt-1.5">Ujian 7 Bangun Ruang</span>
+              <span class="text-xs font-display font-extrabold mt-1.5">Kuis Geometri</span>
+            </div>
+          </div>
+
+          <!-- UNIT 2: ALJABAR KELAS VIII (PLSV & UBIN ALJABAR 3D) -->
+          <div class="rounded-2xl p-4 bg-[#58CC02] border-b-4 border-[#46A302] text-white flex items-center justify-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="text-[10px] font-display font-black uppercase tracking-wider opacity-90">Unit 2 • Aljabar Kelas VIII</div>
+              <h2 class="text-base font-black leading-tight mt-0.5 m-0">PLSV &amp; Bentuk Aljabar 3D</h2>
+              <div class="text-[11px] font-semibold opacity-90 mt-0.5 truncate">Persamaan ax + b = c, Ubin Zero Pairs &amp; Partisi Spasial</div>
+            </div>
+            <button type="button" onclick="setMateriFilter('ALJABAR'); switchTab('materi')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-display font-black border border-white/35 cursor-pointer shrink-0">
+              2 Modul
+            </button>
+          </div>
+
+          <!-- Jalur Berkelok Unit 2 (Aljabar) dengan Konektor SVG -->
+          <div class="path-stage">
+            <svg class="path-svg-connector" viewBox="0 0 320 310" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M126 42 C126 104, 198 92, 198 158 C198 220, 144 218, 144 268" stroke="var(--border)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 16"/>
+            </svg>
+
+            <!-- Node 1: Timbangan PLSV -->
+            <div class="path-node-wrap -translate-x-8">
+              <button type="button" onclick="openARWithMarker('MK-ALG-01')" class="path-node bg-[#58CC02] text-white" aria-label="Buka AR Timbangan PLSV">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M12 4v13M7 10l-3 5h6l-3-5zM17 10l-3 5h6l-3-5z"/></svg>
+                <span data-node-check="MK-ALG-01" class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#FFC800] border-2 border-white text-[#303940] text-[10px] font-black flex items-center justify-center shadow">✓</span>
+              </button>
+              <span class="text-xs font-display font-extrabold mt-1.5">Timbangan PLSV</span>
+            </div>
+
+            <!-- Node 2: Ubin & Partisi Spasial 3D -->
+            <div class="path-node-wrap translate-x-9">
+              <button type="button" onclick="openARWithMarker('MK-ALG-02')" class="path-node bg-[#58CC02] text-white" aria-label="Buka AR Ubin Aljabar dan Partisi Spasial 3D">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"/><rect x="14" y="3" width="7" height="4" rx="1.5"/><rect x="14" y="9" width="7" height="4" rx="1.5"/><rect x="3" y="14" width="6" height="6" rx="1.5"/></svg>
+                <span data-node-check="MK-ALG-02" class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#FFC800] border-2 border-white text-[#303940] text-[10px] font-black flex items-center justify-center shadow">✓</span>
+              </button>
+              <span class="text-xs font-display font-extrabold mt-1.5">Ubin &amp; Partisi 3D</span>
+            </div>
+
+            <!-- Node 3: Kuis Aljabar -->
+            <div class="path-node-wrap -translate-x-4">
+              <button type="button" onclick="startQuiz('ALJABAR')" class="path-node bg-[#FFC800] text-[#303940]" aria-label="Mulai Kuis Aljabar">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </button>
+              <span class="text-xs font-display font-extrabold mt-1.5">Kuis Aljabar</span>
             </div>
           </div>
         </section>
 
         <!-- =============================================================
-             TAB 2: MATERI (DUAL-TRACK ALJABAR & 7 BANGUN RUANG)
+             TAB 2: MATERI (7 BANGUN RUANG & ALJABAR 3D)
              ============================================================= -->
         <section id="tab-materi" class="screen-view hidden flex-1 scroll-area px-4 pt-4 pb-8 space-y-4" aria-label="Katalog materi matematika">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h1 class="text-lg font-black m-0">Katalog Materi</h1>
-              <p class="text-xs font-semibold text-[var(--text-muted)] m-0 mt-0.5">Kurikulum Matematika Kelas VIII SMP</p>
+              <p class="text-xs font-semibold text-[var(--text-muted)] m-0 mt-0.5">7 Bangun Ruang (Sisi Datar &amp; Lengkung) serta 2 Modul Aljabar 3D.</p>
             </div>
-            <span class="px-2.5 py-1 rounded-xl bg-[var(--green-soft)] text-[#58CC02] font-display font-black text-[11px] shrink-0">9 Modul</span>
+            <span class="px-2.5 py-1 rounded-xl bg-[var(--blue-soft)] text-[#1CB0F6] font-display font-black text-[11px] shrink-0">9 Modul</span>
           </div>
 
-          <!-- Segmented Control Dual-Track + Semua -->
+          <!-- Segmented Control Geometri Pertama, Lalu Aljabar -->
           <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[var(--bg-subtle)] border-2 border-[var(--border)]" role="tablist" aria-label="Filter kategori materi">
-            <button type="button" role="tab" id="seg-all" onclick="setMateriFilter('ALL')" class="py-2 rounded-xl font-display font-black text-xs transition-all text-[var(--text-muted)] cursor-pointer">
+            <button type="button" role="tab" aria-selected="false" id="seg-all" onclick="setMateriFilter('ALL')" class="py-2 rounded-xl font-display font-black text-xs transition-all text-[var(--text-muted)] cursor-pointer">
               Semua (9)
             </button>
-            <button type="button" role="tab" id="seg-aljabar" onclick="setMateriFilter('ALJABAR')" class="py-2 rounded-xl font-display font-black text-xs transition-all bg-[#58CC02] text-white border-b-2 border-[#46A302] cursor-pointer">
-              Aljabar (2)
-            </button>
-            <button type="button" role="tab" id="seg-geometri" onclick="setMateriFilter('GEOMETRI')" class="py-2 rounded-xl font-display font-black text-xs transition-all text-[var(--text-muted)] cursor-pointer">
+            <button type="button" role="tab" aria-selected="true" id="seg-geometri" onclick="setMateriFilter('GEOMETRI')" class="py-2 rounded-xl font-display font-black text-xs transition-all bg-[#1CB0F6] text-white border-b-2 border-[#1493D1] cursor-pointer">
               Geometri (7)
+            </button>
+            <button type="button" role="tab" aria-selected="false" id="seg-aljabar" onclick="setMateriFilter('ALJABAR')" class="py-2 rounded-xl font-display font-black text-xs transition-all text-[var(--text-muted)] cursor-pointer">
+              Aljabar (2)
             </button>
           </div>
 
@@ -1410,44 +1412,90 @@
               </div>
             </div>
 
-            <!-- Kontrol 2: Untuk Ubin Aljabar 3D -->
+            <!-- Kontrol 2: Laboratorium Aljabar Spasial 3D (Dual Mode: Ubin Zero Pairs + Partisi Luas/Volume) -->
             <div id="ctrl-tiles" class="hidden space-y-2">
-              <div class="flex items-center justify-between gap-2 text-[10px] font-display font-extrabold text-white/80">
-                <span id="tiles-problem-label" class="truncate">(2x² + 3x − 2) + (−x² − 2x + 4)</span>
-                <span id="zero-pair-badge" class="text-[#FF9600] shrink-0 tabular-nums">0 Pasangan Nol</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" id="btn-group-tiles" onclick="toggleGroupLikeTerms()" class="btn-duo btn-blue py-2 px-2 text-[11px]">
-                  Kelompokkan
+              <!-- Mode Switcher MK-ALG-02 -->
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/10 border border-white/15">
+                <button type="button" id="btn-alg2-tiles" onclick="setAlg2Mode('tiles')" class="py-1.5 px-2 rounded-lg font-display font-black text-[11px] bg-[#58CC02] text-white cursor-pointer transition">
+                  🧩 Ubin &amp; Zero Pairs
                 </button>
-                <button type="button" id="btn-elim-zero" onclick="eliminateZeroPairs()" class="btn-duo btn-orange py-2 px-2 text-[11px]">
-                  ⚡ Hapus Nol
-                </button>
-                <button type="button" onclick="nextTilesPreset()" class="btn-duo btn-neutral py-2 px-2 text-[11px]">
-                  Ganti Soal ↻
+                <button type="button" id="btn-alg2-factor" onclick="setAlg2Mode('factor')" class="py-1.5 px-2 rounded-lg font-display font-black text-[11px] text-white/80 hover:text-white cursor-pointer transition">
+                  📐 Partisi Spasial (x+a)(x+b)
                 </button>
               </div>
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-display font-extrabold text-white/75 mr-1 shrink-0">Tambah:</span>
-                <button type="button" onclick="addCustomTile('x2', 1)" class="flex-1 py-1.5 rounded-lg bg-[#1CB0F6] text-white font-display font-black text-[10px] cursor-pointer">+x²</button>
-                <button type="button" onclick="addCustomTile('x2', -1)" class="flex-1 py-1.5 rounded-lg bg-[#FF4B4B] text-white font-display font-black text-[10px] cursor-pointer">−x²</button>
-                <button type="button" onclick="addCustomTile('x', 1)" class="flex-1 py-1.5 rounded-lg bg-[#58CC02] text-white font-display font-black text-[10px] cursor-pointer">+x</button>
-                <button type="button" onclick="addCustomTile('x', -1)" class="flex-1 py-1.5 rounded-lg bg-[#FF4B4B] text-white font-display font-black text-[10px] cursor-pointer">−x</button>
-                <button type="button" onclick="addCustomTile('1', 1)" class="flex-1 py-1.5 rounded-lg bg-[#FFC800] text-[#303940] font-display font-black text-[10px] cursor-pointer">+1</button>
-                <button type="button" onclick="addCustomTile('1', -1)" class="flex-1 py-1.5 rounded-lg bg-[#FF4B4B] text-white font-display font-black text-[10px] cursor-pointer">−1</button>
+
+              <!-- Sub-panel Mode 1: Ubin & Zero Pairs 3D -->
+              <div id="ctrl-tiles-zero" class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[10px] font-display font-extrabold text-white/80">
+                  <span id="tiles-problem-label" class="truncate">(2x² + 3x − 2) + (−x² − 2x + 4)</span>
+                  <span id="zero-pair-badge" class="text-[#FF9600] shrink-0 tabular-nums">0 Pasangan Nol</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" id="btn-group-tiles" onclick="toggleGroupLikeTerms()" class="btn-duo btn-blue py-2 px-2 text-[11px]">
+                    Kelompokkan
+                  </button>
+                  <button type="button" id="btn-elim-zero" onclick="eliminateZeroPairs()" class="btn-duo btn-orange py-2 px-2 text-[11px]">
+                    ⚡ Hapus Nol
+                  </button>
+                  <button type="button" onclick="nextTilesPreset()" class="btn-duo btn-neutral py-2 px-2 text-[11px]">
+                    Ganti Soal ↻
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-display font-extrabold text-white/75 mr-1 shrink-0">Tambah:</span>
+                  <button type="button" onclick="addCustomTile('x2', 1)" class="flex-1 py-1.5 rounded-lg bg-[#1CB0F6] text-white font-display font-black text-[10px] cursor-pointer">+x²</button>
+                  <button type="button" onclick="addCustomTile('x2', -1)" class="flex-1 py-1.5 rounded-lg bg-[#FF4B4B] text-white font-display font-black text-[10px] cursor-pointer">−x²</button>
+                  <button type="button" onclick="addCustomTile('x', 1)" class="flex-1 py-1.5 rounded-lg bg-[#58CC02] text-white font-display font-black text-[10px] cursor-pointer">+x</button>
+                  <button type="button" onclick="addCustomTile('x', -1)" class="flex-1 py-1.5 rounded-lg bg-[#FF4B4B] text-white font-display font-black text-[10px] cursor-pointer">−x</button>
+                  <button type="button" onclick="addCustomTile('1', 1)" class="flex-1 py-1.5 rounded-lg bg-[#FFC800] text-[#303940] font-display font-black text-[10px] cursor-pointer">+1</button>
+                  <button type="button" onclick="addCustomTile('1', -1)" class="flex-1 py-1.5 rounded-lg bg-[#FF4B4B] text-white font-display font-black text-[10px] cursor-pointer">−1</button>
+                </div>
+              </div>
+
+              <!-- Sub-panel Mode 2: Partisi Spasial (x+a)(x+b) 3D -->
+              <div id="ctrl-tiles-factor" class="hidden space-y-1.5 text-white">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="factor-problem-label" class="text-[11px] font-display font-black text-[#63D2FF] truncate">(x + 2)(x + 1) = x² + 3x + 2</span>
+                  <button type="button" onclick="nextFactorPreset()" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[10px] font-display font-black cursor-pointer shrink-0">
+                    Ganti Bentuk ↻
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <div class="flex justify-between text-[10px] font-display font-extrabold">
+                      <label for="alg-x-slider">Ukuran Variabel x</label>
+                      <span id="alg-x-val-label" class="text-[#58CC02] tabular-nums">x = 3</span>
+                    </div>
+                    <input id="alg-x-slider" type="range" min="2" max="5" step="1" value="3" aria-valuetext="Variabel x sama dengan 3" oninput="onAlgFactorXChange(this.value)" class="duo-slider slider-green" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[10px] font-display font-extrabold">
+                      <label for="alg-split-slider">Pecah Partisi 3D</label>
+                      <span id="alg-split-val-label" class="text-[#FFC800] tabular-nums">25%</span>
+                    </div>
+                    <input id="alg-split-slider" type="range" min="0" max="100" value="25" aria-valuetext="25 persen terpisah" oninput="onAlgFactorSplitChange(this.value)" class="duo-slider slider-orange" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Kontrol 3: Untuk Timbangan PLSV 3D -->
-            <div id="ctrl-plsv" class="hidden space-y-2">
+            <!-- Kontrol 3: Untuk Laboratorium Timbangan PLSV 3D -->
+            <div id="ctrl-plsv" class="hidden space-y-1.5 text-white">
               <div id="plsv-step-note" class="text-[11px] font-bold text-[#63D2FF] text-center leading-snug">
                 Langkah 1: Kurangi kedua ruas dengan konstanta agar suku x berdiri sendiri.
               </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-display font-extrabold gap-2">
+                  <label for="plsv-x-slider">Uji Variabel x di Timbangan</label>
+                  <span id="plsv-x-val-label" class="text-[#58CC02] tabular-nums truncate">x = 4 • Seimbang ✓</span>
+                </div>
+                <input id="plsv-x-slider" type="range" min="1" max="9" step="1" value="4" aria-valuetext="Uji nilai x sama dengan 4" oninput="onPlsvTestXChange(this.value)" class="duo-slider slider-green" />
+              </div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="btn-plsv-step1" onclick="runPlsvStep(1)" class="btn-duo btn-blue py-2 px-2 text-[11px]">
+                <button type="button" id="btn-plsv-step1" onclick="runPlsvStep(1)" class="btn-duo btn-blue py-1.5 px-2 text-[11px]">
                   1. Kurangi 6
                 </button>
-                <button type="button" id="btn-plsv-step2" onclick="runPlsvStep(2)" class="btn-duo btn-green py-2 px-2 text-[11px]">
+                <button type="button" id="btn-plsv-step2" onclick="runPlsvStep(2)" class="btn-duo btn-green py-1.5 px-2 text-[11px]">
                   2. Bagi 3
                 </button>
               </div>
@@ -1471,7 +1519,7 @@
             <div class="inline-block px-2 py-0.5 rounded-lg bg-black/20 text-[10px] font-display font-black mb-1.5">KOLABORASI KELAS</div>
             <h1 class="text-lg font-black leading-tight m-0">AR Classroom Realtime</h1>
             <p class="text-xs font-semibold opacity-95 mt-1 m-0 leading-relaxed">
-              Guru dapat mengendalikan objek 3D Aljabar &amp; 7 Bangun Ruang serentak ke layar seluruh siswa kelas VIII.
+              Guru dapat mengendalikan objek 3D 7 Bangun Ruang &amp; Aljabar serentak ke layar seluruh siswa kelas VIII.
             </p>
           </div>
 
@@ -1529,7 +1577,7 @@
             <div>
               <div class="font-display font-black text-xs">100% Offline-First</div>
               <p class="text-[11px] font-semibold text-[var(--text-muted)] mt-1 m-0 leading-relaxed">
-                Eksplorasi 9 kartu marker, materi PLSV, Ubin Aljabar, 7 Bangun Ruang, dan kuis mandiri bekerja penuh tanpa koneksi internet.
+                Eksplorasi 9 kartu marker, 7 Bangun Ruang, materi PLSV, Ubin Aljabar, dan kuis mandiri bekerja penuh tanpa koneksi internet.
               </p>
             </div>
           </div>
@@ -1562,20 +1610,20 @@
             </div>
             <div>
               <div class="flex justify-between text-xs font-display font-extrabold mb-1">
-                <span>Aljabar (PLSV &amp; Ubin Aljabar)</span>
-                <span id="mastery-alg-pct" class="text-[#58CC02] tabular-nums">75%</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-[var(--bg-subtle)] overflow-hidden border border-[var(--border)]">
-                <div id="mastery-alg-bar" class="h-full bg-[#58CC02] rounded-full transition-all duration-500" style="width: 75%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-display font-extrabold mb-1">
                 <span>Geometri (7 Bangun Ruang)</span>
                 <span id="mastery-geo-pct" class="text-[#1CB0F6] tabular-nums">60%</span>
               </div>
               <div class="w-full h-3 rounded-full bg-[var(--bg-subtle)] overflow-hidden border border-[var(--border)]">
                 <div id="mastery-geo-bar" class="h-full bg-[#1CB0F6] rounded-full transition-all duration-500" style="width: 60%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-display font-extrabold mb-1">
+                <span>Aljabar (PLSV &amp; Ubin Aljabar)</span>
+                <span id="mastery-alg-pct" class="text-[#58CC02] tabular-nums">75%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[var(--bg-subtle)] overflow-hidden border border-[var(--border)]">
+                <div id="mastery-alg-bar" class="h-full bg-[#58CC02] rounded-full transition-all duration-500" style="width: 75%"></div>
               </div>
             </div>
           </div>
@@ -1731,16 +1779,16 @@
 
       <div class="card-duo p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#58CC02]">Aljabar (2 Kartu)</span>
-          <span class="text-[10px] font-bold text-[var(--text-muted)]">Ketuk untuk perbesar</span>
-        </div>
-        <div id="desktop-alg-cards" class="grid grid-cols-1 gap-2"></div>
-
-        <div class="flex items-center justify-between pt-2">
           <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#1CB0F6]">7 Bangun Ruang (7 Kartu)</span>
           <span class="text-[10px] font-bold text-[var(--text-muted)]">Ketuk untuk perbesar</span>
         </div>
         <div id="desktop-geo-cards" class="grid grid-cols-2 gap-2"></div>
+
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#58CC02]">Aljabar (2 Kartu)</span>
+          <span class="text-[10px] font-bold text-[var(--text-muted)]">Ketuk untuk perbesar</span>
+        </div>
+        <div id="desktop-alg-cards" class="grid grid-cols-1 gap-2"></div>
       </div>
     </aside>
   </div>
@@ -1888,31 +1936,9 @@
     }
 
     /* =========================================================================
-       2. DATA KURIKULUM (ALJABAR & 7 BANGUN RUANG SMP KELAS VIII)
+       2. DATA KURIKULUM (7 BANGUN RUANG GEOMETRI & ALJABAR SMP KELAS VIII)
        ========================================================================= */
     const MARKERS = [
-      {
-        code: 'MK-ALG-01',
-        name: 'PLSV (ax + b = c)',
-        shortName: 'PLSV',
-        category: 'ALJABAR',
-        color: '#58CC02',
-        summary: 'Persamaan Linear Satu Variabel memuat satu variabel berpangkat satu (ax + b = c, a ≠ 0). Penyelesaiannya dicari dengan menjaga keseimbangan kedua ruas persamaan.',
-        unsur: 'Variabel (x), Koefisien (a), Konstanta (b, c), Tanda Persamaan (=)',
-        formula: 'ax + b = c  →  x = (c − b) / a',
-        example: '3x + 6 = 18 → 3x = 12 → x = 4'
-      },
-      {
-        code: 'MK-ALG-02',
-        name: 'Bentuk & Ubin Aljabar',
-        shortName: 'Ubin Aljabar',
-        category: 'ALJABAR',
-        color: '#58CC02',
-        summary: 'Operasi penjumlahan dan pengurangan bentuk aljabar dilakukan pada suku-suku sejenis menggunakan Ubin Aljabar (x², x, satuan 1) serta prinsip Pasangan Nol (Zero Pairs).',
-        unsur: 'Ubin x² (persegi besar), Ubin x (persegi panjang), Satuan 1 (persegi kecil), Positif & Negatif',
-        formula: '(ax² + bx + c) ± (dx² + ex + f)',
-        example: '(2x² + 3x − 2) + (−x² − 2x + 4) = x² + x + 2'
-      },
       {
         code: 'MK-GEO-01',
         name: 'Kubus',
@@ -1996,6 +2022,28 @@
         unsur: '1 Sisi Lengkung Penuh • Titik Pusat (O) • Jari-jari (r) • 0 Rusuk',
         formula: 'L = 4πr²   |   V = ⁴⁄₃πr³',
         dimLabel: 'Jari-jari (r)'
+      },
+      {
+        code: 'MK-ALG-01',
+        name: 'PLSV (ax + b = c)',
+        shortName: 'PLSV',
+        category: 'ALJABAR',
+        color: '#58CC02',
+        summary: 'Persamaan Linear Satu Variabel memuat satu variabel berpangkat satu (ax + b = c, a ≠ 0). Eksplorasi timbangan 3D interaktif untuk menguji nilai x dan menyelesaikan kedua ruas.',
+        unsur: 'Variabel (x), Koefisien (a), Konstanta (b, c), Neraca Keseimbangan (=)',
+        formula: 'ax + b = c  →  x = (c − b) / a',
+        example: '3x + 6 = 18 → 3x = 12 → x = 4'
+      },
+      {
+        code: 'MK-ALG-02',
+        name: 'Bentuk & Ubin Aljabar',
+        shortName: 'Ubin & Partisi 3D',
+        category: 'ALJABAR',
+        color: '#58CC02',
+        summary: 'Laboratorium aljabar 3D dual-mode: manipulasi Ubin Zero Pairs (x², x, 1) serta pembuktian geometri faktorisasi (x + a)(x + b) = x² + ax + bx + ab secara spasial.',
+        unsur: 'Ubin x², Ubin x, Satuan 1, Pasangan Nol, & Blok Partisi Spasial (x+a)(x+b)',
+        formula: '(x + a)(x + b) = x² + (a + b)x + ab',
+        example: '(x + 2)(x + 1) = x² + 3x + 2'
       }
     ];
 
@@ -2037,50 +2085,10 @@
       }
     }
 
-    /* Bank Soal Kuis Interaktif Diperkaya (10 Soal: 4 Aljabar + 6 Geometri termasuk 2 Touch-to-Identify) */
+    /* Bank Soal Kuis Interaktif (10 Soal: 6 Geometri termasuk 2 Touch-to-Identify + 4 Aljabar) */
     const QUIZ_BANK = [
       {
         id: 'q1',
-        category: 'ALJABAR',
-        type: 'mcq',
-        prompt: 'Tentukan nilai x yang memenuhi Persamaan Linear Satu Variabel berikut:',
-        visual: '<div class="text-center py-3 px-4 rounded-2xl bg-[var(--green-soft)] border-2 border-[#58CC02] font-display font-black text-2xl tabular-nums">3x + 6 = 18</div>',
-        options: ['x = 3', 'x = 4', 'x = 6', 'x = 8'],
-        correct: 1,
-        explanation: 'Kurangi kedua ruas dengan 6 sehingga 3x = 12, lalu bagi kedua ruas dengan 3 sehingga x = 4.'
-      },
-      {
-        id: 'q2',
-        category: 'ALJABAR',
-        type: 'mcq',
-        prompt: 'Pada bentuk aljabar 3x² + 2x + 1, angka 2 disebut sebagai...',
-        visual: '<div class="flex justify-center items-center gap-2 py-2 font-display"><span class="px-3 py-1.5 rounded-xl bg-[#1CB0F6] text-white font-black">3x²</span><span class="font-black">+</span><span class="px-3 py-1.5 rounded-xl bg-[#FFC800] text-[#303940] font-black ring-4 ring-[#FF9600]/40">2</span><span class="px-2.5 py-1.5 rounded-xl bg-[#58CC02] text-white font-black">x</span><span class="font-black">+ 1</span></div>',
-        options: ['Konstanta', 'Variabel', 'Koefisien dari x', 'Suku sejenis'],
-        correct: 2,
-        explanation: 'Koefisien adalah faktor pengali bilangan di depan variabel. Jadi 2 adalah koefisien dari variabel x.'
-      },
-      {
-        id: 'q3',
-        category: 'ALJABAR',
-        type: 'mcq',
-        prompt: 'Jika 2 ubin (+x) digabung dengan 2 ubin (−x) menggunakan prinsip Pasangan Nol (Zero Pairs), hasilnya adalah...',
-        visual: '<div class="flex justify-center gap-2 py-2"><div class="alg-tile tile-x-pos pointer-events-none">+x</div><div class="alg-tile tile-x-pos pointer-events-none">+x</div><div class="alg-tile tile-x-neg pointer-events-none">−x</div><div class="alg-tile tile-x-neg pointer-events-none">−x</div></div>',
-        options: ['4x', '2x', '0', '−2x'],
-        correct: 2,
-        explanation: 'Setiap pasangan (+x) dan (−x) saling meniadakan membentuk pasangan nol (0). Maka 2x + (−2x) = 0.'
-      },
-      {
-        id: 'q4',
-        category: 'ALJABAR',
-        type: 'mcq',
-        prompt: 'Selesaikan persamaan dengan konstanta negatif berikut:',
-        visual: '<div class="text-center py-3 px-4 rounded-2xl bg-[var(--blue-soft)] border-2 border-[#1CB0F6] font-display font-black text-2xl tabular-nums">2x − 4 = 10</div>',
-        options: ['x = 3', 'x = 5', 'x = 7', 'x = 8'],
-        correct: 2,
-        explanation: 'Tambahkan 4 pada kedua ruas sehingga 2x = 14, kemudian bagi kedua ruas dengan 2 sehingga x = 7.'
-      },
-      {
-        id: 'q5',
         category: 'GEOMETRI',
         type: 'touch-cone',
         prompt: 'Sentuh langsung GARIS PELUKIS (s) pada gambar kerucut di bawah ini!',
@@ -2088,7 +2096,7 @@
         explanation: 'Garis pelukis (s) adalah garis miring pada selimut kerucut yang menghubungkan titik puncak dengan keliling lingkaran alas.'
       },
       {
-        id: 'q6',
+        id: 'q2',
         category: 'GEOMETRI',
         type: 'mcq',
         prompt: 'Jika jaring-jaring selimut sebuah TABUNG dibentangkan secara datar, bentuk bangun datarnya adalah...',
@@ -2098,7 +2106,7 @@
         explanation: 'Selimut tabung bila dibuka menjadi persegi panjang dengan panjang keliling alas (2πr) dan lebar tinggi tabung (t).'
       },
       {
-        id: 'q7',
+        id: 'q3',
         category: 'GEOMETRI',
         type: 'mcq',
         prompt: 'Berapakah volume sebuah kubus yang memiliki panjang rusuk s = 4 cm?',
@@ -2108,7 +2116,7 @@
         explanation: 'Volume kubus adalah V = s³ = 4 × 4 × 4 = 64 cm³.'
       },
       {
-        id: 'q8',
+        id: 'q4',
         category: 'GEOMETRI',
         type: 'touch-pyramid',
         prompt: 'Sentuh langsung TITIK PUNCAK pada bangun ruang Limas Segi Empat berikut!',
@@ -2116,7 +2124,7 @@
         explanation: 'Titik puncak adalah tempat bertemunya keempat rusuk tegak segitiga pada bagian atas limas.'
       },
       {
-        id: 'q9',
+        id: 'q5',
         category: 'GEOMETRI',
         type: 'mcq',
         prompt: 'Berapakah jumlah sisi dan rusuk yang dimiliki oleh sebuah Prisma Segitiga?',
@@ -2126,7 +2134,7 @@
         explanation: 'Prisma segitiga memiliki 5 sisi (2 segitiga alas/tutup + 3 sisi tegak), 9 rusuk, dan 6 titik sudut.'
       },
       {
-        id: 'q10',
+        id: 'q6',
         category: 'GEOMETRI',
         type: 'mcq',
         prompt: 'Sebuah bola memiliki jari-jari r = 3 cm. Berapakah luas permukaannya (L = 4πr²)?',
@@ -2134,6 +2142,46 @@
         options: ['12π cm²', '24π cm²', '36π cm²', '48π cm²'],
         correct: 2,
         explanation: 'Luas permukaan bola L = 4 × π × 3² = 4 × 9 × π = 36π cm².'
+      },
+      {
+        id: 'q7',
+        category: 'ALJABAR',
+        type: 'mcq',
+        prompt: 'Tentukan nilai x yang memenuhi Persamaan Linear Satu Variabel berikut:',
+        visual: '<div class="text-center py-3 px-4 rounded-2xl bg-[var(--green-soft)] border-2 border-[#58CC02] font-display font-black text-2xl tabular-nums">3x + 6 = 18</div>',
+        options: ['x = 3', 'x = 4', 'x = 6', 'x = 8'],
+        correct: 1,
+        explanation: 'Kurangi kedua ruas dengan 6 sehingga 3x = 12, lalu bagi kedua ruas dengan 3 sehingga x = 4.'
+      },
+      {
+        id: 'q8',
+        category: 'ALJABAR',
+        type: 'mcq',
+        prompt: 'Pada bentuk aljabar 3x² + 2x + 1, angka 2 disebut sebagai...',
+        visual: '<div class="flex justify-center items-center gap-2 py-2 font-display"><span class="px-3 py-1.5 rounded-xl bg-[#1CB0F6] text-white font-black">3x²</span><span class="font-black">+</span><span class="px-3 py-1.5 rounded-xl bg-[#FFC800] text-[#303940] font-black ring-4 ring-[#FF9600]/40">2</span><span class="px-2.5 py-1.5 rounded-xl bg-[#58CC02] text-white font-black">x</span><span class="font-black">+ 1</span></div>',
+        options: ['Konstanta', 'Variabel', 'Koefisien dari x', 'Suku sejenis'],
+        correct: 2,
+        explanation: 'Koefisien adalah faktor pengali bilangan di depan variabel. Jadi 2 adalah koefisien dari variabel x.'
+      },
+      {
+        id: 'q9',
+        category: 'ALJABAR',
+        type: 'mcq',
+        prompt: 'Jika 2 ubin (+x) digabung dengan 2 ubin (−x) menggunakan prinsip Pasangan Nol (Zero Pairs), hasilnya adalah...',
+        visual: '<div class="flex justify-center gap-2 py-2"><div class="alg-tile tile-x-pos pointer-events-none">+x</div><div class="alg-tile tile-x-pos pointer-events-none">+x</div><div class="alg-tile tile-x-neg pointer-events-none">−x</div><div class="alg-tile tile-x-neg pointer-events-none">−x</div></div>',
+        options: ['4x', '2x', '0', '−2x'],
+        correct: 2,
+        explanation: 'Setiap pasangan (+x) dan (−x) saling meniadakan membentuk pasangan nol (0). Maka 2x + (−2x) = 0.'
+      },
+      {
+        id: 'q10',
+        category: 'ALJABAR',
+        type: 'mcq',
+        prompt: 'Selesaikan persamaan dengan konstanta negatif berikut:',
+        visual: '<div class="text-center py-3 px-4 rounded-2xl bg-[var(--blue-soft)] border-2 border-[#1CB0F6] font-display font-black text-2xl tabular-nums">2x − 4 = 10</div>',
+        options: ['x = 3', 'x = 5', 'x = 7', 'x = 8'],
+        correct: 2,
+        explanation: 'Tambahkan 4 pada kedua ruas sehingga 2x = 14, kemudian bagi kedua ruas dengan 2 sehingga x = 7.'
       }
     ];
 
@@ -2151,7 +2199,7 @@
     const STORAGE_KEY = 'armath-lab-state-v32';
     const DEFAULT_STATE = {
       activeTab: 'home',
-      materiFilter: 'ALJABAR',
+      materiFilter: 'GEOMETRI',
       activeMarker: 'MK-GEO-06',
       cameraFacing: 'environment',
       cameraActive: false,
@@ -2173,6 +2221,10 @@
       streak: 5,
       soundOn: true,
       reduceMotion: false,
+      alg2Mode: 'tiles',
+      factorPresetIdx: 0,
+      factorX: 3,
+      factorSplitT: 0.25,
       tilesPresetIdx: 0,
       tilesGrouped: false,
       tilesInitialized: false,
@@ -2180,7 +2232,8 @@
       isEliminating: false,
       plsvPresetIdx: 0,
       plsvStep: 0,
-      exploredMarkers: ['MK-ALG-01', 'MK-GEO-01'],
+      plsvTestX: 4,
+      exploredMarkers: ['MK-GEO-01', 'MK-ALG-01'],
       missions: { ar: false, zero: false, quiz: false },
       quizzesCompleted: 0,
       quizList: [],
@@ -2231,11 +2284,12 @@
       state.xp = 420;
       state.hearts = 5;
       state.streak = 5;
-      state.exploredMarkers = ['MK-ALG-01', 'MK-GEO-01'];
+      state.exploredMarkers = ['MK-GEO-01', 'MK-ALG-01'];
       state.missions = { ar: false, zero: false, quiz: false };
       state.quizzesCompleted = 0;
       state.tilesInitialized = false;
       state.plsvStep = 0;
+      state.plsvTestX = PLSV_PRESETS[state.plsvPresetIdx].ans;
       syncAllProgressUI();
       renderMateriList();
       showToast('Progres belajar dikembalikan ke awal!');
@@ -2714,8 +2768,21 @@
       const geoDeck = document.getElementById('desktop-geo-cards');
       const guideGrid = document.getElementById('guide-marker-grid');
 
-      const algItems = MARKERS.filter(m => m.category === 'ALJABAR');
       const geoItems = MARKERS.filter(m => m.category === 'GEOMETRI');
+      const algItems = MARKERS.filter(m => m.category === 'ALJABAR');
+
+      geoDeck.innerHTML = geoItems.map((m, idx) => `
+        <a href="markers.html?card=${m.code}&view=screen" target="_blank" rel="noopener" data-card="${m.code}" class="deck-card-btn btn-duo btn-neutral flex-col !items-center p-2 text-center text-xs no-underline">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="text-[9px] font-display font-black" style="color:${m.color}">${m.code}</span>
+            <span class="text-[9px] font-bold text-[var(--text-muted)]">#${idx + 1}</span>
+          </div>
+          <div class="w-16 h-16 rounded-xl bg-white border border-slate-300 p-1.5 flex items-center justify-center">
+            <canvas id="desk-mk-${m.code}" width="52" height="52" class="marker-thumb-canvas"></canvas>
+          </div>
+          <span class="font-display font-black text-xs leading-tight mt-1">${m.name}</span>
+        </a>
+      `).join('');
 
       algDeck.innerHTML = algItems.map((m, idx) => `
         <a href="markers.html?card=${m.code}&view=screen" target="_blank" rel="noopener" data-card="${m.code}" class="deck-card-btn btn-duo btn-neutral justify-between px-2.5 py-2 text-left text-xs w-full no-underline">
@@ -2725,23 +2792,10 @@
             </div>
             <div class="min-w-0">
               <div class="font-display font-black truncate">${m.name}</div>
-              <div class="text-[10px] font-bold text-[#58CC02]">[${idx + 1}] ${m.code}</div>
+              <div class="text-[10px] font-bold text-[#58CC02]">[${idx + 8}] ${m.code}</div>
             </div>
           </div>
           <span class="px-2 py-0.5 rounded-lg bg-[var(--green-soft)] text-[#58CC02] text-[10px] font-display font-black shrink-0">Perbesar</span>
-        </a>
-      `).join('');
-
-      geoDeck.innerHTML = geoItems.map((m, idx) => `
-        <a href="markers.html?card=${m.code}&view=screen" target="_blank" rel="noopener" data-card="${m.code}" class="deck-card-btn btn-duo btn-neutral flex-col !items-center p-2 text-center text-xs no-underline">
-          <div class="flex items-center justify-between w-full mb-1">
-            <span class="text-[9px] font-display font-black" style="color:${m.color}">${m.code}</span>
-            <span class="text-[9px] font-bold text-[var(--text-muted)]">#${idx + 3}</span>
-          </div>
-          <div class="w-16 h-16 rounded-xl bg-white border border-slate-300 p-1.5 flex items-center justify-center">
-            <canvas id="desk-mk-${m.code}" width="52" height="52" class="marker-thumb-canvas"></canvas>
-          </div>
-          <span class="font-display font-black text-xs leading-tight mt-1">${m.name}</span>
         </a>
       `).join('');
 
@@ -2924,6 +2978,8 @@
         else renderTilesHUD();
         buildProceduralSolid('MK-ALG-02');
       } else if (m.code === 'MK-ALG-01') {
+        const curP = PLSV_PRESETS[state.plsvPresetIdx];
+        if (typeof state.plsvTestX !== 'number') state.plsvTestX = curP.ans;
         renderPlsvHUD();
         buildProceduralSolid('MK-ALG-01');
       } else {
@@ -3402,8 +3458,81 @@
     }
 
     /* =========================================================================
-       9. MODUL UBIN ALJABAR 3D (ALGEBRA TILES + ZERO PAIRS 3D)
+       9. MODUL ALJABAR SPASIAL 3D (UBIN ZERO PAIRS + PARTISI FAKTORISASI)
        ========================================================================= */
+    const FACTOR_PRESETS = [
+      { a: 2, b: 1, label: '(x + 2)(x + 1)' },
+      { a: 3, b: 2, label: '(x + 3)(x + 2)' },
+      { a: 2, b: 2, label: '(x + 2)(x + 2)' },
+      { a: 3, b: 1, label: '(x + 3)(x + 1)' }
+    ];
+
+    function syncAlg2ModeUI() {
+      const isTiles = state.alg2Mode === 'tiles';
+      const btnT = document.getElementById('btn-alg2-tiles');
+      const btnF = document.getElementById('btn-alg2-factor');
+      const pT = document.getElementById('ctrl-tiles-zero');
+      const pF = document.getElementById('ctrl-tiles-factor');
+      if (btnT) {
+        btnT.className = isTiles
+          ? 'py-1.5 px-2 rounded-lg font-display font-black text-[11px] bg-[#58CC02] text-white cursor-pointer transition'
+          : 'py-1.5 px-2 rounded-lg font-display font-black text-[11px] text-white/80 hover:text-white cursor-pointer transition';
+      }
+      if (btnF) {
+        btnF.className = !isTiles
+          ? 'py-1.5 px-2 rounded-lg font-display font-black text-[11px] bg-[#1CB0F6] text-white cursor-pointer transition'
+          : 'py-1.5 px-2 rounded-lg font-display font-black text-[11px] text-white/80 hover:text-white cursor-pointer transition';
+      }
+      if (pT) pT.classList.toggle('hidden', !isTiles);
+      if (pF) pF.classList.toggle('hidden', isTiles);
+    }
+
+    function setAlg2Mode(mode) {
+      playSfx('tap');
+      state.alg2Mode = mode === 'factor' ? 'factor' : 'tiles';
+      renderTilesHUD();
+      if (state.activeMarker === 'MK-ALG-02') buildProceduralSolid('MK-ALG-02');
+      showToast(state.alg2Mode === 'factor'
+        ? 'Mode Partisi Spasial (x + a)(x + b) aktif!'
+        : 'Mode Ubin Aljabar & Zero Pairs aktif!');
+    }
+
+    function nextFactorPreset() {
+      playSfx('tap');
+      state.factorPresetIdx = (state.factorPresetIdx + 1) % FACTOR_PRESETS.length;
+      renderTilesHUD();
+      if (state.activeMarker === 'MK-ALG-02' && state.alg2Mode === 'factor') {
+        buildProceduralSolid('MK-ALG-02');
+      }
+    }
+
+    function onAlgFactorXChange(val) {
+      state.factorX = Number(val);
+      const s = document.getElementById('alg-x-slider');
+      if (s) {
+        s.value = val;
+        syncSliderVisual(s);
+        s.setAttribute('aria-valuetext', `Variabel x sama dengan ${val}`);
+      }
+      renderTilesHUD();
+      if (state.activeMarker === 'MK-ALG-02' && state.alg2Mode === 'factor') {
+        buildProceduralSolid('MK-ALG-02');
+      }
+    }
+
+    function onAlgFactorSplitChange(val) {
+      state.factorSplitT = Number(val) / 100;
+      const s = document.getElementById('alg-split-slider');
+      if (s) {
+        s.value = val;
+        syncSliderVisual(s);
+        s.setAttribute('aria-valuetext', `${val} persen terpisah`);
+      }
+      const lbl = document.getElementById('alg-split-val-label');
+      if (lbl) lbl.textContent = `${val}%`;
+      if (currentFactorSplitUpdater) currentFactorSplitUpdater(state.factorSplitT);
+    }
+
     const TILES_PRESETS = [
       {
         label: '(2x² + 3x − 2) + (−x² − 2x + 4)',
@@ -3562,6 +3691,39 @@
     }
 
     function renderTilesHUD() {
+      syncAlg2ModeUI();
+      if (state.alg2Mode === 'factor') {
+        const f = FACTOR_PRESETS[state.factorPresetIdx % FACTOR_PRESETS.length];
+        const xv = state.factorX;
+        const a = f.a;
+        const b = f.b;
+        const sumAB = a + b;
+        const prodAB = a * b;
+        const x2Val = xv * xv;
+        const linVal = sumAB * xv;
+        const totalArea = (xv + a) * (xv + b);
+        const splitPct = Math.round(state.factorSplitT * 100);
+
+        const fpEl = document.getElementById('factor-problem-label');
+        if (fpEl) fpEl.textContent = `${f.label} = x² + ${sumAB}x + ${prodAB}`;
+        const xLbl = document.getElementById('alg-x-val-label');
+        if (xLbl) xLbl.textContent = `x = ${xv}`;
+        const sLbl = document.getElementById('alg-split-val-label');
+        if (sLbl) sLbl.textContent = `${splitPct}%`;
+        const xs = document.getElementById('alg-x-slider');
+        if (xs) { xs.value = xv; syncSliderVisual(xs); }
+        const ss = document.getElementById('alg-split-slider');
+        if (ss) { ss.value = splitPct; syncSliderVisual(ss); }
+
+        document.getElementById('ar-formula-title').textContent = 'Partisi Spasial Aljabar 3D';
+        document.getElementById('ar-formula-main').textContent = `${f.label} = x² + ${a}x + ${b}x + ${prodAB}`;
+        document.getElementById('ar-formula-dims').textContent = `x=${xv}: (${xv}+${a})(${xv}+${b}) = ${x2Val} + ${a * xv} + ${b * xv} + ${prodAB}`;
+        document.getElementById('ar-calc-label').textContent = `Luas Total (x=${xv})`;
+        document.getElementById('ar-calc-value').textContent = `L = ${totalArea} sat²`;
+        document.getElementById('ar-calc-sub').textContent = `${x2Val}+${linVal}+${prodAB} = ${totalArea}`;
+        return;
+      }
+
       const pairs = countZeroPairs();
       document.getElementById('tiles-problem-label').textContent = TILES_PRESETS[state.tilesPresetIdx % TILES_PRESETS.length].label;
       document.getElementById('zero-pair-badge').textContent = `${pairs} Pasangan Nol`;
@@ -3574,7 +3736,7 @@
     }
 
     /* =========================================================================
-       10. MODUL PLSV 3D (TIMBANGAN EKUIVALENSI BERTAHAP)
+       10. MODUL PLSV 3D (TIMBANGAN EKUIVALENSI & UJI NILAI X REAL-TIME)
        ========================================================================= */
     const PLSV_PRESETS = [
       { a: 3, b: 6, c: 18, ans: 4 },
@@ -3583,10 +3745,92 @@
       { a: 5, b: -5, c: 20, ans: 5 }
     ];
 
+    function getPlsvEval() {
+      const p = PLSV_PRESETS[state.plsvPresetIdx];
+      const xv = state.plsvTestX;
+      let lhsVal, rhsVal, lhsExpr, rhsExpr;
+      if (state.plsvStep === 0) {
+        const bSign = p.b >= 0 ? `+ ${Math.abs(p.b)}` : `− ${Math.abs(p.b)}`;
+        lhsVal = p.a * xv + p.b;
+        rhsVal = p.c;
+        lhsExpr = `${p.a}x ${bSign}`;
+        rhsExpr = `${p.c}`;
+      } else if (state.plsvStep === 1) {
+        lhsVal = p.a * xv;
+        rhsVal = p.c - p.b;
+        lhsExpr = `${p.a}x`;
+        rhsExpr = `${rhsVal}`;
+      } else {
+        lhsVal = xv;
+        rhsVal = p.ans;
+        lhsExpr = `1x`;
+        rhsExpr = `${p.ans}`;
+      }
+      const diff = lhsVal - rhsVal;
+      return { p, xv, lhsVal, rhsVal, lhsExpr, rhsExpr, diff, balanced: diff === 0 };
+    }
+
+    function updatePlsvDynamicVisuals() {
+      const ev = getPlsvEval();
+      // Left pan heavier (diff > 0) -> positive Z rotation tilts left down in right-handed Three.js
+      plsvTargetTilt = ev.diff === 0 ? 0 : Math.max(-0.27, Math.min(0.27, ev.diff * 0.032));
+
+      const xLbl = document.getElementById('plsv-x-val-label');
+      if (xLbl) {
+        if (ev.balanced) {
+          xLbl.textContent = `x = ${ev.xv} • SEIMBANG (${ev.lhsVal} = ${ev.rhsVal}) ✓`;
+          xLbl.className = 'text-[#58CC02] tabular-nums truncate';
+        } else if (ev.diff > 0) {
+          xLbl.textContent = `x = ${ev.xv} • Kiri Lebih Berat (${ev.lhsVal} > ${ev.rhsVal})`;
+          xLbl.className = 'text-[#FF9600] tabular-nums truncate';
+        } else {
+          xLbl.textContent = `x = ${ev.xv} • Kanan Lebih Berat (${ev.lhsVal} < ${ev.rhsVal})`;
+          xLbl.className = 'text-[#FF4B4B] tabular-nums truncate';
+        }
+      }
+
+      // Update live 3D signboards & x-block height without rebuilding WebGL buffers
+      plsvXBlockMeshes.forEach(mesh => {
+        mesh.scale.y = 0.65 + (ev.xv / 9) * 0.72;
+      });
+      if (plsvStatusSprite && plsvStatusSprite.userData.updatePlate) {
+        if (ev.balanced) {
+          plsvStatusSprite.userData.updatePlate('#14532D', '#58CC02', `SEIMBANG ✓  (${ev.lhsVal} = ${ev.rhsVal})`, `Nilai uji x = ${ev.xv} memenuhi persamaan`);
+        } else {
+          const cmp = ev.diff > 0 ? '>' : '<';
+          plsvStatusSprite.userData.updatePlate('#451A03', '#FF9600', `BELUM SEIMBANG (${ev.lhsVal} ${cmp} ${ev.rhsVal})`, `Coba geser x hingga kedua ruas sama!`);
+        }
+      }
+      if (plsvLeftPlateSprite && plsvLeftPlateSprite.userData.updatePlate) {
+        plsvLeftPlateSprite.userData.updatePlate('#0F172A', '#58CC02', `Ruas Kiri: ${ev.lhsExpr}`, `Uji x=${ev.xv} → ${ev.lhsVal}`);
+      }
+      if (plsvRightPlateSprite && plsvRightPlateSprite.userData.updatePlate) {
+        plsvRightPlateSprite.userData.updatePlate('#0F172A', '#1CB0F6', `Ruas Kanan: ${ev.rhsExpr}`, `Nilai tetap = ${ev.rhsVal}`);
+      }
+    }
+
+    function onPlsvTestXChange(val) {
+      const numVal = Number(val);
+      const p = PLSV_PRESETS[state.plsvPresetIdx];
+      const wasSolved = state.plsvTestX === p.ans;
+      state.plsvTestX = numVal;
+      const s = document.getElementById('plsv-x-slider');
+      if (s) {
+        s.value = numVal;
+        syncSliderVisual(s);
+        s.setAttribute('aria-valuetext', `Uji nilai x sama dengan ${numVal}`);
+      }
+      if (numVal === p.ans && !wasSolved) playSfx('correct');
+      else playSfx('tap');
+      renderPlsvHUD();
+      updatePlsvDynamicVisuals();
+    }
+
     function nextPlsvPreset() {
       playSfx('tap');
       state.plsvPresetIdx = (state.plsvPresetIdx + 1) % PLSV_PRESETS.length;
       state.plsvStep = 0;
+      state.plsvTestX = PLSV_PRESETS[state.plsvPresetIdx].ans;
       renderPlsvHUD();
       if (state.activeMarker === 'MK-ALG-01') buildProceduralSolid('MK-ALG-01');
     }
@@ -3594,6 +3838,7 @@
     function resetPlsv() {
       playSfx('tap');
       state.plsvStep = 0;
+      state.plsvTestX = PLSV_PRESETS[state.plsvPresetIdx].ans;
       renderPlsvHUD();
       if (state.activeMarker === 'MK-ALG-01') buildProceduralSolid('MK-ALG-01');
     }
@@ -3613,6 +3858,7 @@
       } else if (stepNum === 2 && state.plsvStep === 1) {
         playSfx('win');
         state.plsvStep = 2;
+        state.plsvTestX = PLSV_PRESETS[state.plsvPresetIdx].ans;
         renderPlsvHUD();
         if (state.activeMarker === 'MK-ALG-01') buildProceduralSolid('MK-ALG-01');
         nudgeScaleBeam3D();
@@ -3630,19 +3876,27 @@
       const b1 = document.getElementById('btn-plsv-step1');
       const b2 = document.getElementById('btn-plsv-step2');
 
+      const s = document.getElementById('plsv-x-slider');
+      if (s) {
+        s.value = state.plsvTestX;
+        syncSliderVisual(s);
+        s.setAttribute('aria-valuetext', `Uji nilai x sama dengan ${state.plsvTestX}`);
+      }
+
       const absB = Math.abs(p.b);
       const bSign = p.b >= 0 ? `+ ${absB}` : `− ${absB}`;
       const invOpWord = p.b >= 0 ? 'Kurangi' : 'Tambah';
       const invOpBadge = p.b >= 0 ? `− ${absB}` : `+ ${absB}`;
       const rhsAfterB = p.c - p.b;
+      const ev = getPlsvEval();
 
       b1.textContent = `1. ${invOpWord} ${absB}`;
       b2.textContent = `2. Bagi ${p.a}`;
 
       let eqStr = `${p.a}x ${bSign} = ${p.c}`;
-      let detailStr = `Diketahui: ${p.a}x ${bSign} = ${p.c}`;
+      let detailStr = `Uji x = ${ev.xv}: ${ev.lhsVal} vs ${ev.rhsVal}`;
       if (state.plsvStep === 0) {
-        note.textContent = `Langkah 1: ${invOpWord} kedua ruas dengan ${absB} agar suku ${p.a}x berdiri sendiri.`;
+        note.textContent = `Uji slider x di atas, lalu Langkah 1: ${invOpWord} kedua ruas dengan ${absB}.`;
         b1.disabled = false;
         b2.disabled = false;
         b2.style.opacity = '0.55';
@@ -3656,7 +3910,7 @@
       } else {
         eqStr = `x = ${p.ans}`;
         detailStr = `Cek: ${p.a}(${p.ans}) ${bSign} = ${p.c} ✓`;
-        note.textContent = `Selesai! Kedua ruas tetap seimbang saat x = ${p.ans}.`;
+        note.textContent = `Selesai! Kedua ruas seimbang saat x = ${p.ans}.`;
         b1.disabled = true;
         b2.disabled = true;
         b2.style.opacity = '';
@@ -3665,9 +3919,9 @@
       document.getElementById('ar-formula-title').textContent = 'Timbangan Ekuivalensi PLSV 3D';
       document.getElementById('ar-formula-main').textContent = eqStr;
       document.getElementById('ar-formula-dims').textContent = detailStr;
-      document.getElementById('ar-calc-label').textContent = 'Status';
-      document.getElementById('ar-calc-value').textContent = state.plsvStep === 2 ? `x = ${p.ans} ✓` : `Langkah ${state.plsvStep}/2`;
-      document.getElementById('ar-calc-sub').textContent = state.plsvStep === 2 ? 'Ekuivalen ✓' : 'Seimbang';
+      document.getElementById('ar-calc-label').textContent = `Status (x=${ev.xv})`;
+      document.getElementById('ar-calc-value').textContent = ev.balanced ? (state.plsvStep === 2 ? `x = ${p.ans} ✓` : 'Seimbang ✓') : `${ev.lhsVal} ≠ ${ev.rhsVal}`;
+      document.getElementById('ar-calc-sub').textContent = `Langkah ${state.plsvStep}/2`;
     }
 
     /* =========================================================================
@@ -3681,11 +3935,20 @@
     let userZoomOffset = 0;
     let anchorTargetX = 0, anchorTargetY = 0, anchorTargetScale = 1.0;
     let currentNetUpdater = null;
+    let currentFactorSplitUpdater = null;
     let rafId = null;
     let arLayerVisible = true;
     let plsvBeam3D = null;
+    let plsvLeftPan3D = null;
+    let plsvRightPan3D = null;
+    let plsvNeedle3D = null;
+    let plsvTargetTilt = 0;
     let plsvTiltImpulse = 0;
     let plsvTiltVel = 0;
+    let plsvStatusSprite = null;
+    let plsvLeftPlateSprite = null;
+    let plsvRightPlateSprite = null;
+    let plsvXBlockMeshes = [];
     let tileHitMeshes = [];
     let eliminatingTileIds = null;
     let eliminateAnimStart = 0;
@@ -3712,12 +3975,20 @@
         disposeObject3D(child);
       }
       currentNetUpdater = null;
+      currentFactorSplitUpdater = null;
       plsvBeam3D = null;
+      plsvLeftPan3D = null;
+      plsvRightPan3D = null;
+      plsvNeedle3D = null;
+      plsvStatusSprite = null;
+      plsvLeftPlateSprite = null;
+      plsvRightPlateSprite = null;
+      plsvXBlockMeshes = [];
       tileHitMeshes = [];
     }
 
     function tryRaycastTileTap(clientX, clientY) {
-      if (!raycaster || !camera || state.activeMarker !== 'MK-ALG-02' || !tileHitMeshes.length || !isArObjectVisible()) return;
+      if (!raycaster || !camera || state.activeMarker !== 'MK-ALG-02' || state.alg2Mode !== 'tiles' || !tileHitMeshes.length || !isArObjectVisible()) return;
       const canvas = document.getElementById('three-canvas');
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
@@ -3964,110 +4235,387 @@
       return mesh;
     }
 
+    function makeBillboardSprite(w, h, bgHex, borderHex, titleText, subText = '') {
+      const cv = document.createElement('canvas');
+      cv.width = 512;
+      cv.height = 192;
+      const ctx = cv.getContext('2d');
+      const tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter;
+
+      const drawPlate = (bg, border, title, sub) => {
+        ctx.clearRect(0, 0, 512, 192);
+        const rad = 28;
+        ctx.beginPath();
+        ctx.moveTo(rad + 8, 8);
+        ctx.lineTo(504 - rad, 8);
+        ctx.quadraticCurveTo(504, 8, 504, rad + 8);
+        ctx.lineTo(504, 184 - rad);
+        ctx.quadraticCurveTo(504, 184, 504 - rad, 184);
+        ctx.lineTo(rad + 8, 184);
+        ctx.quadraticCurveTo(8, 184, 8, 184 - rad);
+        ctx.lineTo(8, rad + 8);
+        ctx.quadraticCurveTo(8, 8, rad + 8, 8);
+        ctx.closePath();
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = border;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (sub) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = title.length > 22 ? '900 32px Nunito, sans-serif' : '900 38px Nunito, sans-serif';
+          ctx.fillText(title, 256, 68);
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(sub, 256, 128);
+        } else {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = title.length > 14 ? '900 42px Nunito, sans-serif' : '900 54px Nunito, sans-serif';
+          ctx.fillText(title, 256, 98);
+        }
+        tex.needsUpdate = true;
+      };
+
+      drawPlate(bgHex, borderHex, titleText, subText);
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(w, h, 1);
+      sprite.userData.updatePlate = drawPlate;
+      return sprite;
+    }
+
     function build3DPlsvScene() {
       const p = PLSV_PRESETS[state.plsvPresetIdx];
       const absB = Math.abs(p.b);
       const rhsAfterB = p.c - p.b;
+      const ev = getPlsvEval();
 
-      // Pedestal & Fulcrum Pillar
-      const base = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 0.88), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45 }));
-      base.position.y = -1.05;
-      addEdgeOutline(base, 0x94a3b8);
+      // Base Platform + Glowing Accent Bar + Central Column
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(2.36, 0.16, 1.04),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.2 })
+      );
+      base.position.y = -1.06;
+      addEdgeOutline(base, 0x1CB0F6);
       solidContainer.add(base);
 
-      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.78, 16), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35 }));
-      pillar.position.y = -0.62;
+      const trim = new THREE.Mesh(
+        new THREE.BoxGeometry(2.12, 0.05, 0.92),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35 })
+      );
+      trim.position.y = -0.96;
+      solidContainer.add(trim);
+
+      const pillar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.09, 0.13, 0.84, 20),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.45 })
+      );
+      pillar.position.y = -0.54;
       solidContainer.add(pillar);
 
-      const fulcrum = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.28, 4), new THREE.MeshStandardMaterial({ color: 0xff9600, roughness: 0.3 }));
+      const fulcrum = new THREE.Mesh(
+        new THREE.ConeGeometry(0.20, 0.28, 4),
+        new THREE.MeshStandardMaterial({ color: 0xff9600, roughness: 0.28, metalness: 0.15 })
+      );
       fulcrum.rotation.y = Math.PI / 4;
-      fulcrum.position.y = -0.2;
+      fulcrum.position.y = -0.14;
       addEdgeOutline(fulcrum, 0xffffff);
       solidContainer.add(fulcrum);
 
-      // Tilting Beam + Hanging Pans
+      // 3D Balance Gauge Arch & Pivoting Pointer Needle
+      const archGeo = new THREE.TorusGeometry(0.42, 0.032, 10, 28, Math.PI);
+      const arch = new THREE.Mesh(archGeo, new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35 }));
+      arch.position.set(0, 0.26, -0.02);
+      solidContainer.add(arch);
+
+      const centerDot = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 12), new THREE.MeshBasicMaterial({ color: 0x58CC02 }));
+      centerDot.position.set(0, 0.68, 0.01);
+      solidContainer.add(centerDot);
+      [-0.36, 0.36].forEach(xOff => {
+        const warnDot = new THREE.Mesh(new THREE.SphereGeometry(0.044, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFF4B4B }));
+        warnDot.position.set(xOff, 0.46, 0.01);
+        solidContainer.add(warnDot);
+      });
+
+      plsvNeedle3D = new THREE.Group();
+      plsvNeedle3D.position.set(0, 0.26, 0.03);
+      const needleStem = new THREE.Mesh(
+        new THREE.BoxGeometry(0.038, 0.34, 0.038),
+        new THREE.MeshStandardMaterial({ color: 0xFFC800, roughness: 0.25 })
+      );
+      needleStem.position.y = 0.17;
+      const needleTip = new THREE.Mesh(
+        new THREE.ConeGeometry(0.06, 0.11, 4),
+        new THREE.MeshStandardMaterial({ color: 0xFFC800, roughness: 0.25 })
+      );
+      needleTip.position.y = 0.36;
+      plsvNeedle3D.add(needleStem, needleTip);
+      solidContainer.add(plsvNeedle3D);
+
+      // Dynamic Live Floating Status Banner
+      plsvStatusSprite = makeBillboardSprite(2.05, 0.76, '#14532D', '#58CC02', 'SEIMBANG ✓', '');
+      plsvStatusSprite.position.set(0, 1.12, 0);
+      solidContainer.add(plsvStatusSprite);
+
+      // Tilting Beam + Articulated Hanging Pans
       plsvBeam3D = new THREE.Group();
-      plsvBeam3D.position.set(0, -0.04, 0);
+      plsvBeam3D.position.set(0, 0.02, 0);
       solidContainer.add(plsvBeam3D);
 
-      const beamBar = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.1, 0.16), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3 }));
+      const beamBar = new THREE.Mesh(
+        new THREE.BoxGeometry(2.94, 0.11, 0.18),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.35 })
+      );
       addEdgeOutline(beamBar, 0x475569);
       plsvBeam3D.add(beamBar);
 
-      const makePan = (xPos) => {
+      [-1.22, 1.22].forEach(cx => {
+        const cap = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.075, 0.075, 0.22, 14),
+          new THREE.MeshStandardMaterial({ color: 0x1CB0F6, roughness: 0.3 })
+        );
+        cap.rotation.x = Math.PI / 2;
+        cap.position.set(cx, 0, 0);
+        plsvBeam3D.add(cap);
+      });
+
+      const makePan = (xPos, accentHex) => {
         const panGroup = new THREE.Group();
-        panGroup.position.set(xPos, -0.34, 0);
-        const plate = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 0.92), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 }));
-        addEdgeOutline(plate, 0x64748b);
+        panGroup.position.set(xPos, -0.36, 0);
+        const plate = new THREE.Mesh(
+          new THREE.BoxGeometry(1.24, 0.085, 0.96),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.32, metalness: 0.12 })
+        );
+        addEdgeOutline(plate, accentHex);
         panGroup.add(plate);
 
-        [-0.36, 0.36].forEach(zOff => {
-          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 8), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
-          rod.position.set(0, 0.17, zOff);
+        [-0.38, 0.38].forEach(zOff => {
+          const rod = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.018, 0.018, 0.36, 8),
+            new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.4 })
+          );
+          rod.position.set(0, 0.18, zOff);
           panGroup.add(rod);
         });
         plsvBeam3D.add(panGroup);
         return panGroup;
       };
 
-      const leftPan = makePan(-1.12);
-      const rightPan = makePan(1.12);
+      plsvLeftPan3D = makePan(-1.22, 0x58CC02);
+      plsvRightPan3D = makePan(1.22, 0x1CB0F6);
 
-      // Left Pan Blocks
+      plsvLeftPlateSprite = makeBillboardSprite(1.36, 0.51, '#0F172A', '#58CC02', `Ruas Kiri`, '');
+      plsvLeftPlateSprite.position.set(0, 0.78, 0);
+      plsvLeftPan3D.add(plsvLeftPlateSprite);
+
+      plsvRightPlateSprite = makeBillboardSprite(1.36, 0.51, '#0F172A', '#1CB0F6', `Ruas Kanan`, '');
+      plsvRightPlateSprite.position.set(0, 0.78, 0);
+      plsvRightPan3D.add(plsvRightPlateSprite);
+
+      // Left Pan Weights (Dynamic x-blocks + constant/cancel visual)
       if (state.plsvStep < 2) {
         const xCount = p.a;
-        const hasConst = state.plsvStep === 0;
-        const totalItems = xCount + (hasConst ? 1 : 0);
-        const spacing = totalItems > 4 ? 0.22 : 0.25;
+        const showGhostCancel = state.plsvStep === 1;
+        const showConst = state.plsvStep === 0 || showGhostCancel;
+        const totalItems = xCount + (showConst ? 1 : 0);
+        const spacing = totalItems > 4 ? 0.21 : 0.24;
         const startX = -((totalItems - 1) * spacing) / 2;
 
         for (let i = 0; i < xCount; i++) {
-          const bx = makeLabeledBox(0.20, 0.38, 0.24, 0x58CC02, 'x');
-          bx.position.set(startX + i * spacing, 0.23, 0);
-          leftPan.add(bx);
+          const bx = makeLabeledBox(0.20, 0.36, 0.24, 0x58CC02, 'x');
+          bx.position.set(startX + i * spacing, 0.22, 0);
+          plsvLeftPan3D.add(bx);
+          plsvXBlockMeshes.push(bx);
         }
-        if (hasConst) {
+        if (state.plsvStep === 0) {
           const col = p.b >= 0 ? 0xFFC800 : 0xFF4B4B;
           const txtCol = p.b >= 0 ? '#303940' : '#FFFFFF';
           const lbl = p.b >= 0 ? `+${absB}` : `−${absB}`;
           const bc = makeLabeledBox(0.32, 0.32, 0.32, col, lbl, txtCol);
           bc.position.set(startX + xCount * spacing, 0.20, 0);
-          leftPan.add(bc);
+          plsvLeftPan3D.add(bc);
+        } else if (showGhostCancel) {
+          const ghostMat = new THREE.MeshStandardMaterial({ color: 0xFF9600, transparent: true, opacity: 0.38 });
+          const ghost = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28), ghostMat);
+          ghost.position.set(startX + xCount * spacing, 0.34, 0);
+          addEdgeOutline(ghost, 0xFF4B4B);
+          const halo = new THREE.Mesh(
+            new THREE.TorusGeometry(0.22, 0.02, 8, 24),
+            new THREE.MeshBasicMaterial({ color: 0xFF4B4B })
+          );
+          halo.rotation.x = Math.PI / 2;
+          halo.position.copy(ghost.position);
+          plsvLeftPan3D.add(ghost, halo);
         }
       } else {
-        const bx = makeLabeledBox(0.36, 0.42, 0.34, 0x58CC02, '1x');
-        bx.position.set(0, 0.25, 0);
-        leftPan.add(bx);
+        // Grouped solved view: prominent 1x center block + faint divided ghosts
+        const bx = makeLabeledBox(0.38, 0.40, 0.36, 0x58CC02, '1x');
+        bx.position.set(0, 0.24, 0);
+        plsvLeftPan3D.add(bx);
+        plsvXBlockMeshes.push(bx);
+
+        const winRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.34, 0.025, 10, 32),
+          new THREE.MeshBasicMaterial({ color: 0xFFC800 })
+        );
+        winRing.rotation.x = Math.PI / 2;
+        winRing.position.set(0, 0.08, 0);
+        plsvLeftPan3D.add(winRing);
       }
 
-      // Right Pan Blocks
+      // Right Pan Weights (Structured target & visual solution stack)
       if (state.plsvStep === 0) {
-        const rc = makeLabeledBox(0.48, 0.48, 0.44, 0x1CB0F6, String(p.c));
-        rc.position.set(0, 0.28, 0);
-        rightPan.add(rc);
+        const rc = makeLabeledBox(0.46, 0.46, 0.42, 0x1CB0F6, String(p.c));
+        rc.position.set(-0.14, 0.27, 0);
+        plsvRightPan3D.add(rc);
+        for (let i = 0; i < 3; i++) {
+          const bar = new THREE.Mesh(
+            new THREE.BoxGeometry(0.22, 0.12, 0.32),
+            new THREE.MeshStandardMaterial({ color: i === 2 ? 0xFFC800 : 0x38BDF8, roughness: 0.35 })
+          );
+          bar.position.set(0.28, 0.10 + i * 0.13, 0);
+          addEdgeOutline(bar, 0xffffff);
+          plsvRightPan3D.add(bar);
+        }
       } else if (state.plsvStep === 1) {
         const rc = makeLabeledBox(0.46, 0.44, 0.42, 0x1CB0F6, String(rhsAfterB));
         rc.position.set(0, 0.26, 0);
-        rightPan.add(rc);
+        plsvRightPan3D.add(rc);
+        const invBadge = makeLabeledBox(0.24, 0.22, 0.22, 0xFF9600, p.b >= 0 ? `−${absB}` : `+${absB}`);
+        invBadge.position.set(0.38, 0.32, 0.16);
+        plsvRightPan3D.add(invBadge);
       } else {
-        const rc = makeLabeledBox(0.46, 0.46, 0.44, 0x58CC02, String(p.ans));
+        const rc = makeLabeledBox(0.48, 0.46, 0.44, 0x58CC02, String(p.ans));
         rc.position.set(0, 0.27, 0);
-        rightPan.add(rc);
+        plsvRightPan3D.add(rc);
+        const winRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.36, 0.025, 10, 32),
+          new THREE.MeshBasicMaterial({ color: 0xFFC800 })
+        );
+        winRing.rotation.x = Math.PI / 2;
+        winRing.position.set(0, 0.08, 0);
+        plsvRightPan3D.add(winRing);
       }
 
-      // 3D '=' Center Floating Badge
-      const eqBadge = makeLabeledBox(0.24, 0.24, 0.08, 0xFF9600, '=');
-      eqBadge.position.set(0, 0.38, 0);
-      solidContainer.add(eqBadge);
+      updatePlsvDynamicVisuals();
+      if (ev.balanced && plsvBeam3D) plsvBeam3D.rotation.z = 0;
     }
 
     function build3DTilesScene() {
-      // Translucent Workmat Board
+      if (state.alg2Mode === 'factor') {
+        const f = FACTOR_PRESETS[state.factorPresetIdx % FACTOR_PRESETS.length];
+        const xv = state.factorX;
+        const a = f.a;
+        const b = f.b;
+        const u = 0.21;
+        const Lx = xv * u;
+        const La = a * u;
+        const Lb = b * u;
+        const H = 0.26;
+        const totalW = Lx + La;
+        const totalD = Lx + Lb;
+        const cx = -totalW / 2;
+        const cz = -totalD / 2;
+        const totalArea = (xv + a) * (xv + b);
+
+        // Dark grounded glass workmat beneath the spatial factorization blocks
+        const matBoard = new THREE.Mesh(
+          new THREE.BoxGeometry(totalW + 0.92, 0.06, totalD + 0.92),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, transparent: true, opacity: 0.78, roughness: 0.45 })
+        );
+        matBoard.position.set(0, -0.18, 0);
+        addEdgeOutline(matBoard, 0x38BDF8);
+        solidContainer.add(matBoard);
+
+        // Overhead Algebraic Identity & Live Value Billboard
+        const eqBanner = makeBillboardSprite(
+          2.28, 0.82, '#0F172A', '#38BDF8',
+          `${f.label} = x² + ${a + b}x + ${a * b}`,
+          `Saat x=${xv} → Luas Total = ${totalArea}`
+        );
+        eqBanner.position.set(0, 0.92, -0.18);
+        solidContainer.add(eqBanner);
+
+        // 4 Spatial Partition Groups: x², a*x, b*x, a*b
+        const grpX2 = new THREE.Group();
+        const x2Mesh = makeLabeledBox(Lx - 0.02, H, Lx - 0.02, 0x1CB0F6, 'x²');
+        grpX2.add(x2Mesh);
+        // Subtle x × x internal grid lines on top of x² block
+        const gridPts = [];
+        for (let i = 1; i < xv; i++) {
+          const offset = -Lx / 2 + i * u;
+          gridPts.push(new THREE.Vector3(offset, H / 2 + 0.008, -Lx / 2 + 0.02));
+          gridPts.push(new THREE.Vector3(offset, H / 2 + 0.008, Lx / 2 - 0.02));
+          gridPts.push(new THREE.Vector3(-Lx / 2 + 0.02, H / 2 + 0.008, offset));
+          gridPts.push(new THREE.Vector3(Lx / 2 - 0.02, H / 2 + 0.008, offset));
+        }
+        if (gridPts.length) {
+          grpX2.add(new THREE.LineSegments(
+            new THREE.BufferGeometry().setFromPoints(gridPts),
+            new THREE.LineBasicMaterial({ color: 0xBAE6FD, transparent: true, opacity: 0.72 })
+          ));
+        }
+        const lblXTop = makeBillboardSprite(0.72, 0.27, '#0F172A', '#1CB0F6', `x = ${xv}`, '');
+        lblXTop.position.set(0, 0.34, -Lx / 2 - 0.14);
+        grpX2.add(lblXTop);
+        solidContainer.add(grpX2);
+
+        const grpAX = new THREE.Group();
+        for (let i = 0; i < a; i++) {
+          const bar = makeLabeledBox(u * 0.94, H, Lx - 0.02, 0x58CC02, '+x');
+          bar.position.set(-La / 2 + (i + 0.5) * u, 0, 0);
+          grpAX.add(bar);
+        }
+        const lblA = makeBillboardSprite(0.64, 0.24, '#0F172A', '#58CC02', `+ ${a}`, '');
+        lblA.position.set(0, 0.34, -Lx / 2 - 0.14);
+        grpAX.add(lblA);
+        solidContainer.add(grpAX);
+
+        const grpBX = new THREE.Group();
+        for (let j = 0; j < b; j++) {
+          const bar = makeLabeledBox(Lx - 0.02, H, u * 0.94, 0x06B6D4, '+x');
+          bar.position.set(0, 0, -Lb / 2 + (j + 0.5) * u);
+          grpBX.add(bar);
+        }
+        const lblB = makeBillboardSprite(0.64, 0.24, '#0F172A', '#06B6D4', `+ ${b}`, '');
+        lblB.position.set(-Lx / 2 - 0.24, 0.34, 0);
+        grpBX.add(lblB);
+        solidContainer.add(grpBX);
+
+        const grpAB = new THREE.Group();
+        for (let i = 0; i < a; i++) {
+          for (let j = 0; j < b; j++) {
+            const unit = makeLabeledBox(u * 0.90, H, u * 0.90, 0xFFC800, '+1', '#303940');
+            unit.position.set(-La / 2 + (i + 0.5) * u, 0, -Lb / 2 + (j + 0.5) * u);
+            grpAB.add(unit);
+          }
+        }
+        const lblAB = makeBillboardSprite(0.72, 0.27, '#0F172A', '#FFC800', `${a}×${b} = ${a * b}`, '');
+        lblAB.position.set(0, 0.34, Lb / 2 + 0.16);
+        grpAB.add(lblAB);
+        solidContainer.add(grpAB);
+
+        currentFactorSplitUpdater = (t) => {
+          const s = t * 0.24;
+          grpX2.position.set(cx + Lx / 2 - s, 0, cz + Lx / 2 - s);
+          grpAX.position.set(cx + Lx + La / 2 + s, 0, cz + Lx / 2 - s);
+          grpBX.position.set(cx + Lx / 2 - s, 0, cz + Lx + Lb / 2 + s);
+          grpAB.position.set(cx + Lx + La / 2 + s, 0, cz + Lx + Lb / 2 + s);
+        };
+        currentFactorSplitUpdater(state.factorSplitT);
+        return;
+      }
+
+      // MODE 1: Ubin Aljabar & Zero Pairs 3D (Upgraded Workmat + Zone Headers + Arch Bridges)
       const board = new THREE.Mesh(
-        new THREE.BoxGeometry(2.92, 0.07, 2.18),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, transparent: true, opacity: 0.78, roughness: 0.5 })
+        new THREE.BoxGeometry(3.16, 0.08, 2.38),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, transparent: true, opacity: 0.84, roughness: 0.45 })
       );
-      board.position.y = -0.14;
+      board.position.y = -0.15;
       addEdgeOutline(board, 0x1CB0F6);
       solidContainer.add(board);
 
@@ -4077,16 +4625,16 @@
           col = t.sign > 0 ? 0x1CB0F6 : 0xFF4B4B;
           txt = t.sign > 0 ? '+x²' : '−x²';
         } else if (t.kind === 'x') {
-          w = 0.38; d = 0.19;
+          w = 0.38; d = 0.20;
           col = t.sign > 0 ? 0x58CC02 : 0xFF4B4B;
           txt = t.sign > 0 ? '+x' : '−x';
         } else {
-          w = 0.22; d = 0.22;
+          w = 0.24; d = 0.24;
           col = t.sign > 0 ? 0xFFC800 : 0xFF4B4B;
           txt = t.sign > 0 ? '+1' : '−1';
           txtCol = t.sign > 0 ? '#303940' : '#FFFFFF';
         }
-        const mesh = makeLabeledBox(w, 0.15, d, col, txt, txtCol);
+        const mesh = makeLabeledBox(w, 0.18, d, col, txt, txtCol);
         mesh.userData.tileId = t.id;
         tileHitMeshes.push(mesh);
         return mesh;
@@ -4100,24 +4648,35 @@
           const r = Math.floor(idx / cols);
           const c = idx % cols;
           const rowCount = Math.min(cols, n - r * cols);
-          const x = (c - (rowCount - 1) / 2) * 0.52;
-          const z = (r - (rows - 1) / 2) * 0.44;
+          const x = (c - (rowCount - 1) / 2) * 0.54;
+          const z = (r - (rows - 1) / 2) * 0.46;
           const m = makeTileMesh3D(t);
-          m.position.set(x, -0.02, z);
+          m.position.set(x, -0.01, z);
           solidContainer.add(m);
         });
       } else {
         const rows = [
-          { key: 'x2', z: -0.66, step: 0.44 },
-          { key: 'x',  z: 0.0,   step: 0.44 },
-          { key: '1',  z: 0.62,  step: 0.30 }
+          { key: 'x2', z: -0.72, step: 0.46, color: '#1CB0F6', label: 'ZONA x²' },
+          { key: 'x',  z: 0.0,   step: 0.46, color: '#58CC02', label: 'ZONA x' },
+          { key: '1',  z: 0.70,  step: 0.32, color: '#FFC800', label: 'ZONA 1' }
         ];
         rows.forEach(row => {
+          // Subtle lane guide rail + zone plaque on left side
+          const laneRail = new THREE.Mesh(
+            new THREE.BoxGeometry(2.74, 0.018, 0.52),
+            new THREE.MeshBasicMaterial({ color: row.key === 'x2' ? 0x1CB0F6 : row.key === 'x' ? 0x58CC02 : 0xFFC800, transparent: true, opacity: 0.14 })
+          );
+          laneRail.position.set(0.12, -0.10, row.z);
+          solidContainer.add(laneRail);
+
+          const zonePlaque = makeBillboardSprite(0.64, 0.24, '#0F172A', row.color, row.label, '');
+          zonePlaque.position.set(-1.38, 0.05, row.z);
+          solidContainer.add(zonePlaque);
+
           const pos = state.tiles.filter(t => t.kind === row.key && t.sign === 1);
           const neg = state.tiles.filter(t => t.kind === row.key && t.sign === -1);
           const pairs = Math.min(pos.length, neg.length);
 
-          // Order: pairs together first, then remaining pos/neg
           const ordered = [];
           for (let i = 0; i < pairs; i++) {
             ordered.push({ t: pos[i], pairStart: true });
@@ -4128,21 +4687,25 @@
 
           const total = ordered.length;
           ordered.forEach((entry, i) => {
-            const x = (i - (total - 1) / 2) * row.step;
+            const x = 0.15 + (i - (total - 1) / 2) * row.step;
             const m = makeTileMesh3D(entry.t);
-            m.position.set(x, -0.02, row.z);
+            m.position.set(x, -0.01, row.z);
             solidContainer.add(m);
 
+            // 3D Glowing Orange Arch Bridge + '= 0' Floating Pill above Zero Pairs!
             if (entry.pairStart && i + 1 < total) {
-              const midX = ((i + 0.5) - (total - 1) / 2) * row.step;
-              const ringW = row.step * 1.92;
-              const ringD = row.key === 'x2' ? 0.46 : row.key === 'x' ? 0.30 : 0.32;
-              const frame = new THREE.Mesh(
-                new THREE.BoxGeometry(ringW, 0.19, ringD),
-                new THREE.MeshBasicMaterial({ color: 0xFF9600, wireframe: true })
+              const midX = 0.15 + ((i + 0.5) - (total - 1) / 2) * row.step;
+              const archSpan = row.step * 0.5;
+              const arch = new THREE.Mesh(
+                new THREE.TorusGeometry(archSpan, 0.024, 10, 22, Math.PI),
+                new THREE.MeshBasicMaterial({ color: 0xFF9600 })
               );
-              frame.position.set(midX, -0.02, row.z);
-              solidContainer.add(frame);
+              arch.position.set(midX, 0.08, row.z);
+              solidContainer.add(arch);
+
+              const zeroBadge = makeBillboardSprite(0.42, 0.16, '#FF9600', '#FFFFFF', '= 0', '');
+              zeroBadge.position.set(midX, 0.08 + archSpan + 0.10, row.z);
+              solidContainer.add(zeroBadge);
             }
           });
         });
@@ -4758,12 +5321,15 @@
       const curScale = rootGroup.scale.x + (ts - rootGroup.scale.x) * 0.18;
       rootGroup.scale.setScalar(curScale);
 
-      // Animate 3D PLSV beam damped spring tilt
+      // Animate 3D PLSV beam damped spring tilt + upright articulated pans + gauge needle
       if (plsvBeam3D) {
-        const force = -0.18 * (plsvBeam3D.rotation.z - 0) + plsvTiltImpulse;
+        const force = -0.18 * (plsvBeam3D.rotation.z - plsvTargetTilt) + plsvTiltImpulse;
         plsvTiltImpulse *= 0.65;
         plsvTiltVel = (plsvTiltVel + force) * 0.84;
         plsvBeam3D.rotation.z += plsvTiltVel;
+        if (plsvLeftPan3D) plsvLeftPan3D.rotation.z = -plsvBeam3D.rotation.z;
+        if (plsvRightPan3D) plsvRightPan3D.rotation.z = -plsvBeam3D.rotation.z;
+        if (plsvNeedle3D) plsvNeedle3D.rotation.z = plsvBeam3D.rotation.z * 2.4;
       }
 
       // Animate 3D Algebra Tiles Zero-Pair elimination lift & pop
@@ -5168,8 +5734,9 @@
       document.documentElement.classList.toggle('reduce-motion', state.reduceMotion);
 
       // Sync initial native range slider tracks
-      syncSliderVisual(document.getElementById('net-slider'));
-      syncSliderVisual(document.getElementById('dim-slider'));
+      ['net-slider', 'dim-slider', 'plsv-x-slider', 'alg-x-slider', 'alg-split-slider'].forEach(id => {
+        syncSliderVisual(document.getElementById(id));
+      });
 
       syncAllProgressUI();
       renderMateriList();
