@@ -1243,11 +1243,23 @@
         </section>
 
         <!-- =============================================================
-             TAB 3: AR EKSPLORASI (KAMERA LIVE + DETEKSI MARKER + FULL 3D)
+             TAB 3: AR EKSPLORASI (MODE KARTU MARKER vs MODE TANPA MARKER)
              ============================================================= -->
         <section id="tab-ar" class="screen-view hidden flex-1 flex flex-col overflow-hidden ar-camera-stage" aria-label="Ruang eksplorasi Augmented Reality">
+          <!-- Pemisah Resmi Mode Marker vs Mode Markerless -->
+          <div class="px-3 pt-2.5 pb-1 z-20 shrink-0">
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-black/60 backdrop-blur-md border border-white/15" role="tablist" aria-label="Pilih mode kamera AR">
+              <button type="button" role="tab" aria-selected="true" id="btn-ar-mode-marker" onclick="setARMode('marker')" class="py-1.5 px-2 rounded-xl font-display font-black text-[11px] bg-[#58CC02] text-white cursor-pointer transition">
+                📷 Mode Kartu Marker
+              </button>
+              <button type="button" role="tab" aria-selected="false" id="btn-ar-mode-markerless" onclick="setARMode('markerless')" class="py-1.5 px-2 rounded-xl font-display font-black text-[11px] text-white/80 hover:text-white cursor-pointer transition">
+                🌐 Mode Tanpa Marker
+              </button>
+            </div>
+          </div>
+
           <!-- HUD Atas Kamera AR -->
-          <div class="px-3 pt-3 pb-2 flex items-center justify-between z-20 gap-1.5">
+          <div class="px-3 pt-1 pb-2 flex items-center justify-between z-20 gap-1.5">
             <div class="flex items-center gap-1.5 min-w-0">
               <div id="ar-status-pill" class="px-2.5 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center gap-1.5 min-w-0">
                 <span id="ar-status-dot" class="w-2.5 h-2.5 rounded-full bg-[#FF9600] shrink-0"></span>
@@ -1255,15 +1267,18 @@
               </div>
             </div>
 
-            <!-- Kontrol Pin, Flip Kamera & Link Kartu -->
+            <!-- Kontrol Pin (Marker), Pindah Titik Meja (Markerless), Flip Kamera & Link Kartu -->
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" id="btn-pin-ar" onclick="togglePinAR()" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-white/15 text-white border border-white/20 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0" title="Kunci objek 3D di layar agar bebas menggeser slider">
                 📌 Kunci
               </button>
+              <button type="button" id="btn-reposition-ar" onclick="toggleMarkerlessReposition()" class="hidden px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-[#1CB0F6]/85 hover:bg-[#1CB0F6] text-white border border-white/25 cursor-pointer transition-all shrink-0" title="Ketuk permukaan di kamera untuk memindahkan objek 3D">
+                🎯 Pindah Titik
+              </button>
               <button type="button" id="btn-flip-cam" onclick="flipCameraFacing()" aria-label="Ganti kamera depan atau belakang" class="hud-icon-btn w-8 h-8 rounded-xl bg-black/55 hover:bg-black/75 border border-white/20 text-white text-xs font-black flex items-center justify-center cursor-pointer shrink-0" title="Ganti Kamera">
                 🔄
               </button>
-              <a href="markers.html" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-[#FF9600] hover:brightness-105 text-white font-display font-black text-[10px] border border-[#CC7800] shrink-0 no-underline flex items-center gap-1" title="Buka atau cetak 9 kartu marker">
+              <a id="btn-print-cards-link" href="markers.html" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-[#FF9600] hover:brightness-105 text-white font-display font-black text-[10px] border border-[#CC7800] shrink-0 no-underline flex items-center gap-1" title="Buka atau cetak 9 kartu marker">
                 🖨️ Kartu
               </a>
             </div>
@@ -1325,6 +1340,9 @@
                     Daftar 9
                   </button>
                 </div>
+                <button type="button" onclick="setARMode('markerless')" class="w-full py-2 px-3 rounded-xl bg-[#1CB0F6]/90 hover:bg-[#1CB0F6] text-white font-display font-black text-[11px] cursor-pointer border border-white/25">
+                  🌐 Tidak Punya Kartu? Pakai Mode Tanpa Marker
+                </button>
               </div>
             </div>
 
@@ -1380,6 +1398,15 @@
 
           <!-- PANEL KONTROL BAWAH HUD AR -->
           <div class="bg-[#0D161D]/90 backdrop-blur-md border-t border-white/15 px-3 pt-2.5 pb-2.5 z-20 space-y-2">
+            <!-- Pemilih Objek 9 Modul (KHUSUS Mode Tanpa Marker / Markerless) -->
+            <div id="ar-markerless-bar" class="hidden space-y-1 pb-1.5 border-b border-white/10">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-display font-black uppercase tracking-wider text-[#63D2FF]">Objek 3D Tanpa Marker</span>
+                <span class="text-[10px] font-semibold text-white/70">1–7 Geometri • 8–9 Aljabar</span>
+              </div>
+              <div id="markerless-obj-strip" class="snap-strip items-center gap-1.5 pb-0.5" role="toolbar" aria-label="Pilih objek 3D mode tanpa marker"></div>
+            </div>
+
             <!-- Prompt saat belum ada marker terpindai -->
             <div id="ctrl-waiting" class="py-2 px-1 flex items-center justify-between gap-2 text-white">
               <div class="min-w-0">
@@ -1835,9 +1862,12 @@
       <button type="button" onclick="closeTopLayer(document.getElementById('materi-modal'))" aria-label="Tutup detail materi" class="w-9 h-9 rounded-xl bg-[var(--bg-subtle)] font-display font-black text-sm cursor-pointer flex items-center justify-center shrink-0">✕</button>
     </div>
     <div id="modal-mat-body" class="p-4 scroll-area space-y-3 text-xs font-semibold leading-relaxed"></div>
-    <div class="p-4 border-t-2 border-[var(--border)] grid grid-cols-2 gap-2.5 bg-[var(--bg-app)] shrink-0">
-      <button type="button" id="modal-btn-ar" autofocus class="btn-duo btn-green py-3 text-xs">Pindai di Kamera AR</button>
-      <button type="button" id="modal-btn-quiz" class="btn-duo btn-orange py-3 text-xs">Latihan Soal</button>
+    <div class="p-3.5 border-t-2 border-[var(--border)] bg-[var(--bg-app)] shrink-0 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="modal-btn-ar" autofocus class="btn-duo btn-green py-2.5 px-2 text-xs">📷 Pindai Marker</button>
+        <button type="button" id="modal-btn-markerless" class="btn-duo btn-blue py-2.5 px-2 text-xs">🌐 Tanpa Marker</button>
+      </div>
+      <button type="button" id="modal-btn-quiz" class="btn-duo btn-orange w-full py-2.5 text-xs">Latihan Soal</button>
     </div>
   </dialog>
 
@@ -2280,6 +2310,8 @@
     const DEFAULT_STATE = {
       activeTab: 'home',
       materiFilter: 'GEOMETRI',
+      arMode: 'marker',
+      markerlessRepositioning: false,
       activeMarker: 'MK-GEO-06',
       cameraFacing: 'environment',
       cameraActive: false,
@@ -2832,7 +2864,11 @@
       const dialog = document.getElementById('materi-modal');
       document.getElementById('modal-btn-ar').onclick = () => {
         closeTopLayer(dialog);
-        openARWithMarker(m.code);
+        openARWithMarker(m.code, 'marker');
+      };
+      document.getElementById('modal-btn-markerless').onclick = () => {
+        closeTopLayer(dialog);
+        openARWithMarker(m.code, 'markerless');
       };
       document.getElementById('modal-btn-quiz').onclick = () => {
         closeTopLayer(dialog);
@@ -2917,7 +2953,111 @@
       document.getElementById('btn-net-auto').textContent = '▶ Jaring-Jaring';
     }
 
-    function openARWithMarker(code = null) {
+    function applyPendingPresetIfMatching(code) {
+      if (state.pendingTeacherPreset && state.pendingTeacherPreset.code === code) {
+        const p = state.pendingTeacherPreset;
+        state.pendingTeacherPreset = null;
+        state.renderMode = p.enableUnsur ? 'transparent' : 'solid';
+        state.showUnsur = Boolean(p.enableUnsur);
+        const unsBtn = document.getElementById('btn-unsur');
+        if (unsBtn) {
+          unsBtn.className = state.showUnsur
+            ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-display font-black bg-[#FFC800] text-[#303940] shrink-0 cursor-pointer'
+            : 'px-2.5 py-1.5 rounded-xl text-[11px] font-display font-black bg-white/15 text-white shrink-0 cursor-pointer';
+        }
+        if (p.netPct > 0) {
+          state.netT = p.netPct / 100;
+          const ns = document.getElementById('net-slider');
+          if (ns) {
+            ns.value = p.netPct;
+            syncSliderVisual(ns);
+            document.getElementById('net-pct-label').textContent = `${p.netPct}%`;
+          }
+        }
+      }
+    }
+
+    function setARMode(mode) {
+      playSfx('tap');
+      state.arMode = mode === 'markerless' ? 'markerless' : 'marker';
+      state.markerlessRepositioning = false;
+
+      if (state.arMode === 'markerless') {
+        clearDetectOverlay();
+        anchorTargetX = 0;
+        anchorTargetY = -0.06;
+        anchorTargetScale = 1.0;
+        if (!state.activeMarker) state.activeMarker = state.expectedMarker || 'MK-GEO-01';
+        renderMarkerlessStrip();
+        applyActiveMarkerUI();
+        showToast('Mode Tanpa Marker aktif — pilih objek 3D di bawah!');
+      } else {
+        anchorTargetX = 0;
+        anchorTargetY = 0;
+        anchorTargetScale = 1.0;
+        syncArVisibilityState();
+        showToast('Mode Kartu Marker aktif — arahkan kamera ke kartu 7×7.');
+      }
+    }
+
+    function renderMarkerlessStrip() {
+      const strip = document.getElementById('markerless-obj-strip');
+      if (!strip) return;
+      strip.innerHTML = MARKERS.map((m, idx) => {
+        const active = m.code === state.activeMarker;
+        return `
+          <button type="button" onclick="selectMarkerlessObject('${m.code}')" style="${active ? `background:${m.color}; border-color:#FFFFFF; color:#FFFFFF;` : ''}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-display font-black border shrink-0 cursor-pointer transition ${active ? 'shadow-md' : 'bg-white/10 hover:bg-white/20 text-white/90 border-white/15'}">
+            ${idx + 1}. ${m.shortName}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMarkerlessObject(code) {
+      if (state.arMode !== 'markerless') return;
+      playSfx('scan');
+      resetNetControls();
+      state.activeMarker = code;
+      if (rootGroup && !isReducedMotionActive()) rootGroup.scale.setScalar(0.55);
+      applyActiveMarkerUI();
+      renderMarkerlessStrip();
+    }
+
+    function toggleMarkerlessReposition() {
+      if (state.arMode !== 'markerless') return;
+      playSfx('tap');
+      state.markerlessRepositioning = !state.markerlessRepositioning;
+      syncArVisibilityState();
+      if (state.markerlessRepositioning) {
+        showToast('Ketuk bagian kamera mana saja untuk meletakkan objek 3D!');
+      }
+    }
+
+    function openARWithMarker(code = null, preferredMode = null) {
+      if (preferredMode === 'marker' || preferredMode === 'markerless') {
+        state.arMode = preferredMode;
+      }
+      state.markerlessRepositioning = false;
+      if (state.arMode === 'markerless') {
+        if (code) {
+          resetNetControls();
+          state.activeMarker = code;
+          applyPendingPresetIfMatching(code);
+        } else if (!state.activeMarker) {
+          state.activeMarker = 'MK-GEO-01';
+        }
+        anchorTargetX = 0;
+        anchorTargetY = -0.06;
+        anchorTargetScale = 1.0;
+        if (state.activeTab !== 'ar') {
+          switchTab('ar');
+        } else {
+          renderMarkerlessStrip();
+          applyActiveMarkerUI();
+        }
+        return;
+      }
+
       state.expectedMarker = code;
       state.markerPinned = false;
       state.markerDetected = false;
@@ -2951,12 +3091,14 @@
     }
 
     function isArObjectVisible() {
+      if (state.arMode === 'markerless') return true;
       if (state.markerPinned) return true;
       if (!state.markerDetected) return false;
       return (performance.now() - state.lastSeenTimestamp) < 2500;
     }
 
     function togglePinAR() {
+      if (state.arMode === 'markerless') return;
       if (!state.markerPinned && !isArObjectVisible()) return;
       playSfx('tap');
       state.markerPinned = !state.markerPinned;
@@ -2974,13 +3116,35 @@
     }
 
     function syncArVisibilityState() {
+      const isMarkerless = state.arMode === 'markerless';
       const visible = isArObjectVisible();
       if (rootGroup) rootGroup.visible = visible;
+      if (markerlessGridGroup) markerlessGridGroup.visible = isMarkerless && visible;
+
+      // Sync top mode switcher buttons
+      const tabMarkerBtn = document.getElementById('btn-ar-mode-marker');
+      const tabMarkerlessBtn = document.getElementById('btn-ar-mode-markerless');
+      if (tabMarkerBtn && tabMarkerlessBtn) {
+        tabMarkerBtn.setAttribute('aria-selected', String(!isMarkerless));
+        tabMarkerlessBtn.setAttribute('aria-selected', String(isMarkerless));
+        tabMarkerBtn.className = !isMarkerless
+          ? 'py-1.5 px-2 rounded-xl font-display font-black text-[11px] bg-[#58CC02] text-white cursor-pointer transition'
+          : 'py-1.5 px-2 rounded-xl font-display font-black text-[11px] text-white/75 hover:text-white cursor-pointer transition';
+        tabMarkerlessBtn.className = isMarkerless
+          ? 'py-1.5 px-2 rounded-xl font-display font-black text-[11px] bg-[#1CB0F6] text-white cursor-pointer transition'
+          : 'py-1.5 px-2 rounded-xl font-display font-black text-[11px] text-white/75 hover:text-white cursor-pointer transition';
+      }
 
       const m = MARKERS.find(x => x.code === state.activeMarker) || MARKERS[0];
       const badge = document.getElementById('ar-marker-badge');
       const dot = document.getElementById('ar-status-dot');
       const pinBtn = document.getElementById('btn-pin-ar');
+      const repoBtn = document.getElementById('btn-reposition-ar');
+      const cardsLink = document.getElementById('btn-print-cards-link');
+      const markerlessBar = document.getElementById('ar-markerless-bar');
+      const gestureHint = document.getElementById('ar-gesture-hint');
+      const camFallback = document.getElementById('ar-camera-fallback');
+
       const formulaWrap = document.getElementById('ar-formula-wrap');
       const topCtrls = document.getElementById('ar-3d-controls-top');
       const scanPrompt = document.getElementById('ar-scan-prompt');
@@ -2992,6 +3156,25 @@
       const ctrlTiles = document.getElementById('ctrl-tiles');
       const ctrlPlsv = document.getElementById('ctrl-plsv');
 
+      if (pinBtn) pinBtn.classList.toggle('hidden', isMarkerless);
+      if (cardsLink) cardsLink.classList.toggle('hidden', isMarkerless);
+      if (repoBtn) {
+        repoBtn.classList.toggle('hidden', !isMarkerless);
+        repoBtn.textContent = state.markerlessRepositioning ? '✓ Ketuk Meja...' : '🎯 Pindah Titik';
+        repoBtn.className = state.markerlessRepositioning
+          ? 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-[#FFC800] text-[#303940] border border-white cursor-pointer transition-all shrink-0'
+          : 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-[#1CB0F6]/85 hover:bg-[#1CB0F6] text-white border border-white/25 cursor-pointer transition-all shrink-0';
+      }
+      if (markerlessBar) markerlessBar.classList.toggle('hidden', !isMarkerless);
+      if (camFallback) {
+        camFallback.classList.toggle('hidden', !state.cameraError || isMarkerless || state.markerPinned);
+      }
+      if (gestureHint) {
+        gestureHint.textContent = (isMarkerless && state.markerlessRepositioning)
+          ? '👆 Ketuk area kamera untuk memindahkan objek 3D'
+          : 'Geser putar 360° • Cubit/Scroll zoom';
+      }
+
       if (visible) {
         formulaWrap.classList.remove('hidden');
         topCtrls.classList.remove('hidden');
@@ -2999,20 +3182,26 @@
         scanLine.classList.add('hidden');
         ctrlWaiting.classList.add('hidden');
 
-        pinBtn.disabled = false;
-        if (state.markerPinned) {
-          badge.textContent = `Terkunci • ${m.code} ${m.shortName}`;
+        if (isMarkerless) {
+          badge.textContent = `Tanpa Marker • ${m.shortName}`;
           dot.className = 'w-2.5 h-2.5 rounded-full bg-[#1CB0F6] shrink-0';
-          pinBtn.textContent = '🔓 Lepas Kunci';
-          pinBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-[#1CB0F6] text-white border border-[#1493D1] cursor-pointer transition-all shrink-0';
+          renderMarkerlessStrip();
         } else {
-          const liveNow = (performance.now() - state.lastSeenTimestamp) < 400;
-          badge.textContent = liveNow ? `Terdeteksi: ${m.code} • ${m.shortName}` : `Menjaga ${m.code}...`;
-          dot.className = liveNow
-            ? 'w-2.5 h-2.5 rounded-full bg-[#58CC02] shrink-0'
-            : 'w-2.5 h-2.5 rounded-full bg-[#FFC800] shrink-0';
-          pinBtn.textContent = '📌 Kunci di Layar';
-          pinBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer transition-all shrink-0';
+          pinBtn.disabled = false;
+          if (state.markerPinned) {
+            badge.textContent = `Terkunci • ${m.code} ${m.shortName}`;
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-[#1CB0F6] shrink-0';
+            pinBtn.textContent = '🔓 Lepas Kunci';
+            pinBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-[#1CB0F6] text-white border border-[#1493D1] cursor-pointer transition-all shrink-0';
+          } else {
+            const liveNow = (performance.now() - state.lastSeenTimestamp) < 400;
+            badge.textContent = liveNow ? `Terdeteksi: ${m.code} • ${m.shortName}` : `Menjaga ${m.code}...`;
+            dot.className = liveNow
+              ? 'w-2.5 h-2.5 rounded-full bg-[#58CC02] shrink-0'
+              : 'w-2.5 h-2.5 rounded-full bg-[#FFC800] shrink-0';
+            pinBtn.textContent = '📌 Kunci di Layar';
+            pinBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-display font-black bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer transition-all shrink-0';
+          }
         }
 
         ctrlGeo.classList.toggle('hidden', m.category !== 'GEOMETRI');
@@ -3089,7 +3278,7 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         state.cameraError = 'Browser ini tidak mendukung akses kamera WebRTC (pastikan dibuka via HTTPS).';
         errMsg.textContent = state.cameraError;
-        fallback.classList.remove('hidden');
+        if (state.arMode === 'markerless') showToast('Kamera tidak tersedia — Mode Tanpa Marker tetap aktif!');
         syncArVisibilityState();
         return;
       }
@@ -3115,7 +3304,7 @@
           ? 'Izin kamera ditolak. Berikan izin kamera di pengaturan browser lalu coba lagi.'
           : 'Kamera tidak ditemukan atau sedang dipakai aplikasi lain.';
         errMsg.textContent = state.cameraError;
-        fallback.classList.remove('hidden');
+        if (state.arMode === 'markerless') showToast('Kamera tidak aktif — Mode Tanpa Marker tetap aktif!');
         syncArVisibilityState();
       }
     }
@@ -3449,7 +3638,7 @@
 
     function runCVFrame() {
       if (state.activeTab !== 'ar' || !state.cameraActive) return;
-      if (state.markerPinned) {
+      if (state.arMode !== 'marker' || state.markerPinned) {
         clearDetectOverlay();
         return;
       }
@@ -3512,21 +3701,7 @@
           playSfx('scan');
           if (codeChanged) resetNetControls();
           state.activeMarker = hit.code;
-          if (state.pendingTeacherPreset && state.pendingTeacherPreset.code === hit.code) {
-            const p = state.pendingTeacherPreset;
-            state.pendingTeacherPreset = null;
-            state.renderMode = p.enableUnsur ? 'transparent' : 'solid';
-            state.showUnsur = Boolean(p.enableUnsur);
-            if (p.netPct > 0) {
-              state.netT = p.netPct / 100;
-              const ns = document.getElementById('net-slider');
-              if (ns) {
-                ns.value = p.netPct;
-                syncSliderVisual(ns);
-                document.getElementById('net-pct-label').textContent = `${p.netPct}%`;
-              }
-            }
-          }
+          applyPendingPresetIfMatching(hit.code);
           applyActiveMarkerUI();
           showToast(`Kartu ${hit.code} terdeteksi!`);
         } else {
@@ -4008,7 +4183,7 @@
     /* =========================================================================
        11. THREE.JS MESIN 3D PROSEDURAL — 9 KARTU FULL 3D AR (7 GEOMETRI + ALJABAR)
        ========================================================================= */
-    let scene, camera, renderer, rootGroup, solidContainer, shadowDisc;
+    let scene, camera, renderer, rootGroup, solidContainer, shadowDisc, markerlessGridGroup;
     let isDragging = false, prevX = 0, prevY = 0, downX = 0, downY = 0;
     let pinchStartDist = null;
     let targetRotX = 0.42, targetRotY = 0.56;
@@ -4118,6 +4293,52 @@
         solidContainer = new THREE.Group();
         rootGroup.add(solidContainer);
 
+        // Holographic Surface Anchor Ring for Markerless AR Mode
+        markerlessGridGroup = new THREE.Group();
+        markerlessGridGroup.position.y = -1.18;
+        markerlessGridGroup.visible = false;
+        const outerRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.06, 1.13, 48),
+          new THREE.MeshBasicMaterial({ color: 0x1CB0F6, side: THREE.DoubleSide, transparent: true, opacity: 0.85, depthWrite: false })
+        );
+        outerRing.rotation.x = -Math.PI / 2;
+        const innerRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.56, 0.60, 36),
+          new THREE.MeshBasicMaterial({ color: 0x58CC02, side: THREE.DoubleSide, transparent: true, opacity: 0.72, depthWrite: false })
+        );
+        innerRing.rotation.x = -Math.PI / 2;
+        const anchorFill = new THREE.Mesh(
+          new THREE.CircleGeometry(1.06, 48),
+          new THREE.MeshBasicMaterial({ color: 0x1CB0F6, side: THREE.DoubleSide, transparent: true, opacity: 0.09, depthWrite: false })
+        );
+        anchorFill.rotation.x = -Math.PI / 2;
+        markerlessGridGroup.add(outerRing, innerRing, anchorFill);
+        [0, Math.PI / 2, Math.PI, 1.5 * Math.PI].forEach(ang => {
+          const tick = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.18, 0.04),
+            new THREE.MeshBasicMaterial({ color: 0xFFC800, side: THREE.DoubleSide })
+          );
+          tick.rotation.x = -Math.PI / 2;
+          tick.rotation.z = ang;
+          tick.position.set(Math.cos(ang) * 1.16, 0.005, -Math.sin(ang) * 1.16);
+          markerlessGridGroup.add(tick);
+        });
+        rootGroup.add(markerlessGridGroup);
+
+        const tryMarkerlessPlaceOnTap = (clientX, clientY) => {
+          const rect = canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = ((clientX - rect.left) / rect.width) - 0.5;
+          const ny = ((clientY - rect.top) / rect.height) - 0.5;
+          const span = 4.0 * (camera ? camera.aspect : 1);
+          anchorTargetX = Math.max(-1.25, Math.min(1.25, nx * span * 0.85));
+          anchorTargetY = Math.max(-0.95, Math.min(0.95, -ny * 3.8 * 0.72));
+          state.markerlessRepositioning = false;
+          playSfx('scan');
+          syncArVisibilityState();
+          showToast('Objek 3D ditempatkan di titik baru!');
+        };
+
         const onStart = (x, y) => { isDragging = true; prevX = x; prevY = y; downX = x; downY = y; };
         const onMove = (x, y) => {
           if (!isDragging) return;
@@ -4127,7 +4348,11 @@
         };
         const onEnd = (endX, endY) => {
           if (isDragging && endX !== undefined && Math.hypot(endX - downX, endY - downY) < 8) {
-            tryRaycastTileTap(endX, endY);
+            if (state.arMode === 'markerless' && state.markerlessRepositioning) {
+              tryMarkerlessPlaceOnTap(endX, endY);
+            } else {
+              tryRaycastTileTap(endX, endY);
+            }
           }
           isDragging = false;
           pinchStartDist = null;
@@ -5393,10 +5618,10 @@
       rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.14;
       rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.14;
 
-      // Smoothly anchor onto detected marker OR center when pinned
-      const tx = state.markerPinned ? 0 : anchorTargetX;
-      const ty = state.markerPinned ? 0 : anchorTargetY;
-      const ts = state.markerPinned ? 1.0 : anchorTargetScale;
+      // Smoothly anchor onto detected marker OR markerless surface spot (pinned center only applies in marker mode)
+      const tx = (state.arMode === 'marker' && state.markerPinned) ? 0 : anchorTargetX;
+      const ty = (state.arMode === 'marker' && state.markerPinned) ? 0 : anchorTargetY;
+      const ts = (state.arMode === 'marker' && state.markerPinned) ? 1.0 : anchorTargetScale;
       rootGroup.position.x += (tx - rootGroup.position.x) * 0.18;
       rootGroup.position.y += (ty - rootGroup.position.y) * 0.18;
       const curScale = rootGroup.scale.x + (ts - rootGroup.scale.x) * 0.18;
@@ -5446,6 +5671,7 @@
       if (shadowDisc) {
         shadowDisc.visible = visNow;
         shadowDisc.position.x = rootGroup.position.x;
+        shadowDisc.position.y = rootGroup.position.y - 1.25;
         shadowDisc.material.opacity = Math.max(0.06, 0.22 * (1 - state.netT * 0.65));
       }
 
@@ -5757,7 +5983,9 @@
     function followTeacherPreset(code, enableUnsur, netPct) {
       state.pendingTeacherPreset = { code, enableUnsur, netPct };
       openARWithMarker(code);
-      showToast(`Pindai kartu ${code} untuk melihat proyeksi Guru!`);
+      showToast(state.arMode === 'markerless'
+        ? `Proyeksi Guru ${code} aktif di Mode Tanpa Marker!`
+        : `Pindai kartu ${code} untuk melihat proyeksi Guru!`);
     }
 
     function onSoundToggle(checked) {

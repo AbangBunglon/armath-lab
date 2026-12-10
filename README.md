@@ -20,7 +20,9 @@ Aplikasi web pembelajaran matematika interaktif berbasis **Augmented Reality (AR
 | 9 | `MK-ALG-02` | Aljabar | Ubin Aljabar Zero Pairs & Partisi Spasial $(x+a)(x+b)$ |
 
 ## Fitur Utama
-- **Kamera AR Langsung + Deteksi Marker Kotak Hitam 7×7:** Menyalakan kamera belakang/depan secara langsung untuk memindai 9 kartu marker kotak hitam klasik, lengkap dengan penjangkaran objek 3D, toleransi guncangan 2,5 detik, dan tombol **📌 Kunci di Layar**.
+- **Dua Mode AR Terpisah (`📷 Mode Kartu Marker` & `🌐 Mode Tanpa Marker / Markerless`):**
+  - **Mode Kartu Marker:** Menyalakan kamera belakang/depan secara langsung (*WebRTC Live Camera*) untuk memindai 9 kartu marker kotak hitam 7×7, lengkap dengan penjangkaran objek 3D, toleransi guncangan 2,5 detik, dan tombol **📌 Kunci di Layar**.
+  - **Mode Tanpa Marker (Markerless):** Menampilkan seluruh 9 objek 3D langsung di atas feed kamera (atau ruang 3D studio saat tanpa kamera) tanpa perlu mencetak/menyiapkan kartu marker, dilengkapi jangkar cincin permukaan holografis, pemilih cepat 9 objek, dan tombol **🎯 Pindah Titik** untuk meletakkan objek di area meja.
 - **Unit 1 • 7 Bangun Ruang Full 3D (Geometri):** Mode *Solid*, *Transparan*, *Kerangka*, *Sorot Unsur*, slider pembuka **Jaring-Jaring** real-time, putar 360°, cubit/scroll zoom, serta kalkulasi otomatis Luas Permukaan ($L$) dan Volume ($V$).
 - **Unit 2 • Laboratorium Aljabar 3D:**
   - **Timbangan Ekuivalensi PLSV 3D (`MK-ALG-01`):** Neraca 3D berpegas dengan busur penunjuk keseimbangan, papan label dinamis kedua ruas, dan slider **Uji Nilai $x$** real-time selain penyelesaian bertahap $ax + b = c$.
