@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#58CC02" />
+  <meta name="theme-color" content="#6255E8" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -18,16 +18,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --green: #58CC02;
-      --green-dark: #46A302;
-      --blue: #1CB0F6;
-      --blue-dark: #1493D1;
-      --orange: #FF9600;
-      --orange-dark: #CC7800;
-      --ink: #222B33;
-      --muted: #5F6D7A;
-      --border: #DCE2E8;
-      --bg: #EEF3F8;
+      --green: #0F766E;
+      --green-dark: #115E59;
+      --blue: #6255E8;
+      --blue-dark: #4B3FD4;
+      --orange: #FFB547;
+      --orange-dark: #D98A1C;
+      --ink: #20233A;
+      --muted: #686E82;
+      --border: #E9EAF2;
+      --bg: #F7F8FC;
       --card: #FFFFFF;
     }
 
@@ -46,7 +46,7 @@
     }
 
     h1, h2, h3, .font-display {
-      font-family: 'Nunito', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
     }
 
     .toolbar {
@@ -76,11 +76,11 @@
       width: 36px;
       height: 36px;
       border-radius: 12px;
-      background: var(--green);
-      border-bottom: 3px solid var(--green-dark);
+      background: var(--blue);
+      border-bottom: 3px solid var(--blue-dark);
       color: #FFFFFF;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -99,10 +99,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      min-height: 44px;
       padding: 9px 14px;
       border-radius: 14px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+      font-weight: 700;
       font-size: 13px;
       cursor: pointer;
       text-decoration: none;
@@ -116,12 +117,12 @@
     }
     .btn-green { background: var(--green); border-color: var(--green-dark); color: #FFFFFF; }
     .btn-blue { background: var(--blue); border-color: var(--blue-dark); color: #FFFFFF; }
-    .btn-orange { background: var(--orange); border-color: var(--orange-dark); color: #FFFFFF; }
+    .btn-orange { background: var(--orange); border-color: var(--orange-dark); color: var(--ink); }
     .btn-neutral { background: #FFFFFF; border-color: var(--border); color: var(--ink); }
 
     .mode-switch {
       display: inline-flex;
-      background: #E6ECF2;
+      background: #EEF0F8;
       padding: 4px;
       border-radius: 14px;
       gap: 4px;
@@ -278,18 +279,19 @@
     .btn-dl-png {
       margin-top: 2px;
       width: 100%;
+      min-height: 36px;
       padding: 6px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      background: #F6F9FC;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
+      background: #F7F8FC;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+      font-weight: 700;
       font-size: 11px;
       color: var(--ink);
       cursor: pointer;
     }
     .btn-dl-png:hover {
-      background: #EAF4FF;
+      background: #EFEEFD;
       border-color: var(--blue);
       color: var(--blue-dark);
     }
@@ -431,7 +433,7 @@
 
     <div class="toolbar-actions">
       <button type="button" onclick="window.print()" class="btn-duo btn-orange">🖨️ Cetak / Simpan PDF A4</button>
-      <a href="index.html" class="btn-duo btn-green">← Buka Kamera ARMath Lab</a>
+      <a href="index.html" class="btn-duo btn-blue">← Buka Kamera ARMath Lab</a>
     </div>
   </header>
 
@@ -471,7 +473,7 @@
 
     <div class="fullscreen-card">
       <div class="card-top-row">
-        <span id="fs-code" class="code-pill" style="background:var(--orange);">MK-GEO-06</span>
+        <span id="fs-code" class="code-pill" style="background:var(--blue);">MK-GEO-06</span>
         <span id="fs-cat" class="cat-tag">GEOMETRI • SISI LENGKUNG</span>
       </div>
 
@@ -508,15 +510,15 @@
     };
 
     const MARKERS = [
-      { code: 'MK-GEO-01', name: 'Kubus', shortName: 'Kubus', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 6s²   |   V = s³' },
-      { code: 'MK-GEO-02', name: 'Balok', shortName: 'Balok', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 2(pl + pt + lt)   |   V = p × l × t' },
-      { code: 'MK-GEO-03', name: 'Prisma Segitiga', shortName: 'Prisma Δ', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = 2·L_alas + K_alas·t   |   V = L_alas × t' },
-      { code: 'MK-GEO-04', name: 'Limas Segi Empat', shortName: 'Limas □', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#1CB0F6', formula: 'L = s² + 2·s·t_s   |   V = ⅓ × s² × t' },
-      { code: 'MK-GEO-05', name: 'Tabung', shortName: 'Tabung', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = 2πr(r + t)   |   V = πr²t' },
-      { code: 'MK-GEO-06', name: 'Kerucut', shortName: 'Kerucut', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = πr(r + s)   |   V = ⅓πr²t' },
-      { code: 'MK-GEO-07', name: 'Bola', shortName: 'Bola', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#FF9600', formula: 'L = 4πr²   |   V = ⁴⁄₃πr³' },
-      { code: 'MK-ALG-01', name: 'PLSV (ax + b = c)', shortName: 'PLSV', category: 'ALJABAR', subcat: 'Persamaan Linear', color: '#58CC02', formula: 'ax + b = c  →  x = (c − b) / a' },
-      { code: 'MK-ALG-02', name: 'Bentuk & Ubin Aljabar', shortName: 'Ubin & Partisi 3D', category: 'ALJABAR', subcat: 'Aljabar Spasial', color: '#58CC02', formula: '(x + a)(x + b) = x² + (a+b)x + ab' }
+      { code: 'MK-GEO-01', name: 'Kubus', shortName: 'Kubus', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#6255E8', formula: 'L = 6s²   |   V = s³' },
+      { code: 'MK-GEO-02', name: 'Balok', shortName: 'Balok', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#6255E8', formula: 'L = 2(pl + pt + lt)   |   V = p × l × t' },
+      { code: 'MK-GEO-03', name: 'Prisma Segitiga', shortName: 'Prisma Δ', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#6255E8', formula: 'L = 2·L_alas + K_alas·t   |   V = L_alas × t' },
+      { code: 'MK-GEO-04', name: 'Limas Segi Empat', shortName: 'Limas □', category: 'GEOMETRI', subcat: 'Sisi Datar', color: '#6255E8', formula: 'L = s² + 2·s·t_s   |   V = ⅓ × s² × t' },
+      { code: 'MK-GEO-05', name: 'Tabung', shortName: 'Tabung', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#B45309', formula: 'L = 2πr(r + t)   |   V = πr²t' },
+      { code: 'MK-GEO-06', name: 'Kerucut', shortName: 'Kerucut', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#B45309', formula: 'L = πr(r + s)   |   V = ⅓πr²t' },
+      { code: 'MK-GEO-07', name: 'Bola', shortName: 'Bola', category: 'GEOMETRI', subcat: 'Sisi Lengkung', color: '#B45309', formula: 'L = 4πr²   |   V = ⁴⁄₃πr³' },
+      { code: 'MK-ALG-01', name: 'PLSV (ax + b = c)', shortName: 'PLSV', category: 'ALJABAR', subcat: 'Persamaan Linear', color: '#0F766E', formula: 'ax + b = c  →  x = (c − b) / a' },
+      { code: 'MK-ALG-02', name: 'Bentuk & Ubin Aljabar', shortName: 'Ubin & Partisi 3D', category: 'ALJABAR', subcat: 'Aljabar Spasial', color: '#0F766E', formula: '(x + a)(x + b) = x² + (a+b)x + ab' }
     ];
 
     function drawMarkerMatrix(canvas, code, sizePx) {
@@ -572,8 +574,8 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(m.code, 169, 84);
 
-      ctx.fillStyle = '#5F6D7A';
-      ctx.font = '800 20px Nunito, sans-serif';
+      ctx.fillStyle = '#686E82';
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(`${m.category} • ${m.subcat}`, 736, 84);
 
@@ -583,12 +585,12 @@
       ctx.drawImage(markerCanvas, 134, 155);
 
       // Title & Formula
-      ctx.fillStyle = '#222B33';
-      ctx.font = '900 38px Nunito, sans-serif';
+      ctx.fillStyle = '#20233A';
+      ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(m.name, 400, 775);
 
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#4A5068';
       ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(m.formula, 400, 835);
 
